@@ -1,0 +1,41 @@
+天堂之跃　·　风的回信
+Leap of Heaven　/　A Letter from the Wind
+
+影片在《天堂之跃》0.22 的六章场景内拍摄。
+预告片独立取景、变速、剪辑、调色与配乐。实机演示使用按键回放。
+有些段落展示了需要多次归来才能遇见的场景。
+影片中提及的儿时回忆由创作者提供。小城为据此构建的艺术场景。
+项目使用了 AI 辅助创作，包括编程、部分贴图、配乐制作与剪辑。
+
+Both trailers were captured in the six chapters of Leap of Heaven 0.22.
+They use dedicated in-engine cameras, retiming, colour grading and an original score.
+Gameplay footage uses replayed input. Some encounters appear on return visits.
+Based on the creator’s memories. The town is an artistic interpretation.
+The production used AI assistance in programming, some textures, scoring and editing.
+
+音乐与声音 / Sound
+A Letter from the Wind. Score created for these trailers.
+Orchestral samples from Versilian Studios Chamber Orchestra 2, Community Edition.
+Recording by Sam Gossner and Simon Dalzell. Sample editing by Elan Hickler / Soundemote.
+https://github.com/sgossner/VSCO-2-CE/tree/6dd651d55dde97fd4028699be9d4481f26917891
+The wind, rail, water, cicadas, traffic and distant tools were synthesised for this work.
+
+素材与改编 / Source material and adaptations
+Character base. Sendagaya Shino, VRoid Studio, pixiv Inc.
+https://vroid.pixiv.help/hc/en-us/articles/360013482714-Sendagaya-Shino
+Dragon reference mesh. Chinese Dragon, Grab3D, with Meshy and Blender.
+https://grab3d.com/models/creatures/chinese-dragon/
+Tree Small 02, Rico Cilliers. Mossy Rock, Rob Tuytel. Poly Haven.
+https://polyhaven.com/a/tree_small_02
+https://polyhaven.com/a/mossy_rock
+
+The CC0 dedications concern the respective source assets and samples only.
+https://creativecommons.org/publicdomain/zero/1.0/
+The source authors and studios are independent of this production.
+
+互动与成片 / Technology
+Godot Engine 4.8, GDScript, shaders and procedural geometry.
+https://godotengine.org/license/
+Apple Metal, AVFoundation, FFmpeg, OpenTimelineIO.
+The browser studies use three.js. The city study uses meshoptimizer.
+See the accompanying notices where these programs are distributed.

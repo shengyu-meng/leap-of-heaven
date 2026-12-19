@@ -1,0 +1,32 @@
+天堂之跃　·　窗外的两段小梦
+Leap of Heaven　/　Two short flights
+天への跳躍　・　窓の向こうの二つの夢
+
+在电脑上解压整个目录，双击 index.html。需要支持 WebGL 2 和 DecompressionStream 的新版浏览器。
+天空之城是自由观景飞行。长按画面，等秋千荡起再松开。滑翔时左右拖动。
+在午后的风里轻点放飞纸飞机。点菜单可返回选景。推荐横屏并戴上耳机。
+
+手机端可从 HTTPS 站点访问此文件夹。等「可离线游玩」出现，或在 iPhone 的 Safari 中用
+「分享 → 添加到主屏幕 → 作为网页 App 打开」，再从主屏幕打开一次，等离线就绪。
+清理站点数据或系统回收缓存后需再次联网。本压缩包不会自动开通网站。
+两段轻量短篇各有自己的飞行体验。六章连续旅程与乘风玩法请下载原生试玩版。
+
+Extract the whole folder, then open index.html in a recent desktop browser with WebGL 2
+and DecompressionStream. Hold and release to take off in City in the Sky. Swipe to steer.
+Tap to launch the paper plane in Afternoon Breeze. Open the menu to return to the two flights.
+
+To play on mobile, visit this folder on an HTTPS host. Wait for Ready offline. On iPhone,
+open in Safari, choose Share, Add to Home Screen and Open as Web App. Launch once online
+from the icon and wait for Ready offline. Clearing or evicting the cache requires another visit.
+This archive does not enable hosting. The six-chapter cloud dragon journey is a separate native game.
+
+フォルダ全体を展開し、パソコンのブラウザで index.html を開いてください。
+WebGL 2 と DecompressionStream が必要です。雲の上では長押しして手を離し、スワイプで方向を調整します。
+午後の窓辺ではタップで紙飛行機が飛び立ちます。メニューから二つの短編の選択に戻れます。
+
+スマホでは HTTPS で配信したこのフォルダにアクセスしてください。iPhone の Safari では共有から
+「ホーム画面に追加」を選び、Web アプリとして開けます。初回はオンラインでアイコンから起動し、
+オフライン対応の表示をお待ちください。キャッシュが消えた場合は再度アクセスしてください。
+このファイルだけでサイトが公開されることはありません。全六章は別途配布のアプリに収録しています。
+
+https://support.apple.com/guide/iphone/open-as-web-app-iphea86e5236/ios

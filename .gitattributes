@@ -1,0 +1,12 @@
+*.mp4 binary
+*.m4a binary
+*.webp binary
+*.png binary
+*.jpg binary
+# The two self-contained web games include generated GLSL and binary data.
+docs/play/sky.html -diff linguist-generated=true
+docs/play/breeze.html -diff linguist-generated=true
+# Preserve upstream licenses, setext underlines and SRT block separators verbatim.
+Dragon.txt -text whitespace=cr-at-eol
+Notices.txt -text conflict-marker-size=15
+*.srt -text whitespace=-blank-at-eof

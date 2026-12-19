@@ -1,0 +1,65 @@
+天堂之跃  ·  Leap of Heaven  ·  天への跳躍
+iPhone / iPad   •   0.22.0   •   arm64   •   iOS 16+   •   Metal
+
+中文
+
+这里是完整六章的 Xcode 工程，包含触控、三语菜单、游戏资源和 iOS 引擎。
+单独提供的 Unsigned.ipa 尚未获得 Apple 签名，不能直接在普通 iPhone 上安装。
+请在自己的 Mac 上用 Xcode 构建和签名。无需另外安装 Godot。
+
+1. 在完整版 Xcode 中安装 iOS 支持，在 Xcode 设置里登录 Apple 账号。
+2. 连接并信任设备，按系统提示启用开发者模式。
+3. 打开 LeapOfHeaven.xcodeproj，选择 LeapOfHeaven 目标。在 Signing & Capabilities
+   勾选自动签名并选择自己的 Team。若包名已占用，换成自己可用的唯一标识。
+4. 选中自己的 iPhone 或 iPad 并按 ⌘R。签名和设备安装由 Xcode 完成。
+5. 如果 Xcode 已配置好，也可在解压后的目录执行下方命令。个人真机测试需匹配的授权，
+   对外分发需相应的开发者资格。切换 GitHub 可见性不会改变 Apple 签名状态。
+
+English
+
+This is the complete six-chapter Xcode project with touch controls, three UI
+languages, the iOS engine and game data. Godot is not required. The separate
+Unsigned.ipa is a device build awaiting signing. It cannot be installed as-is.
+
+1. Open the full Xcode app. Add iOS support and sign in to your Apple Account.
+2. Connect and trust your device. Enable Developer Mode when prompted.
+3. Open LeapOfHeaven.xcodeproj. In the target's Signing & Capabilities panel,
+   enable automatic signing and select your team. Use a unique bundle ID if needed.
+4. Select your iPhone or iPad as the destination and press ⌘R.
+5. For a previously configured account, optional commands follow below.
+   Device testing and distribution have distinct Apple provisioning requirements.
+
+日本語
+
+全六章のゲームデータ、タッチ操作、三言語のメニュー、iOS 用エンジンを含む
+Xcode プロジェクトです。Godot のインストールは不要です。別ファイルの
+Unsigned.ipa は署名前の実機向けビルドで、そのままではインストールできません。
+
+1. Xcode で iOS の開発環境を追加し、Apple Account にサインインします。
+2. 端末を接続して信頼し、必要に応じてデベロッパモードを有効にします。
+3. LeapOfHeaven.xcodeproj を開き、Signing & Capabilities で自動署名と Team を設定します。
+   必要であれば、使用できる固有の Bundle Identifier に変更してください。
+4. iPhone または iPad を選択し、⌘R で実行します。
+5. 設定済みの場合は、下記のコマンドからも操作できます。配布には別途 Apple の認可が必要です。
+
+Terminal  /  终端  /  ターミナル
+
+  bash Install.command check
+      本地编译检查，不需签名。Build only, no signing. 署名なしでビルドを確認。
+
+  bash Install.command
+      为连接的设备自动签名、注册、安装并运行。初次使用建议先在 Xcode 中完成设置。
+      Uses Xcode automatic provisioning, including device registration if needed.
+      Installs on a paired device, then launches. The signed IPA remains in Build/.
+      自動署名し、必要なら端末を登録してインストールします。署名済み IPA は Build/ に残ります。
+
+  bash Install.command archive
+      生成本地归档，交由 Xcode Organizer 管理。不会自动上传。
+      Make a local archive for Xcode Organizer. No automatic upload.
+      ローカルでアーカイブを作ります。自動アップロードは行いません。
+
+Optional environment variables: TEAM (Team ID), DEVICE (UDID), BUNDLE_ID.
+Apple signing keys and provisioning profiles are never supplied in this ZIP.
+
+https://developer.apple.com/help/account/basics/about-your-developer-account/
+https://developer.apple.com/help/account/provisioning-profiles/create-an-ad-hoc-provisioning-profile/

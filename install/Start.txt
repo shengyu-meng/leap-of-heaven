@@ -1,0 +1,32 @@
+天堂之跃  /  Leap of Heaven  /  天への跳躍
+0.22.0  ·  A Letter from the Wind
+
+中文
+
+选择章节后，按住空格荡起秋千。听见风，松开手。
+A、D 或左右方向键转向。顺着云背就能滑翔，不必一直加速。
+W 加速，S 减速。轻按 Q 抬升、E 下探。空格横滚。
+拖动鼠标环视，滚轮缩放，C 或右键回正。按 Esc 或 H 暂停、选章、继续。
+窗边轻点或按空格放飞纸飞机。跟着雨燕，越过山。
+设置里的动态画质以 30 帧为目标。菜单语言可单独切换。
+首次进入时需准备天空与光影，可能要稍等片刻。
+
+English
+
+Choose a chapter, then hold Space to swing. Let go when you hear the wind.
+Steer with A and D or the arrow keys. Stay in the cloud to glide at cruising speed.
+W speeds up, S slows down. Tap Q to rise or E to dip. Press Space to roll.
+Drag to look around. Scroll to zoom. C or right click resets your view.
+Esc or H pauses the flight. Resume, change the language or choose another chapter.
+At the window, click or press Space. Let the swifts guide your paper plane over the hills.
+Adaptive quality aims for 30 fps. The first launch may take longer while shaders load.
+
+日本語
+
+章を選んでスペースを長押しするとブランコが揺れます。風が聞こえたら、手を離してください。
+A と D または左右の矢印キーで方向を調整します。雲の背を飛んでいれば、加速を続ける必要はありません。
+W で加速、S で減速。Q で少し上へ、E で少し下へ。飛行中にスペースを押すと横回転します。
+ドラッグで見回し、ホイールで拡大・縮小。C または右クリックで視点を戻します。
+Esc または H で一時停止して、再開、言語の変更、章の選択ができます。
+窓辺でクリックかスペースを押すと紙飛行機が飛び立ちます。ツバメを追って山の向こうへ。
+自動画質調整の目標は 30 fps です。初回は描画の準備に少し時間がかかります。
