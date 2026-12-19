@@ -1,5 +1,6 @@
 天堂之跃  ·  Leap of Heaven  ·  天への跳躍
 iPhone / iPad   •   0.22.0   •   arm64   •   iOS 16+   •   Metal
+仅供 iPhone 和 iPad 真机  ·  Physical devices only  ·  実機専用
 
 中文
 
