@@ -1,6 +1,6 @@
 # 试玩前　Before you fly　遊ぶ前に
 
-[中文](README.md)　[English](README.en.md)　[日本語](README.ja.md)　[0.22.0](https://github.com/shengyu-meng/leap-of-heaven/releases/tag/v0.22.0)
+[中文](README.md)　[English](README.en.md)　[日本語](README.ja.md)　[0.22.1](https://github.com/shengyu-meng/leap-of-heaven/releases/tag/v0.22.1)
 
 ## 中文
 
@@ -43,7 +43,7 @@ Use only the files in this project’s release. Check the SHA-256 digest and dec
 
 ## SHA-256
 
-[SHA256SUMS.txt](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.22.0/SHA256SUMS.txt)
+[SHA256SUMS.txt](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.22.1/SHA256SUMS.txt)
 
 macOS
 

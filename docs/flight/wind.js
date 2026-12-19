@@ -3,10 +3,10 @@
 // already running game from another release until all its clients have closed.
 const base=self.registration.scope
 const scope='leap-six:'+base+':'
-const current=scope+'6ccba8d66351588d42'
+const current=scope+'ebc6a44cfee175ea42'
 const absolute=path=>new URL(path,base).href
 const shell=new Set(["index.js", "index.audio.worklet.js", "index.audio.position.worklet.js", "icon.png", "large.png", "touch.png", "app.webmanifest", "H.webp", "V.webp", "Notices.txt", "Guide.txt", "launch.js", "index.html"].map(absolute))
-const packs=new Set(["engine-2c8d214b99fa.bin", "air0-0e310e9506b7.bin", "air1-0b07812709af.bin", "air2-94783aa216b6.bin", "air3-fae7b9880e59.bin", "air4-cfa58d10236d.bin", "air5-a850449b6b71.bin"].map(absolute))
+const packs=new Set(["engine-2c8d214b99fa.bin", "air0-832518b0f435.bin", "air1-37a450c86225.bin", "air2-fca677b5653f.bin", "air3-fc2609e746bf.bin", "air4-4353141ec306.bin", "air5-e8b97843bd4e.bin"].map(absolute))
 self.addEventListener('install',event=>{
   event.waitUntil(caches.open(current).then(c=>c.addAll([...shell].map(u=>new Request(u,{cache:'reload'})))))
 })

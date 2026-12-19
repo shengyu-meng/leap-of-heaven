@@ -1,5 +1,5 @@
 天堂之跃  ·  Leap of Heaven  ·  天への跳躍
-iPhone / iPad   •   0.22.0   •   arm64   •   iOS 16+   •   Metal
+iPhone / iPad   •   0.22.1   •   arm64   •   iOS 16+   •   Metal
 仅供 iPhone 和 iPad 真机  ·  Physical devices only  ·  実機専用
 
 中文
@@ -45,10 +45,17 @@ Unsigned.ipa は署名前の実機向けビルドで、そのままではイン�
 
 Terminal  /  终端  /  ターミナル
 
+  bash Install.command status
+      只检查当前配置与唯一匹配的真机。Check local settings and device selection.
+      設定と対象端末を確認します。端末登録や署名は行いません。
+
   bash Install.command check
       本地编译检查，不需签名。Build only, no signing. 署名なしでビルドを確認。
 
   bash Install.command
+      使用保存在工程中的团队与应用标识。只有一台符合条件的真机时才会自动选择。
+      Uses the team and bundle ID saved in the project. Multiple eligible devices require DEVICE.
+      プロジェクトで選択したチームと識別子を使用します。複数台ある場合は DEVICE を指定します。
       为连接的设备自动签名、注册、安装并运行。初次使用建议先在 Xcode 中完成设置。
       Uses Xcode automatic provisioning, including device registration if needed.
       Installs on a paired device, then launches. The signed IPA remains in Build/.
@@ -61,6 +68,9 @@ Terminal  /  终端  /  ターミナル
 
 Optional environment variables: TEAM (Team ID), DEVICE (UDID), BUNDLE_ID.
 Apple signing keys and provisioning profiles are never supplied in this ZIP.
+请勿发布自己生成的真机 IPA，里面包含个人设备签名信息。
+Keep the signed development IPA private. It contains device provisioning data.
+開発用に署名した IPA には端末情報が含まれます。公開しないでください。
 
 https://developer.apple.com/help/account/basics/about-your-developer-account/
 https://developer.apple.com/help/account/provisioning-profiles/create-an-ad-hoc-provisioning-profile/
