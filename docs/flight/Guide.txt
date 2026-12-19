@@ -1,0 +1,69 @@
+天堂之跃  /  Leap of Heaven  /  天への跳躍
+0.22.0   ·   Six chapters   ·   WebGL 2
+
+中文
+
+这是完整六章的浏览器试玩版。推荐较新的浏览器、较好的显卡和横屏。
+首次点击「登上秋千」下载游戏。绘制第一片云时，请稍等片刻。
+在 HTTPS 页面中首次游玩后，重新打开时若显示「已可离线游玩」，可断网重开。
+iPhone 请在 Safari 中轻点分享，选择「添加到主屏幕」，作为网页 App 打开，
+再从桌面图标联网启动一次。系统可能清除缓存，届时请重新下载。
+
+轻点章节，长按右下角的纸飞机，秋千荡起时松手。左手滑动转向、调速。
+右手滑动环视，双指缩放。轻点上下箭头拍臂，轻点回旋图标横滚。
+右上角暂停、继续或换章。在最后一章，轻点右下角放飞纸飞机。
+
+键盘用空格荡起和横滚。A、D 转向，W、S 变速，轻按 Q、E 抬升或下探。
+按住鼠标左键环视，滚轮缩放，C 回正。H、Esc 暂停和选章。
+追上云背时，听一听风从哪里来。沿着它就能飞，不用一直加速。
+
+English
+
+This WebGL 2 edition contains all six chapters. Use a recent browser and a capable GPU.
+Play in landscape. Press Take flight to download. The first sky takes time to draw.
+On HTTPS, look for Ready to play offline on a return visit. On iPhone, use Safari’s Share
+menu, Add to Home Screen and Open as Web App. Launch once online from the icon.
+If your device reclaims storage, reconnect and download again.
+
+Tap a chapter. Hold the paper plane at the bottom right and release as the swing rises.
+Use the left thumb to steer or change speed. Drag on the right to look around. Pinch to zoom.
+Tap the arrows to rise or dip. Tap the curved arrow to roll. Pause at the top right to resume
+or choose a chapter. At the window, tap the paper plane to send it into the sky.
+
+Hold Space and release to leap. Tap Space to roll. Steer with A and D. W and S change speed.
+Tap Q or E to lift or dip. Drag to look around. Scroll to zoom. C centres the view.
+Pause with H or Esc. Listen for the wind. Stay with the cloud and let it carry you.
+
+日本語
+
+全六章のブラウザ体験版です。新しいブラウザと描画性能に余裕のある端末で、横向きでお楽しみください。
+「ブランコへ」を押すとダウンロードが始まります。最初の空を描くのに少し時間がかかります。
+HTTPS のサイトでプレイしたあと、次回「オフラインで遊べます」と表示されれば、通信なしでも遊べます。
+iPhone の Safari で共有から「ホーム画面に追加」を選び、Web アプリとして開きます。
+アイコンから一度オンラインで起動してください。キャッシュが消えた場合は再度接続してください。
+
+章を選び、右下の紙飛行機を長押し。ブランコが上がったら指を離します。
+左手で方向と速度を調整。右手で見回し、二本指で拡大と縮小。上下の矢印で高度を少し調整し、
+回転ボタンで横回転します。右上で一時停止、再開、章の選択。窓辺では右下をタップして紙飛行機を飛ばします。
+
+スペースを長押しして、離すと飛び立ちます。飛行中はスペースで横回転します。
+A と D で左右、W と S で速度、Q と E で高度の微調整。ドラッグで見回し、ホイールで拡大と縮小。
+C で視点を戻します。H か Esc で一時停止。雲の背を追えば、風が運んでくれます。
+
+Hosting   ·   部署   ·   配信
+
+请在静态 HTTPS 站点放入整个文件夹。本压缩包不会开通网站。不能直接双击 HTML 运行。
+Host this whole directory together over HTTPS. This package does not enable hosting.
+The file:// protocol cannot load the game. On a computer with Python 3, for local use only,
+open a terminal in the extracted directory and use the two lines below. Stop with Ctrl+C.
+フォルダ全体を HTTPS サイトに置いてください。HTML ファイルの直接起動には対応していません。
+电脑本地测试可在解压后的目录运行下列命令，再在浏览器打开下方地址。结束时按 Ctrl+C。
+
+python3 -m http.server 8097 --bind 127.0.0.1
+http://127.0.0.1:8097/
+
+The static host must serve *.bin as unmodified binary data, without Content-Encoding.
+Godot 4.8   ·   Single-threaded WebAssembly   ·   No cross-origin isolation required
+Offline support depends on Service Workers and free local storage.
+Credits and license notices are provided alongside this file in Notices.txt.
+https://support.apple.com/guide/iphone/open-as-web-app-iphea86e5236/ios

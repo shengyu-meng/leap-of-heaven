@@ -259,7 +259,7 @@ dialog[open]{display:flex;flex-direction:column;justify-content:center;align-ite
    <svg aria-hidden="true"><use href="#plane"/></svg>
    <blockquote data-t="wish"></blockquote>
    <p data-t="story"></p>
-   <div class="visitLinks"><a href="https://github.com/shengyu-meng/leap-of-heaven/releases/tag/v0.22.0" rel="noopener" target="_blank"><span data-t="download"></span><svg aria-hidden="true"><use href="#out"/></svg></a><a href="play/index.html" rel="noopener" target="_blank"><span data-t="short"></span><svg aria-hidden="true"><use href="#out"/></svg></a><a href="https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.22.0/LeapOfHeaven-PressKit.zip" rel="noopener" target="_blank"><span data-t="presskit"></span><svg aria-hidden="true"><use href="#out"/></svg></a></div>
+   <div class="visitLinks"><a href="https://github.com/shengyu-meng/leap-of-heaven/releases/tag/v0.22.0" rel="noopener" target="_blank"><span data-t="download"></span><svg aria-hidden="true"><use href="#out"/></svg></a><a href="flight/index.html" rel="noopener" target="_blank"><span data-t="playall"></span><svg aria-hidden="true"><use href="#out"/></svg></a><a href="play/index.html" rel="noopener" target="_blank"><span data-t="short"></span><svg aria-hidden="true"><use href="#out"/></svg></a><a href="https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.22.0/LeapOfHeaven-PressKit.zip" rel="noopener" target="_blank"><span data-t="presskit"></span><svg aria-hidden="true"><use href="#out"/></svg></a></div>
   </div>
   <section id="journal" class="wrap" aria-labelledby="jTitle">
    <div class="rowTitle"><h2 id="jTitle"><i>01</i><span data-t="gallery"></span></h2><mark class="engrave" data-t="index"></mark></div>
@@ -321,14 +321,14 @@ dialog[open]{display:flex;flex-direction:column;justify-content:center;align-ite
 <script>
 'use strict'
 const mediaRoot=''
-const masters=[]
+const masters=["https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.22.0/LeapOfHeaven-Trailer-Landscape-4K60.mp4", "https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.22.0/LeapOfHeaven-Trailer-Portrait-4K60.mp4", "https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.22.0/LeapOfHeaven-FullFlight-1080p60.mp4"]
 const films=[
  ['trailer-H.mp4','02:18','wide'],
  ['trailer-V.mp4','02:18','tall'],
  ['flight.mp4','02:14','excerpt']
 ]
 const strings={
- ...{"download": ["下载六章试玩版", "Download all six chapters", "体験版をダウンロード"], "short": ["试玩网页短篇", "Play in browser", "ブラウザで遊ぶ"], "presskit": ["宣传素材", "Press kit", "プレス素材"]},
+ ...{"download": ["下载六章试玩版", "Download all six chapters", "体験版をダウンロード"], "playall": ["浏览器玩六章", "Play all six in browser", "ブラウザで全六章"], "short": ["轻量短篇", "Two short flights", "短編二作"], "presskit": ["宣传素材", "Press kit", "プレス素材"]},
  title:['天堂之跃','Leap of Heaven','天への跳躍'],
  subtitle:['风的回信','A Letter from the Wind','風からの返事'],
  sound:['听配乐','Score','音楽'],
@@ -551,6 +551,16 @@ function overlay(film){
  plate.hidden=film
  dialog.showModal()
 }
+let jpTrack
+function subtitlesFor(title){
+ if(!video.addTextTrack||!window.VTTCue)return
+ if(jpTrack){jpTrack.mode='hidden';for(const cue of Array.from(jpTrack.cues||[]))jpTrack.removeCue(cue);jpTrack.mode='disabled'}
+ if(title!=='wide'&&title!=='tall')return
+ if(!jpTrack)jpTrack=video.addTextTrack('subtitles','日本語','ja')
+ jpTrack.mode='hidden'
+ for(const [start,end,line] of [[4.24, 8.32, "三十年たった今も、あの風を覚えている。"], [9.48, 15.94, "子どもの頃、よくベッドに寝そべって、\n屋根を越えていく雲を見ていた。"], [17.04, 22.29, "雲を運ぶ風は、私も運んでくれるかな。"], [31.56, 35.94, "雲の龍を追って、風に乗る。"], [58.02, 62.83, "両腕をひと振り。山あいの雨を抜けて。"], [82.72, 86.96, "水面をかすめると、湖に月の光が咲く。"], [111.21, 116.745, "今度は私が、あの屋根を越えた。"], [122.82, 128.83, "あの風は、本当に私を受けとめてくれた。"], [130.43, 138.0, "天への跳躍"]])jpTrack.addCue(new VTTCue(start,end,line))
+ jpTrack.mode=locale===2?'showing':'disabled'
+}
 function watch([source,,title]){
  resume=!music.paused
  music.pause()
@@ -559,6 +569,8 @@ function watch([source,,title]){
  const high=masters[title==='wide'?0:title==='tall'?1:2]
  if(high){$('#master').href=high;$('#master').hidden=false}
  video.src=source
+ subtitlesFor(title)
+ $('#master').textContent=(title==='wide'||title==='tall'?'4K':'1080p')+' ↗'
  video.play().catch(()=>{if(video.error)$('#error').hidden=false})
  video.focus()
 }

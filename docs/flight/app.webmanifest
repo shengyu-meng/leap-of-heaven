@@ -1,0 +1,23 @@
+{
+  "name": "Leap of Heaven · 天堂之跃 · 天への跳躍",
+  "short_name": "Leap of Heaven",
+  "start_url": "./",
+  "id": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#0d1924",
+  "background_color": "#0d1924",
+  "icons": [
+    {
+      "src": "icon.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "large.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ],
+  "orientation": "landscape"
+}

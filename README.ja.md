@@ -30,9 +30,10 @@
 | Windows | [自動判別インストーラー](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.22.0/LeapOfHeaven-Windows-Setup.exe) ・ 展開して遊べる [x64 版](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.22.0/LeapOfHeaven-Windows-x64.zip) / [ARM64 版](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.22.0/LeapOfHeaven-Windows-arm64.zip)。フォルダごと展開してください。Vulkan が必要です。Authenticode 署名はありません。 |
 | Android | [署名済み APK](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.22.0/LeapOfHeaven-Android-arm64.apk)。64 ビット ARM、Vulkan 対応。横画面でお楽しみください。 |
 | iPhone / iPad | [実機用 Xcode プロジェクト](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.22.0/LeapOfHeaven-iOS-Xcode.zip) ・ [署名前の IPA](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.22.0/LeapOfHeaven-iOS-Unsigned.ipa)。iOS 16 以降、ARM64、Metal。**そのままではインストールできません。** Mac とご自身の Team で署名してください。[実機での手順](install/iOS.txt) |
-| ブラウザ | [二つの短編](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.22.0/LeapOfHeaven-Web.zip)。展開して最新のデスクトップブラウザで index.html を開くと、空の街の散策と紙飛行機を楽しめます。全六章は上記のアプリ版に収録しています。 |
+| ブラウザ全六章 | [全六章のウェブ版](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.22.0/LeapOfHeaven-Web-SixChapters.zip) ・ [配信と操作の手順](docs/flight/Guide.txt)。HTTPS またはローカルサーバーで開いてください。初回は約 130 MB。タッチ、キーボード、マウス、キャッシュ後のオフラインプレイに対応しています。 |
+| ブラウザ短編 | [二つの短編](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.22.0/LeapOfHeaven-Web.zip)。展開して最新のデスクトップブラウザで index.html を開くと、空の街の散策と紙飛行機を楽しめます。約 14 MB。 |
 
-ゲームと映像は [Releases](https://github.com/shengyu-meng/leap-of-heaven/releases/tag/v0.22.0) から入手できます。GitHub が自動生成する Source code には写真集、ブラウザ短編、紹介資料が入っています。[SHA-256](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.22.0/SHA256SUMS.txt) ・ [動作確認の範囲](TESTING.md) ・ [クレジット](docs/Credits.txt) ・ [ライセンス表記](Notices.txt)
+ゲームと映像は [Releases](https://github.com/shengyu-meng/leap-of-heaven/releases/tag/v0.22.0) から入手できます。GitHub が自動生成する Source code には写真集、ブラウザ版と短編、紹介資料が入っています。[SHA-256](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.22.0/SHA256SUMS.txt) ・ [動作確認の範囲](TESTING.md) ・ [クレジット](docs/Credits.txt) ・ [ライセンス表記](Notices.txt)
 
 | 操作 | キーボードとマウス | タッチ操作 |
 | --- | --- | --- |
