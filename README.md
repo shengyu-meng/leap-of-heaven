@@ -29,7 +29,6 @@
 | macOS 14+ | [通用 DMG](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.22.1/LeapOfHeaven-macOS-Universal.dmg) · [Apple 芯片 ZIP](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.22.1/LeapOfHeaven-macOS-arm64.zip)。打开磁盘映像，把游戏拖进「应用程序」。本地签名，未做 Apple 公证。 |
 | Windows | [自动选择架构的安装程序](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.22.1/LeapOfHeaven-Windows-Setup.exe) · 免安装版 [x64](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.22.1/LeapOfHeaven-Windows-x64.zip) / [ARM64](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.22.1/LeapOfHeaven-Windows-arm64.zip)。压缩包需整包解压。使用 Vulkan，未签 Authenticode。 |
 | Android | [已签名 APK](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.22.1/LeapOfHeaven-Android-arm64.apk)。需 64 位 ARM 与 Vulkan，建议横屏。 |
-| iPhone / iPad | [真机用 Xcode 工程](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.22.1/LeapOfHeaven-iOS-Xcode.zip) · [未签名 IPA](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.22.1/LeapOfHeaven-iOS-Unsigned.ipa)。iOS 16+、ARM64、Metal。**IPA 不能直接安装**。需在 Mac 上用自己的 Apple 团队签名，详见[真机说明](install/iOS.txt)。 |
 | 浏览器六章 | [完整网页包](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.22.1/LeapOfHeaven-Web-SixChapters.zip) · [搭建与玩法](docs/flight/Guide.txt)。通过 HTTPS 或本机服务打开。首次约 130 MB，支持触控和键鼠，可缓存后离线玩。 |
 | 浏览器短篇 | [两个独立的网页小品](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.22.1/LeapOfHeaven-Web.zip)。解压后用现代桌面浏览器打开 index.html。云城自由观景，小城放飞纸飞机。约 14 MB。 |
 
