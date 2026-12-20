@@ -221,11 +221,39 @@ dialog[open]{display:flex;flex-direction:column;justify-content:center;align-ite
 @media(max-width:370px){:lang(en) .brand{font-size:14px;gap:4px} .brand svg{width:20px} .tools{gap:10px}.language{border:0}.tools .language{padding:0}}
 @media(max-height:550px) and (orientation:landscape){.bar{padding:10px 4% 32px}.art{height:50vw}#reels{min-height:80px;padding:9px 2vw}.lightbar{min-height:45px;padding:4px 17px}.lightbar button{width:35px;height:35px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.field{border-top:1px solid var(--rule);display:flex;align-items:center;gap:1em;padding:.4em 0 1em;color:var(--copper)}
+#listen{display:flex;gap:10px;align-items:center;min-height:44px;font:15px/1.5 var(--ui);text-align:left}
+#listen .meter{color:inherit}
+#listen[aria-pressed=false] i{animation-play-state:paused}
+#listen:hover{color:var(--ink)}
+#duration{white-space:nowrap;font-size:12px;letter-spacing:.07em}
+.staff{height:1px;flex:1;background:#a173542b}
+#passage{display:block;transform-origin:left center;height:100%;transform:scaleX(0);background:currentColor}
+@media(max-width:530px){.field{gap:.46em;font-size:12px}#listen{font-size:13px;gap:6px}#duration{font-size:10px}}
 .visitLinks{display:flex;flex-wrap:wrap;justify-content:center;gap:.6em 1.55em;margin:2.1em auto 0;font:15px/1.35 var(--ui)}
 .visitLinks a{display:inline-flex;gap:9px;align-items:center;padding:.75em 0 .63em;border-bottom:1px solid #a2775a70;letter-spacing:.03em;color:var(--ink)}
 .visitLinks a:hover,.visitLinks a:first-child{color:var(--copper);border-color:currentColor}
 .visitLinks svg{width:18px;height:18px;margin:0;color:currentColor}
 @media(max-width:600px){.visitLinks{font-size:14px;gap:.4em 1em}.visitLinks a:first-child{justify-content:center;flex-basis:100%;margin-inline:10%}}
+
+.invitation{position:relative}
+#takeoff{position:absolute;bottom:clamp(19px,4.1vh,58px);left:4.6vw;display:inline-flex;align-items:center;
+ gap:14px;min-height:49px;padding:5px 25px;color:#142a35;background:#ffe3ad;
+ border:1px solid #fff4d8;box-shadow:0 4px 24px #06182742;font:500 17px/1.25 var(--type);letter-spacing:.08em}
+#takeoff:lang(en){letter-spacing:.015em}
+#takeoff svg{width:26px;height:24px;transition:transform .33s}
+#takeoff:hover,#takeoff:focus-visible{background:#fff4d8}
+#takeoff:hover svg{transform:translate(2px,-2px)}
+@media(max-width:620px),(max-height:480px){
+ #takeoff{font-size:15px;gap:9px;padding:5px 14px;min-height:44px;bottom:20px}
+ #takeoff svg{width:21px;height:19px}
+}
+@media(max-aspect-ratio:4/5){#takeoff{bottom:12px;left:50%;transform:translateX(-50%);white-space:nowrap}}
+@media(max-aspect-ratio:4/5) and (min-aspect-ratio:3/5){
+ #takeoff{bottom:max(18px,calc(100% - 100svh + 20px));left:4.6vw;transform:none}
+}
+@media(min-aspect-ratio:8/5){#takeoff{bottom:max(20px,calc(100% - 100svh + 20px))}}
+@media(prefers-reduced-motion:reduce){#takeoff:hover svg{transform:none}}
 </style>
 </head>
 <body>
@@ -249,7 +277,7 @@ dialog[open]{display:flex;flex-direction:column;justify-content:center;align-ite
    </select><svg aria-hidden="true"><use href="#chevron"/></svg></div>
   </div>
  </div>
- <picture class="art"><source media="(max-aspect-ratio:4/5)" srcset="stills/V.webp"><img src="stills/H.webp" alt="" fetchpriority="high"></picture>
+ <div class="invitation"><picture class="art"><source media="(max-aspect-ratio:4/5)" srcset="stills/V.webp"><img src="stills/H.webp" alt="" fetchpriority="high"></picture><a id="takeoff" href="flight/index.html"><svg aria-hidden="true"><use href="#plane"/></svg><span data-t="fly"></span></a></div>
  <div id="reels"></div>
  <audio id="music" preload="none" src="breeze.m4a"></audio>
 </header>
@@ -259,7 +287,7 @@ dialog[open]{display:flex;flex-direction:column;justify-content:center;align-ite
    <svg aria-hidden="true"><use href="#plane"/></svg>
    <blockquote data-t="wish"></blockquote>
    <p data-t="story"></p>
-   <div class="visitLinks"><a href="https://github.com/shengyu-meng/leap-of-heaven/releases/tag/v0.22.1" rel="noopener" target="_blank"><span data-t="download"></span><svg aria-hidden="true"><use href="#out"/></svg></a><a href="flight/index.html" rel="noopener" target="_blank"><span data-t="playall"></span><svg aria-hidden="true"><use href="#out"/></svg></a><a href="play/index.html" rel="noopener" target="_blank"><span data-t="short"></span><svg aria-hidden="true"><use href="#out"/></svg></a><a href="https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.22.1/LeapOfHeaven-PressKit.zip" rel="noopener" target="_blank"><span data-t="presskit"></span><svg aria-hidden="true"><use href="#out"/></svg></a></div>
+   <div class="visitLinks"><a href="https://github.com/shengyu-meng/leap-of-heaven/releases/tag/v0.25.0" rel="noopener" target="_blank"><span data-t="download"></span><svg aria-hidden="true"><use href="#out"/></svg></a><a href="flight/index.html" rel="noopener" target="_blank"><span data-t="playall"></span><svg aria-hidden="true"><use href="#out"/></svg></a><a href="play/index.html" rel="noopener" target="_blank"><span data-t="short"></span><svg aria-hidden="true"><use href="#out"/></svg></a><a href="https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.0/LeapOfHeaven-PressKit.zip" rel="noopener" target="_blank"><span data-t="presskit"></span><svg aria-hidden="true"><use href="#out"/></svg></a></div>
   </div>
   <section id="journal" class="wrap" aria-labelledby="jTitle">
    <div class="rowTitle"><h2 id="jTitle"><i>01</i><span data-t="gallery"></span></h2><mark class="engrave" data-t="index"></mark></div>
@@ -271,7 +299,16 @@ dialog[open]{display:flex;flex-direction:column;justify-content:center;align-ite
      <div class="flip"><button data-move="-1"><svg><use href="#back"/></svg></button><small class="digits counter"></small><button data-move="1"><svg><use href="#next"/></svg></button></div>
     </figcaption>
    </figure>
-   <div class="thumbs"></div>
+   <div class="field">
+     <button type="button" id="listen" aria-pressed="false">
+      <span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+      <span id="fieldLabel"></span>
+     </button>
+     <div class="staff" aria-hidden="true"><i id="passage"></i></div>
+     <span class="digits" id="duration">00:00 / 00:24</span>
+     <audio id="fieldSound" preload="none"></audio>
+    </div>
+    <div class="thumbs"></div>
   </section>
  </div>
  <section id="before" class="spread" aria-labelledby="bTitle"><div class="wrap">
@@ -295,7 +332,7 @@ dialog[open]{display:flex;flex-direction:column;justify-content:center;align-ite
   <div class="columns">
    <div id="controls"></div>
    <figure class="example">
-    <video id="demo" muted playsinline controls preload="none" poster="dream/leap.webp"></video>
+    <video id="demo" muted playsinline controls preload="metadata" poster="dream/leap.webp"></video>
     <figcaption><b id="sign" hidden></b><span id="meaning"></span></figcaption>
    </figure>
   </div>
@@ -304,7 +341,7 @@ dialog[open]{display:flex;flex-direction:column;justify-content:center;align-ite
     <a target="_blank" rel="noopener" href="play/sky.html"><img src="dream/kite.webp" alt=""><span id="clouds"></span><svg aria-hidden="true"><use href="#out"/></svg></a>
     <a target="_blank" rel="noopener" href="play/breeze.html"><img src="dream/window.webp" alt=""><span id="window"></span><svg aria-hidden="true"><use href="#out"/></svg></a>
    </div>
-  <footer><div class="engrave">Leap of Heaven　/　0.22</div><a href="#start"><span data-t="back"></span><svg viewBox="0 0 24 24"><path d="M12 21V3l-7 7m7-7 7 7"/></svg></a></footer>
+  <footer><div class="engrave">Leap of Heaven　/　0.25.0<br><span data-t="by"></span></div><a href="#start"><span data-t="back"></span><svg viewBox="0 0 24 24"><path d="M12 21V3l-7 7m7-7 7 7"/></svg></a></footer>
  </div></section>
 </main>
 <dialog id="light" aria-labelledby="lTitle">
@@ -321,14 +358,18 @@ dialog[open]{display:flex;flex-direction:column;justify-content:center;align-ite
 <script>
 'use strict'
 const mediaRoot=''
-const masters=["https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.22.1/LeapOfHeaven-Trailer-Landscape-4K60.mp4", "https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.22.1/LeapOfHeaven-Trailer-Portrait-4K60.mp4", "https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.22.1/LeapOfHeaven-FullFlight-1080p60.mp4"]
+const masters=["https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.0/LeapOfHeaven-Trailer-Landscape-4K60.mp4", "https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.0/LeapOfHeaven-Trailer-Portrait-4K60.mp4", "https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.0/LeapOfHeaven-FullFlight-1080p60.mp4"]
 const films=[
  ['trailer-H.mp4','02:18','wide'],
  ['trailer-V.mp4','02:18','tall'],
  ['flight.mp4','02:14','excerpt']
 ]
 const strings={
- ...{"download": ["下载六章试玩版", "Download all six chapters", "体験版をダウンロード"], "playall": ["浏览器玩六章", "Play all six in browser", "ブラウザで全六章"], "short": ["轻量短篇", "Two short flights", "短編二作"], "presskit": ["宣传素材", "Press kit", "プレス素材"]},
+ ...{"download": ["下载六章试玩版", "Download all six chapters", "体験版をダウンロード"], "playall": ["浏览器玩六章", "Play all six in browser", "ブラウザで全六章"], "short": ["轻量短篇", "Two short flights", "短編二作"], "presskit": ["宣传素材", "Press kit", "プレス素材"], "fly": ["开始飞行", "Play now", "空を飛ぶ"]},
+ listen:['听这一章','Listen','この章を聴く'],
+ rest:['暂停','Pause','一時停止'],
+ recording:['游戏原声','In-game sound','ゲームの音'],
+ by:['simon的白日梦','Simon Shengyu Meng','Simon Shengyu Meng'],
  title:['天堂之跃','Leap of Heaven','天への跳躍'],
  subtitle:['风的回信','A Letter from the Wind','風からの返事'],
  sound:['听配乐','Score','音楽'],
@@ -342,9 +383,9 @@ const strings={
  compare:['风景手记','Field notes','風景ノート'],
  play:['试着飞一次','Take flight','飛んでみる'],
  index:['每章五帧　/　左右翻页','Five stills per chapter','各章五枚　/　左右で移動'],
- drag:['拖动分界线看变化','Drag to compare','境目を動かして比較'],
+ drag:['拖动看早期设计的变化','Drag to compare early designs','初期の風景をドラッグして比較'],
  keys:['点按键看示范','Select a control to watch','操作を選んで再生'],
- now:['现在','Now','現在'],
+ now:['调整后','After','調整後'],
  then:['调整前','Earlier','変更前'],
  previous:['上一张','Previous','前へ'],
  next:['下一张','Next','次へ'],
@@ -357,24 +398,24 @@ const strings={
  '子どもの頃、よくベッドに寝そべって、低い家並みを越えていく雲を見ていた。蝉の声、車の音、時には遠くで金属を切る音も窓から聞こえた。誰も私を呼ばない。空を飛ぶことを、午後いっぱい想像できた。'],
  studies:['窗外的两段小梦','Two small dreams','窓の向こうの小さな夢'],
  web:[
- '用电脑浏览器打开两段独立的轻量试玩。云城可以自由观景，小城从窗台放飞纸飞机。想跟随云龙飞过六章，可下载桌面版或安卓试玩版。',
- 'Open either study in a desktop browser. Explore the floating city or launch a paper plane from the window. For all six chapters with the cloud dragon, try the desktop or Android build.',
- 'パソコンのブラウザで遊べる二つの短編です。街の上を自由に飛んだり、窓辺から紙飛行機を飛ばしたり。雲の龍を追う六章の旅はパソコン版と Android 版で楽しめます。'],
+ '用电脑浏览器打开两段独立的轻量试玩。云城可以自由观景，小城从窗台放飞纸飞机。六章完整版可在浏览器中随云龙飞行，也可下载到电脑或安卓设备。',
+ 'Open either study in a desktop browser. Explore the floating city or launch a paper plane from the window. Follow the cloud dragon through all six chapters in a browser, on desktop or on Android.',
+ 'パソコンのブラウザで遊べる二つの短編です。街の上を自由に飛んだり、窓辺から紙飛行機を飛ばしたり。雲の龍を追う六章の旅はブラウザ、パソコン、Android で楽しめます。'],
  back:['回到秋千','Back to the swing','ブランコへ戻る'],
  keysLeft:['左右转向，顺着云背就能被托住','Steer along the cloud’s back to catch the wind.','左右に移動して雲の背で風に乗る'],
- keysFast:['加速与减速。松手就回到巡航','Speed up or slow down. Release to cruise.','加速と減速。離すと元の速さに'],
+ keysFast:['短暂加减速，随后回到风的速度','Ease forward or slow down for a moment. The wind takes over.','少しの間だけ加速・減速。やがて風の速さに戻る'],
  keysLift:['轻拍双臂，小幅上升或下降','Tap once to rise or dip a little.','軽く一度押して、少し上昇・下降'],
  hold:['按住空格','Hold Space','スペース長押し'],
- release:['荡起秋千。看见提示时松开','Build momentum. Let go at the cue.','ブランコをこぎ、合図で離す'],
+ release:['按得越久，荡得越高。向前时松手','Hold to swing higher. Release on the forward arc.','長く押すほど高くこぐ。前に出るとき離す'],
  press:['轻点空格','Tap Space','スペース'],
  roll:['飞行中横滚。在窗边放飞纸飞机','Roll in flight. Launch the paper plane at the window.','飛行中に横回転。窓辺で紙飛行機を飛ばす'],
  camera:['鼠标 / C','Mouse / C','マウス / C'],
  look:['左键拖动环顾，滚轮拉近拉远。按 C 回正','Drag to look, scroll to zoom. C resets the view.','ドラッグで見回す。ホイールでズーム、C で元に戻す'],
- pause:['暂停或继续。暂停后按 1–6 选章，Tab 调整选项','Pause or resume. While paused, 1–6 selects a chapter and Tab opens settings.','中断と再開。中断中は 1–6 で章を選び、Tab で設定へ']
+ pause:['暂停或继续。1–6 选章，Tab 翻到设置与版权','Pause or resume. Use 1–6 for chapters and Tab for settings and credits.','一時停止と再開。1〜6 で章を選び、Tab で設定やクレジットへ']
 }
 const chapters=[
  {
-  title:['天空之城','City in the Sky','空に浮かぶ街'],
+  title:['天堂秋千','Heaven’s Swing','天国のブランコ'],
   note:['茶室刚亮灯。等红绳荡到前面，松手，让那片云在掌心下展开。','Lights come on in the teahouse. At the top of the swing, let go. The cloud will open beneath your hands.','茶屋に灯がともる。ブランコが前に出たら手を離そう。手のひらの下に雲が広がる。'],
   views:[
    ['uhd/city','南山茶室','Nanshan Teahouse','南山の茶屋'],
@@ -388,11 +429,11 @@ const chapters=[
   title:['海上列车','The Sea Train','海上列車'],
   note:['不妨慢一点。汽笛响过，车窗里会有人向你挥手。','There’s time to drift. After the whistle, look for a wave from an open window.','少しゆっくり。汽笛が鳴ったら、開いた窓に手を振る人がいる。'],
   views:[
-   ['uhd/express','望潮站的慢车','The local at Tidewatch Station','潮見駅の各駅停車'],
-   ['sea','两岸的早晨','Morning over the strait','海峡の朝'],
+   ['uhd/express','白鹭号驶出望潮站','The Egret leaves Tidewatch','潮見駅を出るしらさぎ号'],
+   ['sea','站台上的早晨','Morning at the station','ホームの朝'],
    ['stills/wave','一方红手帕','A red handkerchief','赤いハンカチ'],
    ['stills/reply','回礼','A wave in return','手を振り返す'],
-   ['crossing','长桥上的会车','Crossing on the high bridge','大橋ですれ違い']
+   ['crossing','铁桥下并肩飞过','Beside the train, under the arch','鉄橋の下で列車と並ぶ']
   ]
  },
  {
@@ -413,7 +454,7 @@ const chapters=[
    ['moon','望月台','Moon Terrace','月見台'],
    ['stills/gate','向着月亮','Rising to the moon','月を目指して'],
    ['uhd/mirror','灯盏逐水','Lanterns on the water','水をゆく灯り'],
-   ['bridge','桥下的倒影','The bridge and its reflection','橋とその影'],
+   ['bridge','月门与倒影','The moon gate and its reflection','月の門とその水鏡'],
    ['ascent','飞过楼台','Above the terraces','楼閣を越えて']
   ]
  },
@@ -434,7 +475,7 @@ const chapters=[
   views:[
    ['dream/window','窗外的夏天','Summer at the window','窓辺の夏'],
    ['dream/roofs','低矮的屋顶','The low rooftops','低い屋根の上'],
-   ['uhd/home','飞过河畔的人家','Houses by the river','川沿いの家々'],
+   ['uhd/home','山脚下的人家','Houses at the foot of the hills','山あいの家々'],
    ['stills/ridge','跟着三只燕子','Following three swallows','三羽のツバメを追って'],
    ['dream/return','又见红绳','Two red ropes again','ふたたび、赤いロープ']
   ]
@@ -483,8 +524,42 @@ function tabs(id,names,select){
   b.onclick=()=>select(i)
  })
 }
+const recording=$('#fieldSound')
+let fieldChapter=-1,restoreRecording=false
+const themes=[
+ ['云中来客','A visitor','雲の客人'],
+ ['车窗与潮声','Passing trains','潮騒と列車'],
+ ['雨里的一管箫','Xiao in the rain','雨の中の簫'],
+ ['月下的低弦','Moonlit strings','月下の弦'],
+ ['星座亮起来','Constellations','星のまたたき'],
+ ['窗外的蝉','Cicadas','窓の外の蝉']
+]
+function playingField(){
+ const action=t(recording.paused?'listen':'rest')
+ const title=txt(themes[chapter])
+ $('#listen').setAttribute('aria-pressed',String(!recording.paused))
+ $('#fieldLabel').textContent=action+'　·　'+title
+ a11y($('#listen'),action+' · '+t('recording')+' · '+txt(chapters[chapter].title))
+ const at=Math.min(24,recording.currentTime||0)
+ $('#duration').textContent='00:'+String(Math.floor(at)).padStart(2,'0')+' / 00:24'
+ $('#passage').style.transform='scaleX('+at/24+')'
+}
+function startField(){
+ music.pause()
+ recording.play().catch(playingField)
+}
+$('#listen').onclick=()=>recording.paused?startField():recording.pause()
+recording.onplay=recording.onpause=recording.ontimeupdate=recording.onended=playingField
 function chapterView(c,v=0){
  chapter=(c+chapters.length)%chapters.length
+ if(fieldChapter!==chapter){
+  const keep=!recording.paused
+  recording.pause()
+  fieldChapter=chapter
+  recording.src=mediaRoot+'listening/'+n(chapter)+'.m4a'
+  if(keep)startField()
+ }
+ playingField()
  const part=chapters[chapter],max=part.views.length
  view=(v+max)%max
  const [name,...labels]=part.views[view]
@@ -538,7 +613,7 @@ function mixer(){
  $('#song').textContent=text
  a11y($('#sound'),text)
 }
-function musicOn(){music.play().catch(mixer)}
+function musicOn(){recording.pause();music.play().catch(mixer)}
 music.onplay=music.onpause=mixer
 music.volume=.82
 $('#sound').onclick=()=>music.paused?musicOn():music.pause()
@@ -562,6 +637,8 @@ function subtitlesFor(title){
  jpTrack.mode=locale===2?'showing':'disabled'
 }
 function watch([source,,title]){
+ restoreRecording=!recording.paused
+ recording.pause()
  resume=!music.paused
  music.pause()
  $('#lTitle').textContent=t('title')+'　/　'+t(title)
@@ -583,23 +660,26 @@ dialog.onclose=()=>{
  video.load()
  plate.removeAttribute('src')
  if(resume)musicOn()
+ else if(restoreRecording)startField()
+ restoreRecording=false
  resume=false
 }
 const actions=[
  ['start',[
   [0,'','听一听风。','Listen for the wind.','風の音を聞いて。'],
-  [34,'Space','按住，让秋千荡起来。','Hold to swing higher.','押し続けて、高くこぐ。'],
-  [120,'↗','松开，让惯性带你飞出去。','Let go and let the swing carry you.','手を離すと、勢いに乗って飛び出す。']
+  [15,'Space','按住，让秋千荡起来。','Hold to swing higher.','押し続けて、高くこぐ。'],
+  [176,'↗','松开，让惯性带你飞出去。','Let go and let the swing carry you.','手を離すと、勢いに乗って飛び出す。']
  ]],
  ['course',[
   [0,'','飞偏时，手边的两道雾丝会散开。','Drift away and the trails at your fingertips dissolve.','風を外れると、指先の白い筋が消える。'],
-  [138,'→','往右一点，风会接住你。','Drift right. The wind will catch you.','少し右へ。風が受けとめてくれる。'],
-  [298,'D','向右靠近云背。','Steer right toward the cloud.','右へ寄って、雲の背へ。'],
-  [351,'','手放松，等雾从指尖再飘出来。','Relax. Watch the mist gather at your hands again.','指先にまた霧が集まるのを待つ。']
+  [211,'→','往右一点，风会接住你。','Drift right. The wind will catch you.','少し右へ。風が受けとめてくれる。'],
+  [332,'D','向右靠近云背。','Steer right toward the cloud.','右へ寄って、雲の背へ。'],
+  [385,'','手放松，等雾从指尖再飘出来。','Relax. Watch the mist gather at your hands again.','指先にまた霧が集まるのを待つ。']
  ]],
  ['pace',[
   [0,'','顺着风，双臂张开。','Open your arms to the wind.','風に向かって腕を開く。'],
   [35,'S','慢下来，让列车先走。看，云龙还在前面等你。','Slow down. The train passes, but the dragon waits.','速度を落とす。列車が先に進んでも、龍は待っている。'],
+  [238,'','按住不放，速度也会慢慢恢复。','Even if you hold the key, the breeze returns you to cruising speed.','押し続けても、少しずつ元の速さに戻る。'],
   [294,'','松开减速，保持方向，距离会慢慢缩短。','Release the brake and hold your line. The gap closes on its own.','減速をやめて進むと、自然に距離が縮まる。'],
   [446,'W','双手前伸，主动加速。','Reach forward to pick up speed.','手を前へ伸ばして加速。'],
   [546,'','回到巡航。','Cruise again.','元の速さに戻る。']
@@ -616,13 +696,15 @@ const actions=[
  ]],
  ['look',[
   [0,'','转头看看身边的月光。','Look around in the moonlight.','月明かりの中を見回す。'],
-  [43,'↔','按住左键拖动，滚轮拉近。','Drag with the left button and scroll to zoom.','左ボタンでドラッグ。ホイールで近づく。'],
+  [53,'↔','按住左键拖动，滚轮拉近。','Drag with the left button and scroll to zoom.','左ボタンでドラッグ。ホイールで近づく。'],
   [198,'','松开后，视角留在这里。','Let go. The view stays here.','離しても、視点はそのまま。'],
   [285,'C','回到女孩身后。','Return to the view from behind.','少女の後方に戻る。']
  ]],
  ['pause',[
   [0,'','想停一会儿，就在这里。','Take a moment here.','ここで、少し休もう。'],
   [56,'Esc','暂停时也可以选章，或按 Tab 调整选项。','While paused, choose a chapter or use Tab for settings.','中断中は章を選ぶか、Tab で設定へ。'],
+  [95,'Tab','在选项里切换语言和画质。','Choose language and picture settings.','言語や画質を選ぶ。'],
+  [132,'Tab','再按一次，翻到署名页。','Press again for credits.','もう一度押すとクレジットへ。'],
   [178,'H','接着刚刚的动作飞。','Continue exactly where you paused.','止めた瞬間から、また飛び始める。']
  ]]
 ]

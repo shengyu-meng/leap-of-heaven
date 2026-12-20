@@ -3,7 +3,7 @@ Leap of Heaven　/　Two short flights
 天への跳躍　・　窓の向こうの二つの夢
 
 在电脑上解压整个目录，双击 index.html。需要支持 WebGL 2 和 DecompressionStream 的新版浏览器。
-天空之城是自由观景飞行。长按画面，等秋千荡起再松开。滑翔时左右拖动。
+天堂秋千是自由观景飞行。长按画面，等秋千荡起再松开。滑翔时左右拖动。
 在午后的风里轻点放飞纸飞机。点菜单可返回选景。推荐横屏并戴上耳机。
 
 手机端可从 HTTPS 站点访问此文件夹。等「可离线游玩」出现，或在 iPhone 的 Safari 中用
@@ -12,7 +12,7 @@ Leap of Heaven　/　Two short flights
 两段轻量短篇各有自己的飞行体验。六章连续旅程与乘风玩法请下载原生试玩版。
 
 Extract the whole folder, then open index.html in a recent desktop browser with WebGL 2
-and DecompressionStream. Hold and release to take off in City in the Sky. Swipe to steer.
+and DecompressionStream. Hold and release to take off in Heaven’s Swing. Swipe to steer.
 Tap to launch the paper plane in Afternoon Breeze. Open the menu to return to the two flights.
 
 To play on mobile, visit this folder on an HTTPS host. Wait for Ready offline. On iPhone,

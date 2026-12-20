@@ -1,7 +1,7 @@
 // Scope all fetches and cache maintenance to this installation only.
 const root=self.registration.scope
 const prefix='wind-flights:'+root+':'
-const store=prefix+'0f4a8456e87586218262'
+const store=prefix+'0ad2c5639d4a4a6936cb'
 const files=["index.html", "sky.html", "breeze.html", "sky.webp", "breeze.webp", "app.webmanifest", "icon.png", "large.png", "touch.png"]
 const allowed=new Set(files.map(name=>new URL(name,root).href))
 self.addEventListener('install',event=>{

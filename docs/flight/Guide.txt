@@ -1,7 +1,11 @@
 天堂之跃  /  Leap of Heaven  /  天への跳躍
-0.22.1   ·   Six chapters   ·   WebGL 2
+0.25.0   ·   Six chapters   ·   WebGL 2
 
 中文
+
+下载 ZIP 后先完整解压，电脑上有 Python 3.9 或更新版本时，可在 Local
+文件夹里打开 Play.command（Mac）或 Play.cmd（Windows）。请保留窗口，
+玩完按 Ctrl+C 关闭。这个小工具只在本机运行，8 小时后自动停止。
 
 这是完整六章的浏览器试玩版。推荐较新的浏览器、较好的显卡和横屏。
 首次点击「登上秋千」下载游戏。绘制第一片云时，请稍等片刻。
@@ -19,6 +23,10 @@ iPhone 请在 Safari 中轻点分享，选择「添加到主屏幕」，作为�
 
 English
 
+After unzipping, open Local/Play.command on macOS or Local/Play.cmd on Windows
+with Python 3.9 or newer installed. Keep the terminal open while you play.
+The server listens only on this device. Ctrl+C stops it. It closes after 8 hours.
+
 This WebGL 2 edition contains all six chapters. Use a recent browser and a capable GPU.
 Play in landscape. Press Take flight to download. The first sky takes time to draw.
 On HTTPS, look for Ready to play offline on a return visit. On iPhone, use Safari’s Share
@@ -35,6 +43,10 @@ Tap Q or E to lift or dip. Drag to look around. Scroll to zoom. C centres the vi
 Pause with H or Esc. Listen for the wind. Stay with the cloud and let it carry you.
 
 日本語
+
+ZIP を展開し、Python 3.9 以降のあるパソコンで Local フォルダの
+Play.command（Mac）または Play.cmd（Windows）を開きます。この端末だけで
+動きます。遊び終わったら Ctrl+C で閉じてください。8 時間で自動終了します。
 
 全六章のブラウザ体験版です。新しいブラウザと描画性能に余裕のある端末で、横向きでお楽しみください。
 「ブランコへ」を押すとダウンロードが始まります。最初の空を描くのに少し時間がかかります。
@@ -67,3 +79,19 @@ Godot 4.8   ·   Single-threaded WebAssembly   ·   No cross-origin isolation re
 Offline support depends on Service Workers and free local storage.
 Credits and license notices are provided alongside this file in Notices.txt.
 https://support.apple.com/guide/iphone/open-as-web-app-iphea86e5236/ios
+
+画质与回访  /  Picture settings  /  画質の設定
+
+按 H、Esc 或右上角的暂停按钮，打开「选项与操作」。分辨率最高可选
+2560 × 1440。开启动态画质后，游戏会随负载暂时降低内部渲染分辨率。
+网页版对云层和水面反射作了适配。想看完整的体积云细节，推荐原生版。
+
+Press H or Esc, or tap pause, then choose Options & controls. The resolution
+limit goes up to 2560 × 1440. Automatic quality can lower the internal render
+size under load. Clouds and water reflections use a WebGL path. For the
+finest cloud detail, try the desktop game.
+
+H、Esc、または右上の一時停止ボタンから「設定と操作」を開きます。
+解像度は最大 2560 × 1440。自動画質では負荷に応じて内部解像度が下がります。
+雲や水面の反射にはブラウザ用の描画処理を使います。雲の細部をじっくり
+楽しむにはパソコン版がおすすめです。

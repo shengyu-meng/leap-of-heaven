@@ -25,8 +25,8 @@ const labels={
   local:['解压后请通过本地服务器或 HTTPS 站点打开。','Use a local server or an HTTPS site. See the guide.','ローカルサーバーか HTTPS から開いてください。'],
   bad:['需要支持 WebGL 2 和解压缩的新版浏览器。','A browser with WebGL 2 and DecompressionStream is required.','WebGL 2 と DecompressionStream が必要です。'],
   interrupted:['加载中断了。请检查网络或关闭其他页面再试。','Loading stopped. Check the connection or close other tabs and retry.','読み込みに失敗しました。接続を確認して再度お試しください。'],
-  chapters:[['天空之城','海上列车','风之峡谷','镜海','星河','午后的风'],['City in the Sky','The Sea Train','Valley of the Wind','Sea of Mirrors','River of Stars','Afternoon Breeze'],['空に浮かぶ街','海上列車','風の峡谷','鏡の海','星の河','午後の風']],
-  menu:['章节','Chapters','章を選ぶ'],options:['选项与操作','Options & controls','設定と操作'],paused:['暂停','Paused','一時停止']
+  chapters:[['天堂秋千','海上列车','风之峡谷','镜海','星河','午后的风'],['Heaven’s Swing','The Sea Train','Valley of the Wind','Sea of Mirrors','River of Stars','Afternoon Breeze'],['天国のブランコ','海上列車','風の峡谷','鏡の海','星の河','午後の風']],
+  credits:['关于与版权','Credits','クレジット'],menu:['章节','Chapters','章を選ぶ'],options:['选项与操作','Options & controls','設定と操作'],paused:['暂停','Paused','一時停止']
 }
 const supported=['zh','en','ja']
 let lang,offline=false,progress=0,started=false,active=false,reason='',timer
@@ -36,7 +36,7 @@ try{const pref=localStorage.getItem(savedKey);if(supported.includes(pref))window
 const word=key=>labels[key][lang]
 function state(){
   const [n,where]=String(window.flightStage||'1-menu').split('-')
-  const sub=['options','paused','menu'].includes(where)?word(where):word('chapters')[n-1]
+  const sub=['credits','options','paused','menu'].includes(where)?word(where):word('chapters')[n-1]
   canvas.setAttribute('aria-label',word('title')+' · '+sub)
 }
 function describe(){

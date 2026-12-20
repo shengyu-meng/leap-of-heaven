@@ -1,19 +1,19 @@
 天堂之跃  /  Leap of Heaven  /  天への跳躍
-0.22.1  ·  A Letter from the Wind
+0.25.0  ·  A Letter from the Wind
 
 中文
 
-选择章节后，按住空格荡起秋千。听见风，松开手。
+选择章节后，按住空格荡起秋千。向前荡时松手，会飞得更远。
 A、D 或左右方向键转向。顺着云背就能滑翔，不必一直加速。
 W 加速，S 减速。轻按 Q 抬升、E 下探。空格横滚。
-拖动鼠标环视，滚轮缩放，C 或右键回正。按 Esc 或 H 暂停、选章、继续。
+拖动鼠标环视，滚轮缩放，C 或右键回正。按 Esc 或 H 暂停、选章或查看版权。
 窗边轻点或按空格放飞纸飞机。跟着雨燕，越过山。
 设置里的动态画质以 30 帧为目标。菜单语言可单独切换。
 首次进入时需准备天空与光影，可能要稍等片刻。
 
 English
 
-Choose a chapter, then hold Space to swing. Let go when you hear the wind.
+Choose a chapter, then hold Space to swing. Release on the forward swing to fly farther.
 Steer with A and D or the arrow keys. Stay in the cloud to glide at cruising speed.
 W speeds up, S slows down. Tap Q to rise or E to dip. Press Space to roll.
 Drag to look around. Scroll to zoom. C or right click resets your view.

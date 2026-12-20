@@ -14,7 +14,7 @@ Let go of a swing high above the streets and ride the air behind a dragon made o
 
 Where did you imagine taking off from?
 
-*Filmed inside the six chapters of Leap of Heaven 0.22, with custom game cameras, retiming, colour grading and a score written for this trailer.*
+*Filmed inside the six chapters of Leap of Heaven 0.25.0, with custom game cameras, retiming, colour grading and a score written for this trailer.*
 
 ## Portrait release
 
@@ -30,6 +30,6 @@ Leap of Heaven. A flight in six chapters.
 
 ## Playing the demo
 
-Hold Space to swing, then let go at the cue. On your first flight, try using just A and D to follow the bend in the cloud. Wisps trailing from your fingertips mean the air is holding you up. If you fall behind, ease off the brake and stay in the current.
+Hold Space to swing higher, then let go on the forward arc. On your first flight, try using just A and D to follow the bend in the cloud. Wisps trailing from your fingertips mean the air is holding you up. If you fall behind, ease off the brake and stay in the current.
 
-W and S change speed. Tap Q or E to rise or dip. Press Space to roll. Drag to look around, scroll to zoom, and press C to return to the chase camera. H or Esc pauses the game. Press 1–6 in the menu to visit any chapter. Play the six chapters on macOS, Windows or Android. On a phone, hold the paper plane button and release. Steer with your left thumb.
+W and S change speed. Tap Q or E to rise or dip. Press Space to roll. Drag to look around, scroll to zoom, and press C to return to the chase camera. H or Esc pauses the game. Press 1–6 in the menu to visit any chapter. Play the six chapters on macOS, Windows, Android or in a browser. On a phone, hold the paper plane button and release. Steer with your left thumb.
