@@ -1,0 +1,62 @@
+Leap of Heaven Free Sharing License 1.0
+SPDX-License-Identifier: LicenseRef-Leap-of-Heaven-Free-Sharing-1.0
+
+Copyright (c) 2026 Simon Shengyu Meng
+
+1. What this license covers
+
+This is a custom license for the original program code of Leap of Heaven
+that Simon Shengyu Meng makes available under these terms (the "Code").
+It covers original game scripts, shaders, web code and development tools.
+It does not grant rights in artwork, music, writing or other creative
+content, even when embedded in a source file. See GAME-TERMS.md for the
+game, unofficial builds, media and gameplay sharing.
+
+2. Permission
+
+Subject to the conditions below, you may use, study, copy, modify, merge,
+compile and run the Code, make derivative works, and publish, host and
+redistribute the original or modified Code in source or compiled form,
+free of charge. You may also distribute patches. No source disclosure
+is required.
+
+3. Free sharing and attribution
+
+Do not sell the Code or versions derived from it. This includes charging
+for a copy, download, unlock or access, or supplying it as part of a paid
+bundle or a members-only paid offering. This condition applies to original
+and modified copies, patches and builds to the extent they use the Code.
+
+Retain the author credit, copyright notice and this license with copies
+and substantial portions you distribute. For a packaged build these may
+accompany the download or be supplied via a clear link to the terms.
+Mark modified versions as unofficial and identify your changes. Recipients
+receive these permissions directly from the author. Do not remove these
+conditions from the Code or offer broader rights in it. You keep your
+rights in your own independent work.
+
+4. No Claude
+
+No rights under this license are granted to Anthropic, PBC, its successors
+or assigns, companies that control it, that it controls or that are under
+common control with it, or anyone acting on behalf of or at the direction
+of those parties. This includes their automated systems when operating
+for their benefit, such as Claude, Claude Code and ClaudeBot.
+
+The author reserves all rights against those parties, including for
+crawling, indexing, retention, text and data mining, training, fine-tuning,
+distillation and evaluation. Do not knowingly supply them with the Code
+or works derived from it for their own use. Independent users may choose
+their own tools for their own purposes. Doing so grants those parties no
+rights to keep or use the Code for themselves.
+
+5. Other rights and warranty
+
+Third-party components retain their original licenses or public domain
+dedications. This license covers only rights the author can grant and
+does not restrict rights you have by law or under a separate valid grant.
+All rights not granted are reserved.
+
+To the extent permitted by law, the Code is provided as is, without
+warranty. The author accepts no liability for loss or damage arising
+from its use.

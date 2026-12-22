@@ -92,6 +92,12 @@ Windows, Linux and Android require Vulkan support.
 
 This repository contains the game builds, browser editions and press materials. GitHub’s automatic `Source code` archives do not include the full Godot project. I used AI tools for programming, some textures, music production and editing.
 
+## Playing and sharing
+
+Feel free to share the game with friends and record your flight. You can also modify the code and share mods and patches for free. Mark your releases as unofficial and keep the original credits and license. Neither the game nor its modified versions may be sold.
+
+[Game and media terms](GAME-TERMS.md)　·　[Code license, including the No Claude clause](LICENSE)
+
 ## Acknowledgments
 
 My thanks to Jenova Chen, whose *Journey* helped inspire *Leap of Heaven*.
