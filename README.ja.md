@@ -92,4 +92,8 @@ Windows、Linux、Android では Vulkan が必要です。
 
 このリポジトリには、各機種向けのゲーム、ブラウザ版、紹介資料を収めています。GitHub が自動生成する `Source code` には、Godot の開発プロジェクト一式は含まれません。プログラミング、一部のテクスチャ、音楽制作、映像編集に AI を活用しました。
 
+## 謝辞
+
+『天への跳躍』の創作にインスピレーションをくれた『風ノ旅ビト』と、ジェノヴァ・チェンさんに感謝します。
+
 [クレジット](docs/Credits.txt)　·　[第三者のライセンス](Notices.txt)　·　[Simon Shengyu Meng](https://hyperint.net/)

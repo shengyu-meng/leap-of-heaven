@@ -92,4 +92,8 @@ Windows, Linux and Android require Vulkan support.
 
 This repository contains the game builds, browser editions and press materials. GitHub’s automatic `Source code` archives do not include the full Godot project. I used AI tools for programming, some textures, music production and editing.
 
+## Acknowledgments
+
+My thanks to Jenova Chen, whose *Journey* helped inspire *Leap of Heaven*.
+
 [Credits](docs/Credits.txt)　·　[Third-party notices](Notices.txt)　·　[Simon Shengyu Meng](https://hyperint.net/)

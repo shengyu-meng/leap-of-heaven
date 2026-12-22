@@ -92,4 +92,8 @@ Windows、Linux 和 Android 都需要 Vulkan 支持。
 
 这里提供游戏发行版、网页游戏和媒体素材。GitHub 自动生成的 `Source code` 压缩包不包含完整的 Godot 开发工程。编程、部分贴图、音乐制作和剪辑使用了 AI 辅助。
 
+## 致谢
+
+感谢陈星汉的《风之旅人》对《天堂之跃》的启发。
+
 [创作署名](docs/Credits.txt)　·　[第三方许可](Notices.txt)　·　[simon的白日梦](https://hyperint.net/)
