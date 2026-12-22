@@ -1,8 +1,8 @@
-[![Two red ropes, a swing and a city above the clouds](docs/stills/H.webp)](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.0/LeapOfHeaven-Trailer-Landscape-1080p60.mp4)
+[![Two red ropes, a swing and a city above the clouds](docs/stills/H.webp)](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-Trailer-Landscape-1080p60.mp4)
 
 # Leap of Heaven · A Letter from the Wind
 
-[中文](README.md)　**English**　[日本語](README.ja.md)　　 [Play the demo](https://github.com/shengyu-meng/leap-of-heaven/releases/tag/v0.25.0) · [Landscape trailer](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.0/LeapOfHeaven-Trailer-Landscape-1080p60.mp4) · [Portrait trailer](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.0/LeapOfHeaven-Trailer-Portrait-1080p60.mp4) · [Full flight](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.0/LeapOfHeaven-FullFlight-1080p60.mp4)
+[中文](README.md)　**English**　[日本語](README.ja.md)　　 [Play the demo](https://github.com/shengyu-meng/leap-of-heaven/releases/tag/v0.25.1) · [Landscape trailer](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-Trailer-Landscape-1080p60.mp4) · [Portrait trailer](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-Trailer-Portrait-1080p60.mp4) · [Full flight](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-FullFlight-1080p60.mp4)
 
 > When I was little, I knew exactly which window I would fly out of.
 
@@ -22,17 +22,19 @@ Let go of the swing. A dragon takes shape in the clouds ahead, leaving a current
 | [![The moon gate](docs/stills/gate.webp)](docs/uhd/mirror.webp) | [![A clock in the stars](docs/stills/stars.webp)](docs/uhd/stars.webp) | [![Swifts above the town](docs/stills/ridge.webp)](docs/uhd/home.webp) |
 | **04　Sea of Mirrors**<br>Skim the lake to wake the lanterns, one by one. | **05　River of Stars**<br>Listen for five notes and watch a letter fold itself. | **06　Afternoon Breeze**<br>Let the paper plane go. Beyond the hills, two red ropes hang from the clouds. |
 
-## Download 0.25.0
+## Download 0.25.1
+
+Look for the girl on the swing on the new app icon. Both trailers have Chinese and English subtitles. Select Japanese in the gallery to see Japanese subtitles.
 
 | Platform | Build |
 | --- | --- |
-| macOS 14+ | [Universal DMG](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.0/LeapOfHeaven-macOS-Universal.dmg) · [Apple silicon ZIP](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.0/LeapOfHeaven-macOS-arm64.zip). Drag the app into Applications. Ad hoc signature only. This build has no Apple notarization. |
-| Windows | [Installer for both architectures](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.0/LeapOfHeaven-Windows-Setup.exe) · Portable [x64](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.0/LeapOfHeaven-Windows-x64.zip) / [ARM64](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.0/LeapOfHeaven-Windows-arm64.zip). Extract the whole folder. Requires Vulkan. No Authenticode signature. |
-| Android | [Signed APK](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.0/LeapOfHeaven-Android-arm64.apk). Requires 64-bit ARM and Vulkan. Play in landscape. |
-| Web, full journey | [All six chapters](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.0/LeapOfHeaven-Web-SixChapters.zip) · [Hosting and play guide](docs/flight/Guide.txt). Serve over HTTPS or on localhost. About 160 MB on first launch, with touch, keyboard, mouse and offline caching. |
-| Short flights | [Two standalone web studies](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.0/LeapOfHeaven-Web.zip). Extract the folder and open index.html in a modern desktop browser. Explore the city or launch the paper plane. About 14 MB. |
+| macOS 14+ | [Universal DMG](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-macOS-Universal.dmg) · [Apple silicon ZIP](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-macOS-arm64.zip). Drag the app into Applications. Ad hoc signature only. This build has no Apple notarization. |
+| Windows | [Installer for both architectures](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-Windows-Setup.exe) · Portable [x64](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-Windows-x64.zip) / [ARM64](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-Windows-arm64.zip). Extract the whole folder. Requires Vulkan. No Authenticode signature. |
+| Android | [Signed APK](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-Android-arm64.apk). Requires 64-bit ARM and Vulkan. Play in landscape. |
+| Web, full journey | [All six chapters](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-Web-SixChapters.zip) · [Hosting and play guide](docs/flight/Guide.txt). Serve over HTTPS or on localhost. About 160 MB on first launch, with touch, keyboard, mouse and offline caching. |
+| Short flights | [Two standalone web studies](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-Web.zip). Extract the folder and open index.html in a modern desktop browser. Explore the city or launch the paper plane. About 14 MB. |
 
-Use [Releases](https://github.com/shengyu-meng/leap-of-heaven/releases/tag/v0.25.0) to download the game and films. GitHub’s automatic source archives contain the gallery, the browser editions and press materials. [Verify your download](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.0/SHA256SUMS.txt) · [Test coverage](TESTING.md) · [Credits](docs/Credits.txt) · [Third-party notices](Notices.txt)
+Use [Releases](https://github.com/shengyu-meng/leap-of-heaven/releases/tag/v0.25.1) to download the game and films. GitHub’s automatic source archives contain the gallery, the browser editions and press materials. [Verify your download](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/SHA256SUMS.txt) · [Test coverage](TESTING.md) · [Credits](docs/Credits.txt) · [Third-party notices](Notices.txt)
 
 | Action | Keyboard and mouse | Touch in landscape |
 | --- | --- | --- |
@@ -49,11 +51,11 @@ Unzip the full web edition and run `Local/Play.command` on Mac or `Local/Play.cm
 
 [Video previews](docs/trailer-H.mp4) · [Portrait](docs/trailer-V.mp4) · [Gameplay excerpt](docs/flight.mp4)　[Landscape contact sheet](press/Index-H.jpg) · [Portrait contact sheet](press/Index-V.jpg)
 
-[Landscape 4K](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.0/LeapOfHeaven-Trailer-Landscape-4K60.mp4) · [Portrait 4K](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.0/LeapOfHeaven-Trailer-Portrait-4K60.mp4) · [Full flight · 09′40″](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.0/LeapOfHeaven-FullFlight-1080p60.mp4) · [Offline gallery](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.0/LeapOfHeaven-Gallery.zip)
+[Landscape 4K](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-Trailer-Landscape-4K60.mp4) · [Portrait 4K](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-Trailer-Portrait-4K60.mp4) · [Full flight · 09′40″](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-FullFlight-1080p60.mp4) · [Offline gallery](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-Gallery.zip)
 
-Both cuts of *A Letter from the Wind* run **2 minutes 18 seconds**. They were filmed separately inside the game, edited at 60 fps and colour graded to a new score. The continuous gameplay recording uses replayed input, the usual chase camera and in-game sound. Some encounters only happen on return visits.
+Both cuts of *A Letter from the Wind* run **2 minutes 46.5 seconds**. They were filmed separately inside the game, edited at 60 fps and colour graded to a new score. The continuous gameplay recording uses replayed input, the usual chase camera and in-game sound. Some encounters only happen on return visits.
 
-[English copy](press/en.md) · [中文宣传文案](press/zh.md) · [日本語紹介文](press/ja.md) · [Two covers, 40 stills in 4K, subtitles and music](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.0/LeapOfHeaven-PressKit.zip)
+[English copy](press/en.md) · [中文宣传文案](press/zh.md) · [日本語紹介文](press/ja.md) · [Two covers, 40 stills in 4K, subtitles and music](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-PressKit.zip)
 
 Built in Godot from the creator’s memories of a small town. The production used AI assistance in programming, some textures, scoring and editing. Select an image above for a view from the game. In the offline gallery you can play the score, watch the controls in motion and compare two versions of each landscape.
 

@@ -1,13 +1,13 @@
 # 试玩前　Before you fly　遊ぶ前に
 
-[中文](README.md)　[English](README.en.md)　[日本語](README.ja.md)　[0.25.0](https://github.com/shengyu-meng/leap-of-heaven/releases/tag/v0.25.0)
+[中文](README.md)　[English](README.en.md)　[日本語](README.ja.md)　[0.25.1](https://github.com/shengyu-meng/leap-of-heaven/releases/tag/v0.25.1)
 
 ## 中文
 
 本次为可离线试玩的开发版本。六章从菜单都可直接进入。第一次启动会准备场景与着色器，请稍候。运行画质与帧率取决于设备。电影是按固定时间步长录制的，60 fps 是影片帧率。
 
 - **macOS**　Apple 芯片的 Mac 上完成了 Metal 画面和六章回放。通用 DMG 重新挂载后检查了签名。Intel 版本在 Rosetta 下验证到启动。没有 Developer ID 签名和公证，系统可能阻止打开。
-- **Windows**　x64 安装程序在 Wine 11 下从 0.22.1 升级，完成六章回放、Vulkan 画面检查和卸载。ARM64 版核对了可执行文件架构与游戏数据。两个架构均待原生 Windows 实测。未签发 Authenticode，系统可能显示未知发布者。
+- **Windows**　x64 安装程序在 Wine 11 下从 0.25.0 升级，完成六章回放、Vulkan 画面检查和卸载。ARM64 版核对了可执行文件架构与游戏数据。两个架构均待原生 Windows 实测。未签发 Authenticode，系统可能显示未知发布者。
 - **Android**　arm64-v8a，最低 API 24，目标 API 36，需要支持 Vulkan 的设备。签名与压缩包对齐已验证。在 Android 15 ARM64 模拟器上验证了覆盖安装、三种语言、六章触控、暂停和纸飞机归来。尚未测试实体手机。
 - **网页六章**　适配 WebGL 2，浏览器里使用另一套云雾和反射绘制方式。已在 Mac 上用 Chromium 和 WebKit 测试六章、音频输出、暂停和离线重开。需要较好的显卡和足够内存。尚未在 iPhone 上实测。需要本地服务或 HTTPS 托管，请看[网页版说明](docs/flight/Guide.txt)。
 - **网页短篇**　在 Chromium 和 WebKit 中检查了两段飞行、横竖屏和离线缓存。手机添加到主屏幕后需先在 HTTPS 站点完成一次加载。详见[网页指南](docs/play/Guide.txt)。
@@ -19,7 +19,7 @@
 This offline development build lets you start from any chapter. Allow some time for scene and shader preparation on first launch. Film footage was recorded with a fixed timestep. Rendering performance varies by device.
 
 - **macOS** was tested on Apple silicon with Metal and six chapters of replay. The Universal DMG was remounted and its signature checked. The Intel binary passed a Rosetta startup check. The app has no Developer ID or Apple notarization and macOS may block it.
-- **Windows** x64 upgrade from 0.22.1, the six-chapter replay, Vulkan output and removal were tested under Wine 11. ARM64 checks cover the executable architecture and data. Both still need native Windows testing. The installer is unsigned and Windows may show an unknown publisher.
+- **Windows** x64 upgrade from 0.25.0, the six-chapter replay, Vulkan output and removal were tested under Wine 11. ARM64 checks cover the executable architecture and data. Both still need native Windows testing. The installer is unsigned and Windows may show an unknown publisher.
 - **Android** uses arm64-v8a and Vulkan, with minimum API 24 and target API 36. Signature and alignment verified. Updates, three languages, touch input in all chapters, pause and the paper plane’s return were checked on an Android 15 ARM64 emulator. Physical device testing is pending.
 - **Full web game** uses WebGL 2 with adapted clouds and reflections. All six chapters, audio output, pause and offline relaunch were checked in Chromium and WebKit on a Mac. A capable GPU and sufficient memory are important. No physical iPhone test yet. See the [setup and play guide](docs/flight/Guide.txt) for HTTPS and localhost.
 - **Web studies** were played in Chromium and WebKit. Checks include both orientations and offline caching. Mobile home screen use needs an initial load from HTTPS. See the [browser guide](docs/play/Guide.txt).
@@ -40,7 +40,7 @@ Use only the files in this project’s release. Check the SHA-256 digest and dec
 
 ## SHA-256
 
-[SHA256SUMS.txt](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.0/SHA256SUMS.txt)
+[SHA256SUMS.txt](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/SHA256SUMS.txt)
 
 macOS
 

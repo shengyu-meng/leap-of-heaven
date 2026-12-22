@@ -1,45 +1,55 @@
 1
-00:00:04,240 --> 00:00:08,320
-三十年了，我还记得那阵风。
-Thirty years on, I still remember that breeze.
+00:00:00,060 --> 00:00:05,570
+那年夏天，我给长大后的自己写了封信。
+One summer, I wrote to my future self.
 
 2
-00:00:09,480 --> 00:00:15,940
-小时候，我常躺在床上，看云越过屋顶。
-As a child, I’d lie in bed and watch the clouds drift over the rooftops.
+00:00:07,750 --> 00:00:13,110
+「后来，你学会飞了吗？」
+“Did we ever learn to fly?”
 
 3
-00:00:17,040 --> 00:00:22,290
-风能托住云，也能托住我吗？
-If the wind could carry clouds, could it carry me?
+00:00:20,040 --> 00:00:24,540
+我借着龙的风，
+I rode the dragon’s wind
 
 4
-00:00:31,560 --> 00:00:35,940
-循着云龙的轨迹，借风滑翔。
-Turn with the cloud dragon and glide in its wake.
+00:00:29,910 --> 00:00:35,520
+把回信送往那个夏天。
+to carry my reply back to that summer.
 
 5
-00:00:58,020 --> 00:01:02,830
-轻拍双臂，穿过山间的雨。
-A beat of your arms lifts you through the rain.
+00:00:38,960 --> 00:00:42,160
+小小的信封，能装下多少？
+How much could one envelope hold?
 
 6
-00:01:22,720 --> 00:01:26,960
-轻掠水面，点亮一湖月色。
-Skim the lake and watch the moonlight bloom.
+00:00:50,330 --> 00:00:54,530
+海上列车的一声汽笛，
+A train whistle drifting out to sea,
 
 7
-00:01:51,210 --> 00:01:56,745
-这一次，我飞过了那片屋顶。
-This time, I flew over those rooftops.
+00:01:16,410 --> 00:01:22,030
+一场在山谷里拐了弯的雨，
+rain winding through the hills,
 
 8
-00:02:02,820 --> 00:02:08,830
-那阵风，真的接住了我。
-The wind caught me after all.
+00:01:33,870 --> 00:01:38,160
+还有一整湖的月光。
+and a whole lake of moonlight.
 
 9
-00:02:10,430 --> 00:02:18,000
+00:01:57,260 --> 00:02:02,120
+最后，我只写了两个字。
+In the end, I wrote just two words.
+
+10
+00:02:15,660 --> 00:02:20,900
+「会了。」
+“We did.”
+
+11
+00:02:38,910 --> 00:02:46,500
 天堂之跃
 LEAP OF HEAVEN
 

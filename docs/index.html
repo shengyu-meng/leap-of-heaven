@@ -287,7 +287,7 @@ dialog[open]{display:flex;flex-direction:column;justify-content:center;align-ite
    <svg aria-hidden="true"><use href="#plane"/></svg>
    <blockquote data-t="wish"></blockquote>
    <p data-t="story"></p>
-   <div class="visitLinks"><a href="https://github.com/shengyu-meng/leap-of-heaven/releases/tag/v0.25.0" rel="noopener" target="_blank"><span data-t="download"></span><svg aria-hidden="true"><use href="#out"/></svg></a><a href="flight/index.html" rel="noopener" target="_blank"><span data-t="playall"></span><svg aria-hidden="true"><use href="#out"/></svg></a><a href="play/index.html" rel="noopener" target="_blank"><span data-t="short"></span><svg aria-hidden="true"><use href="#out"/></svg></a><a href="https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.0/LeapOfHeaven-PressKit.zip" rel="noopener" target="_blank"><span data-t="presskit"></span><svg aria-hidden="true"><use href="#out"/></svg></a></div>
+   <div class="visitLinks"><a href="https://github.com/shengyu-meng/leap-of-heaven/releases/tag/v0.25.1" rel="noopener" target="_blank"><span data-t="download"></span><svg aria-hidden="true"><use href="#out"/></svg></a><a href="flight/index.html" rel="noopener" target="_blank"><span data-t="playall"></span><svg aria-hidden="true"><use href="#out"/></svg></a><a href="play/index.html" rel="noopener" target="_blank"><span data-t="short"></span><svg aria-hidden="true"><use href="#out"/></svg></a><a href="https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-PressKit.zip" rel="noopener" target="_blank"><span data-t="presskit"></span><svg aria-hidden="true"><use href="#out"/></svg></a></div>
   </div>
   <section id="journal" class="wrap" aria-labelledby="jTitle">
    <div class="rowTitle"><h2 id="jTitle"><i>01</i><span data-t="gallery"></span></h2><mark class="engrave" data-t="index"></mark></div>
@@ -341,7 +341,7 @@ dialog[open]{display:flex;flex-direction:column;justify-content:center;align-ite
     <a target="_blank" rel="noopener" href="play/sky.html"><img src="dream/kite.webp" alt=""><span id="clouds"></span><svg aria-hidden="true"><use href="#out"/></svg></a>
     <a target="_blank" rel="noopener" href="play/breeze.html"><img src="dream/window.webp" alt=""><span id="window"></span><svg aria-hidden="true"><use href="#out"/></svg></a>
    </div>
-  <footer><div class="engrave">Leap of Heaven　/　0.25.0<br><span data-t="by"></span></div><a href="#start"><span data-t="back"></span><svg viewBox="0 0 24 24"><path d="M12 21V3l-7 7m7-7 7 7"/></svg></a></footer>
+  <footer><div class="engrave">Leap of Heaven　/　0.25.1<br><span data-t="by"></span></div><a href="#start"><span data-t="back"></span><svg viewBox="0 0 24 24"><path d="M12 21V3l-7 7m7-7 7 7"/></svg></a></footer>
  </div></section>
 </main>
 <dialog id="light" aria-labelledby="lTitle">
@@ -358,10 +358,10 @@ dialog[open]{display:flex;flex-direction:column;justify-content:center;align-ite
 <script>
 'use strict'
 const mediaRoot=''
-const masters=["https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.0/LeapOfHeaven-Trailer-Landscape-4K60.mp4", "https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.0/LeapOfHeaven-Trailer-Portrait-4K60.mp4", "https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.0/LeapOfHeaven-FullFlight-1080p60.mp4"]
+const masters=["https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-Trailer-Landscape-4K60.mp4", "https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-Trailer-Portrait-4K60.mp4", "https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-FullFlight-1080p60.mp4"]
 const films=[
- ['trailer-H.mp4','02:18','wide'],
- ['trailer-V.mp4','02:18','tall'],
+ ['trailer-H.mp4','02:46.5','wide'],
+ ['trailer-V.mp4','02:46.5','tall'],
  ['flight.mp4','02:14','excerpt']
 ]
 const strings={
@@ -626,14 +626,26 @@ function overlay(film){
  plate.hidden=film
  dialog.showModal()
 }
+// Timed translations travel with the gallery, even when opened from disk.
+const jpCues=[[0.06, 5.57, "あの夏、私は大人になった自分に手紙を書いた。"], [7.75, 13.11, "「ねえ、空は飛べるようになった？」"], [20.04, 24.54, "竜の風に乗って、"], [29.91, 35.52, "あの夏へ返事を届けにいく。"], [38.96, 42.16, "小さな封筒に、どれだけ入るかな。"], [50.33, 54.53, "海へと響く列車の汽笛、"], [76.41, 82.03, "谷を曲がってきた雨、"], [93.87, 98.16, "それから、湖いっぱいの月の光。"], [117.26, 122.12, "結局、書いたのはたったひと言。"], [135.66, 140.9, "「飛べたよ。」"], [158.91, 166.5, "天への跳躍"]]
 let jpTrack
 function subtitlesFor(title){
  if(!video.addTextTrack||!window.VTTCue)return
- if(jpTrack){jpTrack.mode='hidden';for(const cue of Array.from(jpTrack.cues||[]))jpTrack.removeCue(cue);jpTrack.mode='disabled'}
+ if(jpTrack){
+  jpTrack.mode='hidden'
+  for(const cue of Array.from(jpTrack.cues||[]))jpTrack.removeCue(cue)
+  jpTrack.mode='disabled'
+ }
  if(title!=='wide'&&title!=='tall')return
  if(!jpTrack)jpTrack=video.addTextTrack('subtitles','日本語','ja')
  jpTrack.mode='hidden'
- for(const [start,end,line] of [[4.24, 8.32, "三十年たった今も、あの風を覚えている。"], [9.48, 15.94, "子どもの頃、よくベッドに寝そべって、\n屋根を越えていく雲を見ていた。"], [17.04, 22.29, "雲を運ぶ風は、私も運んでくれるかな。"], [31.56, 35.94, "雲の龍を追って、風に乗る。"], [58.02, 62.83, "両腕をひと振り。山あいの雨を抜けて。"], [82.72, 86.96, "水面をかすめると、湖に月の光が咲く。"], [111.21, 116.745, "今度は私が、あの屋根を越えた。"], [122.82, 128.83, "あの風は、本当に私を受けとめてくれた。"], [130.43, 138.0, "天への跳躍"]])jpTrack.addCue(new VTTCue(start,end,line))
+ for(const [start,end,line] of jpCues){
+  const cue=new VTTCue(start,end,line)
+  // Chinese and English are already present near the foot of the picture.
+  cue.snapToLines=false
+  cue.line=8
+  jpTrack.addCue(cue)
+ }
  jpTrack.mode=locale===2?'showing':'disabled'
 }
 function watch([source,,title]){
@@ -646,8 +658,8 @@ function watch([source,,title]){
  const high=masters[title==='wide'?0:title==='tall'?1:2]
  if(high){$('#master').href=high;$('#master').hidden=false}
  video.src=source
- subtitlesFor(title)
  $('#master').textContent=(title==='wide'||title==='tall'?'4K':'1080p')+' ↗'
+ subtitlesFor(title)
  video.play().catch(()=>{if(video.error)$('#error').hidden=false})
  video.focus()
 }
