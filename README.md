@@ -1,63 +1,95 @@
-[![在两座倒悬的楼之间，秋千的红绳垂进云海](docs/stills/H.webp)](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-Trailer-Landscape-1080p60.mp4)
+**中文**　·　[日本語](README.ja.md)　·　[English](README.en.md)
 
-# 天堂之跃 · 风的回信
+# 天堂之跃
 
-**中文**　[English](README.en.md)　[日本語](README.ja.md)　　 [下载试玩版](https://github.com/shengyu-meng/leap-of-heaven/releases/tag/v0.25.1)　[横版预告](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-Trailer-Landscape-1080p60.mp4)　[竖版预告](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-Trailer-Portrait-1080p60.mp4)　[六章实录](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-FullFlight-1080p60.mp4)
+> 「后来，你学会飞了吗？」
 
-> 小时候，我想过无数次，从那扇窗飞出去。
+两座高楼之间悬着一架秋千。你松开手，落进云里。一条龙从雾中游过。等指尖牵出细细的雾丝，你就知道，自己乘上了它留下的风。
 
-我家住得高。躺在床上，视线刚好越过一排低矮的屋顶。下午有蝉叫，有车经过，隔几条街还有人切割金属。声音都传得到屋里，却没一件事需要我去做。
+《天堂之跃》是一款飞行游戏，全程六章。飞到海上列车旁边时，试着放慢一点，和它并肩飞一会儿。也许会有人从车窗里伸出手来，朝你挥一挥。穿过雨后的峡谷，天色渐暗，月亮就落在你脚下的湖里。飞偏了也没关系，回到秋千上，再荡一次就好。
 
-那时候我觉得无聊。三十多年后再想起来，觉得那大概是自由。
+[![少女坐在两座高楼之间的秋千上，望向云海](docs/stills/H.webp)](https://leap.cybergenix.xyz/)
 
-我把那扇窗留在了游戏的最后一章。
+小时候，我住在南方的一座小城。我家的窗户比周围的屋顶高出几层。夏天的午后，我躺在床上就能看见天边的云起起落落。
 
-## 先试试只用两只手指
+蝉鸣、街上开过的汽车，连远处切割不锈钢的声音都能传进屋里。外面那么忙，却没有一件事跟我有关。我就躺在那儿想，要是我会飞呢？
 
-从高处的秋千松手，一条云雾聚成的龙会在前面游过。看它身后的云脊往哪边弯，用 **A、D** 轻轻跟过去。雾丝从指尖拉开，肩膀放平，风就托住了你。偶尔慢一点也没关系。
+那时候总嫌下午太长。三十多年后才发觉，能那么安心地无聊一下午，原来是件很自由的事。
 
-| [![云城上空的飞行](docs/stills/wind.webp)](docs/uhd/city.webp) | [![白鹭号车窗边的乘客](docs/stills/wave.webp)](docs/uhd/express.webp) | [![山谷里的河与草浪](docs/stills/meadow.webp)](docs/uhd/isles.webp) |
+我把那扇窗留在了最后一章。
+
+<details>
+<summary>翻看六章的风景</summary>
+
+| [![飞越云端的街巷](docs/stills/wind.webp)](docs/uhd/city.webp) | [![乘客从白鹭号的车窗向外招手](docs/stills/wave.webp)](docs/uhd/express.webp) | [![河水穿过一片草地](docs/stills/meadow.webp)](docs/uhd/isles.webp) |
 | --- | --- | --- |
-| **01　天堂秋千**<br>茶室的灯快亮了。等一等，也许会有访客落到手上。 | **02　海上列车**<br>听到汽笛，靠近一扇打开的窗。 | **03　风之峡谷**<br>雨刚停过的地方，草叶会告诉你风往哪儿吹。 |
-| [![镜海月门](docs/stills/gate.webp)](docs/uhd/mirror.webp) | [![悬在星空中的钟](docs/stills/stars.webp)](docs/uhd/stars.webp) | [![燕子越过小城](docs/stills/ridge.webp)](docs/uhd/home.webp) |
-| **04　镜海**<br>掠低一点，让水灯一盏盏醒来。 | **05　星河**<br>顺着五声回响，接住一封折起来的信。 | **06　午后的风**<br>放飞纸飞机。山那边，云里还垂着两根红绳。 |
+| 01　天堂秋千 | 02　海上列车 | 03　风之峡谷 |
+| [![湖上的月门](docs/stills/gate.webp)](docs/uhd/mirror.webp) | [![悬在星空中的钟](docs/stills/stars.webp)](docs/uhd/stars.webp) | [![雨燕飞过小城的屋顶](docs/stills/ridge.webp)](docs/uhd/home.webp) |
+| 04　镜海 | 05　星河 | 06　午后的风 |
 
-## 下载 0.25.1
+</details>
 
-新图标画的是坐在秋千上的少女。横竖两版预告片配有中英双语字幕，日文字幕可在影集里开启。
+## 试玩与下载
 
-| 平台 | 文件与说明 |
+**[在浏览器里直接玩六章](https://leap.cybergenix.xyz/flight/)**　·　[看预告片《风的回信》](https://leap.cybergenix.xyz/#reels)　·　[下载 0.25.1](https://github.com/shengyu-meng/leap-of-heaven/releases/tag/v0.25.1)
+
+按住空格让秋千荡起来，向前荡时松手。用 **A、D** 轻轻调整方向，顺着龙留下的风滑翔，不用一直加速。用手机玩时，把屏幕横过来，按住右下角的纸飞机，再松开。
+
+| 平台 | 下载到本机 |
 | --- | --- |
-| macOS 14+ | [通用 DMG](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-macOS-Universal.dmg) · [Apple 芯片 ZIP](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-macOS-arm64.zip)。打开磁盘映像，把游戏拖进「应用程序」。本地签名，未做 Apple 公证。 |
-| Windows | [自动选择架构的安装程序](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-Windows-Setup.exe) · 免安装版 [x64](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-Windows-x64.zip) / [ARM64](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-Windows-arm64.zip)。压缩包需整包解压。使用 Vulkan，未签 Authenticode。 |
-| Linux | [x86_64 ZIP](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-Linux-x86_64.zip) · [ARM64 ZIP](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-Linux-arm64.zip)。Vulkan。解压后运行 `./LeapOfHeaven`。如需加入应用菜单，可用 `python3 Install.py` 安装到个人目录，无需 sudo。 |
-| Android | [已签名 APK](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-Android-arm64.apk)。需 64 位 ARM 与 Vulkan，建议横屏。 |
-| 浏览器六章 | [完整网页包](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-Web-SixChapters.zip) · [搭建与玩法](docs/flight/Guide.txt)。通过 HTTPS 或本机服务打开。首次约 160 MB，支持触控和键鼠，可缓存后离线玩。 |
-| 浏览器短篇 | [两个独立的网页小品](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-Web.zip)。解压后用现代桌面浏览器打开 index.html。云城自由观景，小城放飞纸飞机。约 14 MB。 |
+| macOS 14 及以上 | [通用版 DMG](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-macOS-Universal.dmg) · [Apple 芯片版 ZIP](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-macOS-arm64.zip) |
+| Windows | [自动选择架构的安装程序](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-Windows-Setup.exe) · 免安装版 [x64](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-Windows-x64.zip) / [ARM64](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-Windows-arm64.zip) |
+| Linux | [x86_64 ZIP](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-Linux-x86_64.zip) · [ARM64 ZIP](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-Linux-arm64.zip) |
+| Android | [ARM64 APK](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-Android-arm64.apk) |
+| 网页版 | [六章网页包](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-Web-SixChapters.zip) · [启动说明](docs/flight/Guide.txt) · [两个独立短篇](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-Web.zip) |
 
-在 [Release](https://github.com/shengyu-meng/leap-of-heaven/releases/tag/v0.25.1) 下载游戏和影片。GitHub 自动生成的 Source code 压缩包包含本页、影集、网页游戏和宣传文案。安装前请核对 [SHA-256](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/SHA256SUMS.txt)。[平台验证范围](TESTING.md) · [署名](docs/Credits.txt) · [第三方许可](Notices.txt)
+<details>
+<summary>影片、原声与媒体素材</summary>
 
-| 操作 | 键鼠 | 横屏触控 |
+[官网](https://leap.cybergenix.xyz/)上的预告片长 2 分 30 秒。随 0.25.1 发行的预告片采用了另一版剪辑，横竖两版分别在游戏里取景，各长 2 分 46.5 秒。想听飞过列车时的汽笛和窗外的蝉鸣，可以看保留游戏原声的六章实录。
+
+- 横版预告　[1080p](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-Trailer-Landscape-1080p60.mp4) · [4K](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-Trailer-Landscape-4K60.mp4) · [仓库内预览](docs/trailer-H.mp4)
+- 竖版预告　[1080p](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-Trailer-Portrait-1080p60.mp4) · [4K](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-Trailer-Portrait-4K60.mp4) · [仓库内预览](docs/trailer-V.mp4)
+- 实机画面　[六章实录，9 分 40 秒](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-FullFlight-1080p60.mp4) · [飞行节选](docs/flight.mp4)
+- [三语离线影集](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-Gallery.zip) · [媒体素材包](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-PressKit.zip) · [横版剧照](press/Index-H.jpg) · [竖版剧照](press/Index-V.jpg)
+- [中文介绍](press/zh.md) · [日本語紹介文](press/ja.md) · [English press notes](press/en.md)
+
+</details>
+
+## 技术细节
+
+游戏用 Godot 制作。风会改变少女张开双臂的姿态，也会吹散龙身上的云雾。最后一章里，蝉声、车声和远处的切割声都是合成的。调这些声音的时候，我总在想，隔着几层楼，躺在床上还能听清多少？
+
+<details>
+<summary>操作、语言与画质</summary>
+
+| 动作 | 键盘和鼠标 | 横屏触控 |
 | --- | --- | --- |
-| 起飞 | 按住空格荡起，向前荡时松开 | 长按右下纸飞机，松手 |
-| 左右、快慢 | A / D 转向，W / S 加减速，方向键也可以 | 左手左右转向、上下变速 |
-| 微调与横滚 | 点按 Q 抬升、E 下探，空格横滚 | 点上下箭头或圆环 |
-| 观察 | 左键拖动，滚轮缩放，C 或右键回正 | 右侧拖动，双指缩放，点准星回正 |
-| 暂停、恢复与选章 | H 或 Esc，菜单里按 1–6 选章，Tab 依次切换选项与版权 | 点右上暂停，选继续或另一章 |
+| 起飞 | 按住空格，向前荡时松开 | 按住右下角的纸飞机再松开 |
+| 转向和变速 | A / D 转向，W / S 加减速，也可用方向键 | 左手左右滑动转向，上下滑动变速 |
+| 微调高度和横滚 | 轻点 Q 抬升、E 下探，空格横滚 | 点按上下箭头或回旋图标 |
+| 环顾 | 左键拖动，滚轮缩放，C 或右键回正 | 右侧拖动，双指缩放，点准星回正 |
+| 暂停和选章 | H 或 Esc 打开菜单，1–6 选章，Tab 切换页面 | 点右上角的暂停按钮 |
 
-选项可切换中文、英文、日文，默认跟随系统。动态画质以 30 帧为目标，可以手动固定。终章在窗前轻点或按一下空格。跟着燕子，纸飞机会越来越高。游戏可离线玩，回忆保存在本机。
-解压完整网页包，有 Python 3.9 或以上版本的电脑可用 `Local/Play.command`（Mac）或 `Local/Play.cmd`（Windows）启动。Linux 可在解压目录运行 `python3 Local/play.py`。首次下载后可在选项里把分辨率调到 2560 × 1440。影集里每章都有一段 24 秒的游戏原声。
+语言默认跟随系统，可在设置里切换中文、日文和英文。动态画质以 30 帧为目标，也可以手动设置。进度保存在本机。
 
-## 影片和创作手记
+</details>
 
-[仓库内视频](docs/trailer-H.mp4) · [竖版](docs/trailer-V.mp4) · [实机节选](docs/flight.mp4)　[横版剧照索引](press/Index-H.jpg) · [竖版剧照索引](press/Index-V.jpg)
+<details>
+<summary>安装、兼容性与离线游玩</summary>
 
-[横版 4K](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-Trailer-Landscape-4K60.mp4)　[竖版 4K](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-Trailer-Portrait-4K60.mp4)　[连续实录 09′40″](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-FullFlight-1080p60.mp4)　[三语离线影集](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-Gallery.zip)
+Windows、Linux 和 Android 都需要 Vulkan 支持。
 
-两版《风的回信》各 **2 分 46.5 秒**，在游戏里重新布置机位，分别为横屏和竖屏拍摄，以 60 帧剪辑、调色并配乐。想看正常追随视角和游戏原声，可以选择实录，整趟飞行由记录的输入驱动。部分场景会在多次归来后发生变化。
+- **macOS**　打开 DMG，将游戏拖入「应用程序」。本版采用本地签名，未经 Apple 公证。
+- **Windows**　安装程序未签署 Authenticode，系统可能提示发布者未知。使用免安装版时请完整解压。
+- **Linux**　解压后运行 `./LeapOfHeaven`。如需加入应用菜单，可运行 `python3 Install.py` 安装到个人目录。
+- **Android**　使用已签名的 64 位 ARM 安装包。
+- **网页版**　六章使用 WebGL 2，首次启动约需下载 160 MB。浏览器显示「已可离线游玩」后，可在保留缓存的情况下用同一浏览器重新打开游戏。自行部署请看[网页版说明](docs/flight/Guide.txt)。两个独立短篇解压后可在电脑上直接打开 `index.html`。
 
-[中文宣传文案](press/zh.md) · [English copy](press/en.md) · [日本語紹介文](press/ja.md) · [下载两张封面、40 张 4K 剧照、三语字幕与原声](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-PressKit.zip)
+[安装与操作说明](install/Start.txt) · [各平台测试范围](TESTING.md) · [SHA-256 校验清单](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/SHA256SUMS.txt)
 
-本作使用 Godot 制作。小城来自作者的儿时记忆。编程、部分贴图、配乐制作和剪辑使用了 AI 辅助。点开六章的小图可看游戏画面，下载离线影集可以听配乐、看操作示范，拖动分界线比较同一处风景在两个版本中的变化。
+</details>
 
-[simon的白日梦](https://hyperint.net/)　·　2026
+这里提供游戏发行版、网页游戏和媒体素材。GitHub 自动生成的 `Source code` 压缩包不包含完整的 Godot 开发工程。编程、部分贴图、音乐制作和剪辑使用了 AI 辅助。
+
+[创作署名](docs/Credits.txt)　·　[第三方许可](Notices.txt)　·　[simon的白日梦](https://hyperint.net/)

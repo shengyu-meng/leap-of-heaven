@@ -1,63 +1,95 @@
-[![空に浮かぶ街。二本の赤い綱でつるされたブランコ](docs/stills/H.webp)](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-Trailer-Landscape-1080p60.mp4)
+[中文](README.md)　·　**日本語**　·　[English](README.en.md)
 
-# 天への跳躍　風からの返事
+# 天への跳躍
 
-[中文](README.md)　[English](README.en.md)　**日本語**　　 [体験版をダウンロード](https://github.com/shengyu-meng/leap-of-heaven/releases/tag/v0.25.1)　[横長の予告編](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-Trailer-Landscape-1080p60.mp4)　[縦長の予告編](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-Trailer-Portrait-1080p60.mp4)　[プレイ映像](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-FullFlight-1080p60.mp4)
+> 「ねえ、空は飛べるようになった？」
 
-> 子どもの頃、空を飛ぶならあの窓から、と決めていた。
+高いビルとビルのあいだに、ブランコがひとつ。手を離すと、ふっと体が雲の中へ落ちていきます。目の前を竜が泳ぎ、指先から細い霧が尾を引きます。竜の残した風に乗れた合図です。
 
-ベッドに寝転ぶと、町の低い屋根がずっと向こうまで見渡せた。蝉の声。通り過ぎる車の音。何本も先の通りで、誰かが金属を切っている音まで聞こえた。どの音も部屋に届くのに、どれひとつ、自分には用のない音だった。
+『天への跳躍』は、少女と一緒に空を旅する全六章のゲームです。海の上を走る列車に追いついたら、少しのあいだ並んで飛んでみてください。窓から誰かが手を振ってくれるかもしれません。雨上がりの峡谷を抜け、日が暮れる頃には、足もとの湖に月が浮かびます。風を見失っても、ブランコからまた飛び立てます。
 
-あの頃は、ただ退屈だった。三十年あまりたった今、思い出すのは、あの午後の自由だ。
+[![雲海を前に、ビルのあいだのブランコに腰かける少女](docs/stills/H.webp)](https://leap.cybergenix.xyz/)
 
-その窓を、ゲームの最後の章に残しました。
+子どもの頃、中国南部の小さな町に住んでいました。うちの窓からは近所の屋根が見渡せて、夏の午後はベッドに寝転んだまま、屋根の向こうの遠い雲を眺めていました。
 
-## 初めて飛ぶときは、指を二本だけ
+蝉の声。通りを走る車の音。遠くでステンレスを切る、あの甲高い音まで聞こえてきます。町じゅうが忙しそうなのに、僕には何の用事もない。窓の外を見ながら、ここから飛べたらなあ、とよく思ったものです。
 
-ブランコから手を離すと、雲が集まって龍の姿になります。あとに残る風の通り道を **A と D** で追ってみてください。指先から白い霧がすっと伸びて、肩がふわりと浮いたら、風に乗れた合図。加速を続けなくても大丈夫です。
+あの頃は、午後ってどうしてこんなに長いんだろうと思っていました。三十年あまりたって、ようやく気づきました。あんなふうに安心して退屈できるって、ずいぶん自由なことだったんだな、と。
 
-| [![街の上を飛ぶ](docs/stills/wind.webp)](docs/uhd/city.webp) | [![車窓で手を振る人](docs/stills/wave.webp)](docs/uhd/express.webp) | [![草原を縫う川](docs/stills/meadow.webp)](docs/uhd/isles.webp) |
+最後の章に、あの窓を残しました。
+
+<details>
+<summary>六つの章の風景を見る</summary>
+
+| [![雲の上の街を飛ぶ](docs/stills/wind.webp)](docs/uhd/city.webp) | [![列車の窓から手を振る乗客](docs/stills/wave.webp)](docs/uhd/express.webp) | [![草原を縫う川](docs/stills/meadow.webp)](docs/uhd/isles.webp) |
 | --- | --- | --- |
-| **01　天国のブランコ**<br>茶屋に灯がともる頃、小さなお客さんが指にとまるかもしれません。 | **02　海上列車**<br>汽笛が聞こえたら、開いた窓のそばへ。 | **03　風の峡谷**<br>雨にぬれた草の上を、風が渡っていきます。 |
-| [![月と丸い門](docs/stills/gate.webp)](docs/uhd/mirror.webp) | [![星空の時計](docs/stills/stars.webp)](docs/uhd/stars.webp) | [![町を越えるツバメ](docs/stills/ridge.webp)](docs/uhd/home.webp) |
-| **04　鏡の海**<br>水面をかすめると、灯籠がひとつずつ目を覚まします。 | **05　星の河**<br>五つの音が響くと、一通の手紙が折り上がります。 | **06　午後の風**<br>紙飛行機を放ちましょう。山の向こう、雲間に二本の赤い綱が見えます。 |
+| 01　天国のブランコ | 02　海上列車 | 03　風の峡谷 |
+| [![湖に浮かぶ月の門](docs/stills/gate.webp)](docs/uhd/mirror.webp) | [![星空に浮かぶ時計](docs/stills/stars.webp)](docs/uhd/stars.webp) | [![町の屋根をかすめて飛ぶツバメ](docs/stills/ridge.webp)](docs/uhd/home.webp) |
+| 04　鏡の海 | 05　星の河 | 06　午後の風 |
 
-## 体験版 0.25.1
+</details>
 
-新しいアイコンの目印は、ブランコに腰かけた少女です。横長・縦長の予告編には中国語と英語の字幕が入っています。ギャラリーで日本語を選ぶと、日本語字幕も表示されます。
+## ブラウザで遊ぶ・ダウンロード
 
-| 対応環境 | ファイルと注意点 |
+**[ブラウザで全六章を遊ぶ](https://leap.cybergenix.xyz/flight/)**　·　[予告編『風からの返事』を見る](https://leap.cybergenix.xyz/#reels)　·　[バージョン 0.25.1](https://github.com/shengyu-meng/leap-of-heaven/releases/tag/v0.25.1)
+
+スペースキーを長押ししてブランコをこぎ、前に出たところで手を離します。あとは **A と D** で少しずつ向きを変えて、竜の通った跡をたどってみてください。風に乗れば、加速し続けなくても飛べます。スマートフォンでは画面を横にして、右下の紙飛行機を長押ししてから指を離します。
+
+| 環境 | ダウンロード |
 | --- | --- |
-| macOS 14 以降 | [ユニバーサル DMG](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-macOS-Universal.dmg) ・ [Apple シリコン用 ZIP](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-macOS-arm64.zip)。アプリケーションフォルダにドラッグしてください。ローカル署名のみで、Apple の公証は受けていません。 |
-| Windows | [自動判別インストーラー](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-Windows-Setup.exe) ・ 展開して遊べる [x64 版](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-Windows-x64.zip) / [ARM64 版](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-Windows-arm64.zip)。フォルダごと展開してください。Vulkan が必要です。Authenticode 署名はありません。 |
-| Linux | [x86_64 ZIP](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-Linux-x86_64.zip) · [ARM64 ZIP](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-Linux-arm64.zip)。Vulkan 対応。展開後に `./LeapOfHeaven` で起動します。アプリ一覧に追加するには、sudo を使わずに `python3 Install.py` を実行してください。 |
-| Android | [署名済み APK](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-Android-arm64.apk)。64 ビット ARM、Vulkan 対応。横画面でお楽しみください。 |
-| ブラウザ全六章 | [全六章のウェブ版](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-Web-SixChapters.zip) ・ [配信と操作の手順](docs/flight/Guide.txt)。HTTPS またはローカルサーバーで開いてください。初回は約 160 MB。タッチ、キーボード、マウス、キャッシュ後のオフラインプレイに対応しています。 |
-| ブラウザ短編 | [二つの短編](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-Web.zip)。展開して最新のデスクトップブラウザで index.html を開くと、空の街の散策と紙飛行機を楽しめます。約 14 MB。 |
+| macOS 14 以降 | [ユニバーサル版 DMG](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-macOS-Universal.dmg) · [Apple シリコン版 ZIP](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-macOS-arm64.zip) |
+| Windows | [インストーラー（自動判別）](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-Windows-Setup.exe) · ZIP 版 [x64](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-Windows-x64.zip) / [ARM64](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-Windows-arm64.zip) |
+| Linux | [x86_64 ZIP](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-Linux-x86_64.zip) · [ARM64 ZIP](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-Linux-arm64.zip) |
+| Android | [ARM64 APK](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-Android-arm64.apk) |
+| ブラウザ版 | [全六章の ZIP](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-Web-SixChapters.zip) · [起動方法](docs/flight/Guide.txt) · [短編二作](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-Web.zip) |
 
-ゲームと映像は [Releases](https://github.com/shengyu-meng/leap-of-heaven/releases/tag/v0.25.1) から入手できます。GitHub が自動生成する Source code には写真集、ブラウザ版と短編、紹介資料が入っています。[SHA-256](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/SHA256SUMS.txt) ・ [動作確認の範囲](TESTING.md) ・ [クレジット](docs/Credits.txt) ・ [ライセンス表記](Notices.txt)
+<details>
+<summary>映像、音楽、プレスキット</summary>
 
-| 操作 | キーボードとマウス | タッチ操作 |
+[公式サイト](https://leap.cybergenix.xyz/)の予告編は 2 分 30 秒です。下のリンクからダウンロードできるのは、0.25.1 に収録した別編集の予告編です。横と縦でそれぞれカメラを置き直して撮影しました。どちらも 2 分 46.5 秒です。列車の汽笛や窓の外の蝉の声は、全六章のプレイ映像でお聴きいただけます。
+
+- 横向きの予告編　[1080p](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-Trailer-Landscape-1080p60.mp4) · [4K](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-Trailer-Landscape-4K60.mp4) · [プレビュー](docs/trailer-H.mp4)
+- 縦向きの予告編　[1080p](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-Trailer-Portrait-1080p60.mp4) · [4K](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-Trailer-Portrait-4K60.mp4) · [プレビュー](docs/trailer-V.mp4)
+- プレイ映像　[全六章、9 分 40 秒](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-FullFlight-1080p60.mp4) · [抜粋](docs/flight.mp4)
+- [三言語のオフライン写真集](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-Gallery.zip) · [プレスキット](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-PressKit.zip) · [横長のスチル一覧](press/Index-H.jpg) · [縦長のスチル一覧](press/Index-V.jpg)
+- [中文介绍](press/zh.md) · [日本語紹介文](press/ja.md) · [English press notes](press/en.md)
+
+</details>
+
+## 制作と動作環境
+
+ゲームの制作には Godot を使いました。風の流れに合わせて少女の腕の動きが変わり、竜の体を形づくる霧がほどけていきます。最後の章で聞こえる蝉の声や車の音、金属を切る音は、一つずつ合成したものです。ベッドに寝転んでいた僕の耳に、どのくらい遠くから聞こえていたか。音を調整しながら、何度も思い返しました。
+
+<details>
+<summary>操作方法、言語、画質</summary>
+
+| 操作 | キーボードとマウス | タッチ操作（横画面） |
 | --- | --- | --- |
-| 飛び立つ | スペースを長押し、前へ揺れたら離す | 右下の紙飛行機を長押しして離す |
-| 方向と速度 | A / D で左右、W / S で加減速。矢印キーも使用可 | 左手で左右に動かして方向を、上下で速度を調整 |
-| 高さの微調整と回転 | Q で少し上へ、E で少し下へ。スペースで横回転 | 矢印または丸いボタンをタップ |
-| 見回す | ドラッグで見回し、ホイールで拡大縮小。C または右クリックで戻す | 右側をなぞる。ピンチで拡大縮小。照準で戻す |
-| 一時停止、再開、章の選択 | H または Esc。メニューで 1〜6 を押すと章を選択。Tab で設定とクレジットを切り替え | 右上の一時停止ボタン |
+| 飛び立つ | スペースキーを長押しして前に出たら離す | 右下の紙飛行機を長押しして離す |
+| 方向と速度 | A / D で左右、W / S で加速・減速。矢印キーでも操作可能 | 左側を左右にスライドして旋回、上下で速度調整 |
+| 高さと横回転 | Q で少し上へ、E で少し下へ。スペースキーで横回転 | 上下の矢印や回転ボタンをタップ |
+| 視点 | 左ドラッグで見回し、ホイールでズーム。C または右クリックでリセット | 右側をドラッグ、ピンチでズーム。照準ボタンでリセット |
+| 一時停止・章の選択 | H または Esc でメニューを開き、1〜6 で章を選択。Tab で表示を切り替え | 右上の一時停止ボタン |
 
-初回は端末の言語に合わせて表示します。設定で日本語、英語、中国語を選べます。自動画質調整は 30 fps を目標に動作し、オフにもできます。窓辺ではタップかスペースで紙飛行機を飛ばし、ツバメを追って高度を上げてください。オフラインで遊べます。記録は端末に保存されます。
-ウェブ版の ZIP を丸ごと展開し、Python 3.9 以降のある Mac では `Local/Play.command`、Windows では `Local/Play.cmd` を開いてください。Linux では展開先で `python3 Local/play.py` を実行します。設定で最大 2560 × 1440 を選べます。写真集では各章の音を 24 秒ずつ聴けます。
+初回は端末の言語に合わせて表示します。設定で中国語、日本語、英語を選べます。画質は 30 fps を目安に自動調整され、手動でも変更できます。プレイ記録は端末に保存されます。
 
-## 映像と音楽
+</details>
 
-[横長プレビュー](docs/trailer-H.mp4) ・ [縦長](docs/trailer-V.mp4) ・ [プレイ映像の抜粋](docs/flight.mp4)　[スチル一覧　横](press/Index-H.jpg) ・ [縦](press/Index-V.jpg)
+<details>
+<summary>インストールとオフラインでの遊び方</summary>
 
-[横長 4K](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-Trailer-Landscape-4K60.mp4)　[縦長 4K](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-Trailer-Portrait-4K60.mp4)　[プレイ映像 9 分 40 秒](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-FullFlight-1080p60.mp4)　[オフライン写真集](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-Gallery.zip)
+Windows、Linux、Android では Vulkan が必要です。
 
-『風からの返事』はどちらも **2 分 46.5 秒**。横と縦で別々にゲーム内カメラを設置し、60 fps で編集、色調整を行い、曲を書き下ろしました。プレイ映像は入力の記録を再生し、通常の追従カメラとゲームの音で全編を収録しています。何度か帰ってくると出会える場面もあります。
+- **macOS**　DMG を開き、ゲームを「アプリケーション」にドラッグします。アドホック署名のみで、Apple の公証は受けていません。
+- **Windows**　インストーラーには Authenticode 署名がないため、発行元が不明と表示される場合があります。ZIP 版はフォルダごと展開してください。
+- **Linux**　展開後に `./LeapOfHeaven` を実行します。アプリ一覧に追加する場合は `python3 Install.py` でユーザーごとにインストールできます。
+- **Android**　署名済みの ARM64 版です。
+- **ブラウザ版**　全六章のプレイには WebGL 2 が必要です。初回のダウンロードは約 160 MB です。オフラインの準備ができたら、キャッシュが残っている限り、同じブラウザで開き直せます。[手元のパソコンで起動する方法](docs/flight/Guide.txt)もご覧ください。短編二作は ZIP を展開し、パソコンで `index.html` を開くと遊べます。
 
-[日本語紹介文](press/ja.md) ・ [中文宣传文案](press/zh.md) ・ [English copy](press/en.md) ・ [表紙 2 点、4K スチル 40 点、字幕、音楽](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-PressKit.zip)
+[起動と操作](install/Start.txt) · [動作確認の範囲](TESTING.md) · [SHA-256 チェックサム](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/SHA256SUMS.txt)
 
-幼い頃を過ごした町の記憶をもとに、Godot で制作しました。プログラミング、一部のテクスチャ、楽曲制作、編集に AI を活用しています。上の写真を選ぶとゲーム画面をご覧いただけます。オフライン写真集では、劇伴や操作の実演、同じ風景の新旧比較もお楽しみいただけます。
+</details>
 
-[Simon Shengyu Meng](https://hyperint.net/)　·　2026
+このリポジトリには、各機種向けのゲーム、ブラウザ版、紹介資料を収めています。GitHub が自動生成する `Source code` には、Godot の開発プロジェクト一式は含まれません。プログラミング、一部のテクスチャ、音楽制作、映像編集に AI を活用しました。
+
+[クレジット](docs/Credits.txt)　·　[第三者のライセンス](Notices.txt)　·　[Simon Shengyu Meng](https://hyperint.net/)
