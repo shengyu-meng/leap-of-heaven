@@ -30,6 +30,7 @@
 | --- | --- |
 | macOS 14+ | [通用 DMG](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-macOS-Universal.dmg) · [Apple 芯片 ZIP](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-macOS-arm64.zip)。打开磁盘映像，把游戏拖进「应用程序」。本地签名，未做 Apple 公证。 |
 | Windows | [自动选择架构的安装程序](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-Windows-Setup.exe) · 免安装版 [x64](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-Windows-x64.zip) / [ARM64](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-Windows-arm64.zip)。压缩包需整包解压。使用 Vulkan，未签 Authenticode。 |
+| Linux | [x86_64 ZIP](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-Linux-x86_64.zip) · [ARM64 ZIP](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-Linux-arm64.zip)。Vulkan。解压后运行 `./LeapOfHeaven`。如需加入应用菜单，可用 `python3 Install.py` 安装到个人目录，无需 sudo。 |
 | Android | [已签名 APK](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-Android-arm64.apk)。需 64 位 ARM 与 Vulkan，建议横屏。 |
 | 浏览器六章 | [完整网页包](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-Web-SixChapters.zip) · [搭建与玩法](docs/flight/Guide.txt)。通过 HTTPS 或本机服务打开。首次约 160 MB，支持触控和键鼠，可缓存后离线玩。 |
 | 浏览器短篇 | [两个独立的网页小品](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-Web.zip)。解压后用现代桌面浏览器打开 index.html。云城自由观景，小城放飞纸飞机。约 14 MB。 |
@@ -45,7 +46,7 @@
 | 暂停、恢复与选章 | H 或 Esc，菜单里按 1–6 选章，Tab 依次切换选项与版权 | 点右上暂停，选继续或另一章 |
 
 选项可切换中文、英文、日文，默认跟随系统。动态画质以 30 帧为目标，可以手动固定。终章在窗前轻点或按一下空格。跟着燕子，纸飞机会越来越高。游戏可离线玩，回忆保存在本机。
-解压完整网页包，有 Python 3.9 或以上版本的电脑可用 `Local/Play.command`（Mac）或 `Local/Play.cmd`（Windows）启动。首次下载后可在选项里把分辨率调到 2560 × 1440。影集里每章都有一段 24 秒的游戏原声。
+解压完整网页包，有 Python 3.9 或以上版本的电脑可用 `Local/Play.command`（Mac）或 `Local/Play.cmd`（Windows）启动。Linux 可在解压目录运行 `python3 Local/play.py`。首次下载后可在选项里把分辨率调到 2560 × 1440。影集里每章都有一段 24 秒的游戏原声。
 
 ## 影片和创作手记
 

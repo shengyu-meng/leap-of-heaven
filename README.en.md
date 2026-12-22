@@ -30,6 +30,7 @@ Look for the girl on the swing on the new app icon. Both trailers have Chinese a
 | --- | --- |
 | macOS 14+ | [Universal DMG](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-macOS-Universal.dmg) · [Apple silicon ZIP](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-macOS-arm64.zip). Drag the app into Applications. Ad hoc signature only. This build has no Apple notarization. |
 | Windows | [Installer for both architectures](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-Windows-Setup.exe) · Portable [x64](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-Windows-x64.zip) / [ARM64](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-Windows-arm64.zip). Extract the whole folder. Requires Vulkan. No Authenticode signature. |
+| Linux | [x86_64 ZIP](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-Linux-x86_64.zip) · [ARM64 ZIP](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-Linux-arm64.zip). Vulkan. Extract the folder and run `./LeapOfHeaven`. Optionally run `python3 Install.py` to install for your user and add a menu shortcut. No sudo required. |
 | Android | [Signed APK](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-Android-arm64.apk). Requires 64-bit ARM and Vulkan. Play in landscape. |
 | Web, full journey | [All six chapters](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-Web-SixChapters.zip) · [Hosting and play guide](docs/flight/Guide.txt). Serve over HTTPS or on localhost. About 160 MB on first launch, with touch, keyboard, mouse and offline caching. |
 | Short flights | [Two standalone web studies](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-Web.zip). Extract the folder and open index.html in a modern desktop browser. Explore the city or launch the paper plane. About 14 MB. |
@@ -45,7 +46,7 @@ Use [Releases](https://github.com/shengyu-meng/leap-of-heaven/releases/tag/v0.25
 | Pause, resume, choose a chapter | H or Esc, then 1–6 for chapters or Tab to cycle through settings and credits | Tap pause at the top right |
 
 The game uses your system language by default. Switch between Chinese, English and Japanese in settings. Adaptive quality targets 30 fps and can be turned off. At the window, tap once or press Space. Follow the swallows to help the plane gain height. The game runs offline and saves your memories locally.
-Unzip the full web edition and run `Local/Play.command` on Mac or `Local/Play.cmd` on Windows with Python 3.9 or newer installed. Choose a resolution up to 2560 × 1440 in settings. The gallery includes a 24-second sound clip from each chapter.
+Unzip the full web edition and run `Local/Play.command` on Mac or `Local/Play.cmd` on Windows with Python 3.9 or newer installed. On Linux, run `python3 Local/play.py` in the extracted game folder. Choose a resolution up to 2560 × 1440 in settings. The gallery includes a 24-second sound clip from each chapter.
 
 ## Watch and listen
 

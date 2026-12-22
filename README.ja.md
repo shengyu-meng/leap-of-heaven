@@ -30,6 +30,7 @@
 | --- | --- |
 | macOS 14 以降 | [ユニバーサル DMG](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-macOS-Universal.dmg) ・ [Apple シリコン用 ZIP](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-macOS-arm64.zip)。アプリケーションフォルダにドラッグしてください。ローカル署名のみで、Apple の公証は受けていません。 |
 | Windows | [自動判別インストーラー](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-Windows-Setup.exe) ・ 展開して遊べる [x64 版](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-Windows-x64.zip) / [ARM64 版](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-Windows-arm64.zip)。フォルダごと展開してください。Vulkan が必要です。Authenticode 署名はありません。 |
+| Linux | [x86_64 ZIP](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-Linux-x86_64.zip) · [ARM64 ZIP](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-Linux-arm64.zip)。Vulkan 対応。展開後に `./LeapOfHeaven` で起動します。アプリ一覧に追加するには、sudo を使わずに `python3 Install.py` を実行してください。 |
 | Android | [署名済み APK](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-Android-arm64.apk)。64 ビット ARM、Vulkan 対応。横画面でお楽しみください。 |
 | ブラウザ全六章 | [全六章のウェブ版](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-Web-SixChapters.zip) ・ [配信と操作の手順](docs/flight/Guide.txt)。HTTPS またはローカルサーバーで開いてください。初回は約 160 MB。タッチ、キーボード、マウス、キャッシュ後のオフラインプレイに対応しています。 |
 | ブラウザ短編 | [二つの短編](https://github.com/shengyu-meng/leap-of-heaven/releases/download/v0.25.1/LeapOfHeaven-Web.zip)。展開して最新のデスクトップブラウザで index.html を開くと、空の街の散策と紙飛行機を楽しめます。約 14 MB。 |
@@ -45,7 +46,7 @@
 | 一時停止、再開、章の選択 | H または Esc。メニューで 1〜6 を押すと章を選択。Tab で設定とクレジットを切り替え | 右上の一時停止ボタン |
 
 初回は端末の言語に合わせて表示します。設定で日本語、英語、中国語を選べます。自動画質調整は 30 fps を目標に動作し、オフにもできます。窓辺ではタップかスペースで紙飛行機を飛ばし、ツバメを追って高度を上げてください。オフラインで遊べます。記録は端末に保存されます。
-ウェブ版の ZIP を丸ごと展開し、Python 3.9 以降のある Mac では `Local/Play.command`、Windows では `Local/Play.cmd` を開いてください。設定で最大 2560 × 1440 を選べます。写真集では各章の音を 24 秒ずつ聴けます。
+ウェブ版の ZIP を丸ごと展開し、Python 3.9 以降のある Mac では `Local/Play.command`、Windows では `Local/Play.cmd` を開いてください。Linux では展開先で `python3 Local/play.py` を実行します。設定で最大 2560 × 1440 を選べます。写真集では各章の音を 24 秒ずつ聴けます。
 
 ## 映像と音楽
 
