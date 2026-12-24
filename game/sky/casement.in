@@ -1,0 +1,26 @@
+// Old, rolled glass. Surface normal varies slightly from one side of the
+// sheet to the other. The putty collects dust, leaving the middle clear.
+vec3 ray=normalize(site-eyePos);
+vec3 n=normalize(normal_w);
+if(dot(n,ray)>0.)n=-n;
+vec2 uv=vec2(paper.x*1.46,paper.y);
+float film=fb(uv*9.47+site.y*.51);
+float marks=cloud(uv*vec2(91.,7.6));
+float edge=1.-smoothstep(.004,.067,edge1(paper));
+float tide=1.-smoothstep(.012,.173,paper.y+.098*(marks-.5));
+float dust=smoothstep(.57,.77,film+.167*edge+.067*marks+.121*tide);
+float ripple=cloud(uv*vec2(14.41,2.2));
+vec3 lateral=normalize(vec3(n.z,0.,-n.x));
+vec3 facet=normalize(n+.024*(ripple-.5)*lateral+vec3(0.,.012*(marks-.5),0.));
+float cosine=clamp(dot(-ray,facet),0.,1.);
+float fres=.042+.958*pow(1.-cosine,5.);
+vec3 reflected=reflect(ray,facet);
+vec3 through=refract(ray,facet,.658);
+float path=1./max(.6,abs(dot(through,facet)));
+vec3 image=incident(reflected,10.,.91+1.96*dust+.49*marks);
+// The back of the room falls into shadow past the curtains.
+image*=1.-.67*smoothstep(.48,.97,reflected.z);
+vec3 c=image*vec3(.847,.967,1.)*probe_strength;
+c+=vec3(.48,.36,.22)*(.076*marks+.23*dust+.083*tide);
+float opacity=(.023+.89*fres+.067*edge+.152*dust+.04*tide)*path;
+opacity=min(.76,opacity)*(1.-dissolve);

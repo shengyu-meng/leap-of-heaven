@@ -1,0 +1,229 @@
+// Project the ray onto a plane in the city. The reflected camera shares
+// the scene but cannot see this compositing layer. A fine cross swell
+// breaks the specular column into little pale scales.
+uniform sampler2D reverse_lens : repeat_disable, filter_linear;
+uniform float flood;
+uniform float coast;
+uniform vec4 skimmer;
+uniform vec4 pressure_track[24];
+uniform float answer;
+uniform float soundings;
+uniform vec4 falls[8];
+uniform int falls_count;
+float coverageAt(vec3 d,float depth){
+    if(flood<.0001 || d.y>=-.006)return 0.;
+    float r=(soundings-origin.y)/d.y;
+    if(r>=depth||r<.08)return 0.;
+    return flood*smoothstep(0.,1.84,depth-r)*(1.-smoothstep(197.,428.,r));
+}
+// Trace the transmitted ray a short way into the scene colour already
+// drawn below the surface. Re-check the second hit in world height to
+// reject railings, the flyer and sky when the ray crosses a silhouette.
+vec3 shoals(vec3 base,vec2 at,float thickness,float r,vec3 d,vec3 bent,mat3 toView,
+        mat4 projection,mat4 inv,float fresnel){
+    if(thickness>12.||r>87.||thickness<=0.)return base;
+    float range=1.-smoothstep(51.,87.,r);
+    float reach=min(1.7,thickness*.62);
+    vec3 offset=toView*bent*reach;
+    vec4 projected=projection*vec4(offset,0.);
+    float surfaceZ=-(toView*d).z*r;
+    vec2 sampleUV=at+(projected.xy-(at*2.-1.)*projected.w)*(.5/max(.1,surfaceZ+projected.w));
+    vec2 border=min(sampleUV,1.-sampleUV);
+    float fade=smoothstep(.0,.027,min(border.x,border.y));
+    vec3 bed=unproject(sampleUV,inv);
+    float depth=soundings-origin.y-dot(toView[1],bed);
+    float water=smoothstep(.013,.128,depth)*(1.-smoothstep(1.6,6.2,depth));
+    float edge=1.-smoothstep(1.1,4.82,abs(length(bed)-r));
+    float amount=range*water*edge*fade*(1.-fresnel);
+    vec3 absorb=exp(-max(0.,depth)*vec3(.81,.373,.231));
+    vec3 image=textureLod(raw_frame,sampleUV,.53).rgb;
+    // Different sediment and path lengths under piles, river banks and
+    // paper lanterns. The Fresnel lobe keeps the horizon unbroken.
+    vec3 tint=coast>2.5?vec3(.008,.038,.101):vec3(.021,.184,.181);
+    vec3 colour=mix(tint,image,absorb);
+    return mix(base,colour,amount*(coast>2.5?.238:.542));
+}
+vec3 estuary(vec3 c,vec3 d,vec2 at,float coverage,float depth,
+        mat3 toView,mat4 projection,mat4 inv){
+    if(coverage<=0.)return c;
+    float r=(soundings-origin.y)/d.y;
+    vec3 hit=origin+r*d;
+    vec2 p=hit.xz;
+    vec2 domain=p*vec2(.36,.82);
+    float a=noiseAt(vec3(.82*domain,4.7+t*.391));
+    float b=noiseAt(vec3(1.89*domain+vec2(.23*t,-.37*t),t*.554));
+    float ripples=sin(dot(p,vec2(.531,2.68))+.87*t+4.28*a)
+        +.42*sin(dot(p,vec2(.94,-5.31))+.91*t+4.15*b)
+        +.59*sin(dot(p,vec2(-.45,1.43))+.43*t+6.71*b);
+    float amplitude=mix(.0062,.0026,smoothstep(34.,138.,r));
+    vec2 delta=p-skimmer.xy;
+    // Interpolate the actual metre crossings in world space. Each pair
+    // of little breakers travels outwards from its own point of origin.
+    vec2 pull=vec2(0.);
+    float foam=0.;
+    float trough=0.;
+    float churn=0.;
+    float glints=0.;
+    if(skimmer.w>.5 && delta.y> -2.86 && delta.y<23. && abs(delta.x)<32.){
+        float slice=p.y-pressure_track[1].y;
+        int k=clamp(int(floor(slice))+1,0,22);
+        vec4 one=pressure_track[k];
+        vec4 two=pressure_track[k+1];
+        float ratio=clamp((p.y-one.y)/max(.001,two.y-one.y),0.,1.);
+        vec4 path=mix(one,two,ratio);
+        float life=clamp(t-path.z,0.,3.5);
+        float strength=path.w*smoothstep(-1.05,.36,delta.y)*(1.-smoothstep(.34,3.37,life));
+        strength*=1.-smoothstep(17.,22.,delta.y);
+        float crossSlope=(two.x-one.x)/max(.16,two.y-one.y);
+        float dx=(p.x-path.x)*inversesqrt(1.+crossSlope*crossSlope);
+        // The leading bow is swept ahead of the girl. A darker hollow
+        // under her and two outward-breaking shoulders separate water
+        // from the much finer traces that end at her fingertips.
+        bool mirrorSea=coast>2.5;
+        float halfWidth=1.28+3.25*life+.57*sqrt(life);
+        // Each bank of the wake spreads from its own point on the
+        // remembered path. Older ripples stay on the lake during a turn.
+        float crosswind=clamp(crossSlope,-.76,.76);
+        if(mirrorSea){
+            float drift=life*(.15+.47*crosswind)+.22*(a-.5);
+            dx-=drift;
+            halfWidth=1.04+2.55*life+.398*sqrt(life);
+            halfWidth+=life*(.48*(b-.5)+.17*sin(.82*p.y+sign(dx)*1.94));
+        }
+        float edge=abs(dx)-halfWidth;
+        float front=edge+.49*(b-.5)+.22*(a-.5);
+        float spread=.247+.26*life;
+        float peak=exp(-front*front/(spread*spread));
+        float trailing=front+.72+.86*life;
+        float twin=exp(-trailing*trailing/(spread*spread));
+        float curl=sin(front*9.4+4.6*a-2.6*t);
+        float grain=noiseAt(vec3(p*3.4,2.73*t));
+        float fleck=noiseAt(vec3(p*vec2(7.26,4.7)-vec2(1.27*sign(dx),.4)*t,.97*t));
+        float spray=smoothstep(.34,.706,.41*grain+.27*b+.32*fleck);
+        float aeration=smoothstep(.27,.72,.33*a+.27*grain+.4*fleck);
+        float lip=peak*(.13+1.03*spray)+.61*twin*spray;
+        float cap=exp(-.84*front*front)*aeration*spray;
+        float wake=strength*(1.-smoothstep(-1.5,.19,front));
+        float broken=smoothstep(.56,.83,grain*.49+fleck*.51);
+        foam=strength*(lip+.57*cap)+wake*.24*broken;
+        trough=strength*(.76+.24*curl)*exp(-1.27*(front-.46)*(front-.46));
+        churn=wake*(.51+.44*grain+.27*b);
+        if(mirrorSea){
+            // Lanterns catch on broken, slanted wavelets. An answering
+            // light can tint an existing crest but cannot make one.
+            float capillary=sin(11.9*front+8.3*a+6.2*b-3.1*life);
+            float streak=smoothstep(.11,.97,capillary)*(.24+.76*spray);
+            float glint=exp(-front*front/(.11+.43*life))*streak;
+            float fold=front+.38+.72*life+.49*(grain-.5);
+            glint+=.42*exp(-fold*fold/(.043+.156*life))*aeration*spray;
+            glints=strength*glint*(.32+.73*answer)*(1.-smoothstep(.47,2.24,life));
+            float fringe=.42+.58*smoothstep(.29,.64,grain*.43+a*.57);
+            foam*=fringe;
+            trough*=fringe;
+            pull+=vec2(sign(dx),-.36)*.029*glints;
+        }else{
+            vec2 bow=vec2(dx*.84,min(delta.y,.0)*.72);
+            float circle=length(bow)+.15*(b-.5)-1.05;
+            float bowWake=path.w*(1.-smoothstep(-.51,.23,delta.y));
+            float crest=exp(-24.*circle*circle)*bowWake;
+            float backwave=exp(-4.*circle*circle)*bowWake;
+            foam+=crest*(.18+.69*spray);
+            trough+=backwave*(.39+.44*a);
+            vec2 squeeze=bow*inversesqrt(dot(bow,bow)+.0001);
+            pull+=squeeze*(.051*crest+.018*backwave*sin(circle*14.));
+        }
+        vec2 normal=normalize(vec2(sign(dx)+.001,-.43-crossSlope*sign(dx)));
+        pull+=normal*(peak*.046+curl*trough*.038-.029*twin)*strength;
+        pull+=churn*vec2((grain-.5)*.089,(fleck-.5)*.075);
+        // Wind skims the surface. Retain reflected light in the furrow,
+        // with just a broken glint along the ripple on the moon lake.
+        float touch=coast>2.5?.62:1.;
+        pull*=.19*touch;
+        trough*=.14*touch;
+        churn*=.085*touch;
+        foam*=.061*touch;
+        ripples+=foam*.75;
+    }
+    if(coast>2.5)amplitude*=.345;
+    vec2 slope=vec2((a-b)*.102,.028*(ripples+.94*(b-.5)));
+    vec2 wave=vec2(slope.x*(coast>2.5?.025:.078),slope.y*amplitude*35.71)+pull;
+    float border=min(min(at.x,1.-at.x),min(at.y,1.-at.y));
+    vec2 q=at+wave*smoothstep(.0,.032,border);
+    vec3 reflection=texture(reverse_lens,vec2(q.x,1.-q.y)).rgb;
+    slope=slope*(coast>2.5?.42:1.)+2.1*pull;
+    vec3 norm=normalize(vec3(-slope.x,1.,-slope.y));
+    float cosine=clamp(dot(norm,-d),0.,1.);
+    float fresnel=.0204+.9796*pow(1.-cosine,5.);
+    vec3 bent=refract(d,norm,.75);
+    vec3 sheen=vec3(.016,.053,.095)+vec3(.033,.13,.215)*max(0.,a+b-.69);
+    vec3 horizon=normalize(vec3(-.127,.086,-1.));
+    float weak=dot(normalize(d.xz)-normalize(horizon.xz),normalize(d.xz)-normalize(horizon.xz));
+    float glow=exp(-weak*99.)*(.71+.23*ripples);
+    float line=exp(-weak*461.)*pow(max(.001,.5+.24*ripples),5.);
+    float blue=mix(smoothstep(-.75,-.04,d.y),sqrt(fresnel),.54);
+    vec3 lake=mix(sheen,reflection*vec3(.87,.967,1.15),.54+.28*blue);
+    lake+=vec3(.062,.075,.108)*glow+vec3(1.12,1.146,1.28)*line;
+    if(coast>2.5){
+        float ink=noiseAt(vec3(p*.052,t*.062));
+        float clarity=.672+.233*blue+.055*fresnel;
+        // Keep the moon and the traveller's reflection in the still
+        // channel between the two ripples.
+        vec3 dark=mix(vec3(.004,.017,.063),vec3(.016,.079,.144),ink);
+        lake=mix(dark,reflection*vec3(.693,.876,1.073),clarity);
+        lake+=vec3(.047,.098,.14)*glints;
+        lake=mix(lake,vec3(.067,.106,.218),smoothstep(77.,294.,r)*.784);
+    }else if(coast>.5){
+        vec2 bed=p+bent.xz*(coast>1.5?1.37:3.2)/max(.41,-bent.y);
+        float longWave=noiseAt(vec3(bed*.19,t*.084));
+        float hazeBand=smoothstep(43.,310.,r);
+        vec3 depthColor=mix(vec3(.018,.171,.205),vec3(.12,.438,.402),longWave);
+        if(coast>1.5){
+            float shoal=noiseAt(vec3(bed*.038,a*.087+t*.023));
+            depthColor=mix(vec3(.008,.128,.148),vec3(.018,.46,.372),shoal);
+            lake=mix(lake*vec3(.57,.843,.727),depthColor,.17);
+            // A thin broken line of wash on rock, piles and hulls. The
+            // coverage uses the real difference in depth at the waterline.
+            float rim=1.-smoothstep(.047,.73,coverage);
+            lake+=vec3(.307,.538,.519)*rim*smoothstep(.29,.81,.69*a+.37*b);
+        }
+        float silver=pow(max(.0,.48+.18*ripples),6.);
+        float pool=.314+.408*blue+.174*fresnel;
+        float lacing=1.-smoothstep(.0,.076,abs(.62*longWave+.235*a+.145*b-.498));
+        float caustic=lacing*lacing*(1.-blue)*(1.-smoothstep(8.,38.,r));
+        depthColor+=vec3(.059,.106,.093)*caustic*(1.-.79*weather);
+        lake=mix(depthColor,lake,pool)+vec3(.61,.86,.95)*silver*.237;
+        lake=mix(lake,vec3(.54,.66,.72)*(.91-.52*dusk),hazeBand*(coast>1.5?.46:.78));
+    }
+    if(coast>1.5&&coast<2.5){
+        // Each plume has a real location, shared with the flume. The
+        // bright rim breaks up before it can read as a target on the sea.
+        for(int i=0;i<falls_count;i++){
+            vec4 mouth=falls[i];
+            vec2 rel=p-mouth.xy;
+            if(dot(rel,rel)>152.)continue;
+            float turbulence=noiseAt(vec3(rel*.73,t*1.39));
+            float grain=noiseAt(vec3(rel*2.7,t*1.4));
+            float radius=length(rel*vec2(.851,1.26))+.39*grain+.72*turbulence+.79*a;
+            float rim=cos(3.74*radius-2.74*t+2.93*a+3.17*b);
+            float attenuation=1.-smoothstep(.8,9.73,radius);
+            float waterline=pow(.5+.5*rim,6.)*attenuation;
+            float breaking=1.-smoothstep(.53,mouth.z*.88,radius);
+            float fizz=(.37+.74*grain+.63*turbulence)*breaking*(.39+.19*rim);
+            lake+=vec3(.354,.583,.651)*(fizz+.291*waterline*smoothstep(.38,.9,turbulence));
+        }
+        vec2 cell=p*1.35;
+        vec2 cellId=floor(cell);
+        vec2 local=fract(cell)-.5;
+        float seed=hash(cellId+8.79);
+        float age=fract(seed+(1.02+.72*seed)*t);
+        float circle=length(local)-.48*sqrt(age);
+        float ring=exp(-921.*circle*circle)*(1.-age)*weather;
+        lake+=vec3(.126,.293,.439)*ring*(1.-smoothstep(9.,32.,r));
+        lake=mix(lake,lake*vec3(.459,.686,.763),weather);
+    }
+    lake=shoals(lake,at,depth-r,r,d,bent,toView,projection,inv,fresnel);
+    lake*=1.-.48*trough;
+    lake=mix(lake,lake*vec3(.36,.65,.78)+vec3(.006,.031,.066),.77*churn);
+    lake+=mix(vec3(.62,.86,.91),vec3(.209,.541,.87),dusk)*foam;
+    return mix(c,lake,coverage);
+}

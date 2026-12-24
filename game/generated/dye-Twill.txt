@@ -1,0 +1,93 @@
+shader_type spatial;
+render_mode unshaded, cull_disabled, fog_disabled;
+uniform sampler2D pigment : source_color, filter_linear_mipmap_anisotropic, repeat_disable;
+uniform float cutout;
+uniform vec3 baseTone;
+uniform float evening;
+uniform float turning;
+uniform float meeting;
+
+uniform vec4 draft;
+uniform vec4 weather;
+uniform mat4 nape;
+varying vec3 weave;
+varying vec3 hairDir;
+void vertex(){
+  vec3 transformed=VERTEX,pattern=CUSTOM1.xyz;
+  weave=pattern;
+  
+  VERTEX=transformed;
+  vec3 outward=vec3(pattern.x+0.007,0.0,pattern.z+0.011);
+  float crown=1.51-pattern.y;
+  vec3 fiberDir=outward*clamp(-crown*8.7,0.0,1.0)-vec3(0.0,0.012+length(outward)*smoothstep(-0.13,-0.012,crown),0.0);
+  
+  hairDir=normalize(mat3(MODELVIEW_MATRIX)*fiberDir);
+}
+void fragment(){
+  vec4 texel=texture(pigment,UV);
+  if(texel.a<cutout)discard;
+  vec4 diffuseColor=texel*vec4(baseTone,1.0);
+  vec3 albedo=diffuseColor.rgb;
+  float l=dot(albedo,vec3(0.23,0.63,0.14));
+  
+  vec2 st=UV;
+  float side=abs(st.x-0.5);
+  float outer=step(0.362,st.y);
+  float sleeve=(1.0-outer)*step(0.206,side);
+  float len=abs(abs(st.x-0.5)-0.335);
+  float back=smoothstep(0.203,0.226,side);
+  float neck=(st.y-0.64) + 0.83*max(0.0,0.355-side)*back;
+  float collar=mix(0.592-1.28*side-st.y,-neck,back);
+  float bib=(1.0-smoothstep(-0.003,0.003,-collar))*outer;
+  float band=min(abs(collar-0.018),abs(collar-0.031));
+  float stripe=1.0-smoothstep(0.002,0.005,band);
+  vec3 navy=vec3(0.016,0.035,0.089);
+  vec3 cream=vec3(0.753,0.772,0.813);
+  float grain=sin(st.x*1847.0)*cos(st.y*1632.0);
+  vec3 body=cream*(0.31+0.488*clamp(pow(20.0*max(l,0.0001),0.44),0.0,1.33));
+  vec3 sleeveColor=cream*(0.215+0.583*l);
+  vec3 cotton=mix(body,sleeveColor,1.0-outer);
+  cotton=mix(cotton,mix(navy,cream,stripe*0.92)*(0.52+5.0*l),bib);
+  float cuff=(1.0-smoothstep(0.026,0.028,len))*sleeve;
+  float cuffline=1.0-smoothstep(0.001,0.0028,min(abs(len-0.009),abs(len-0.018)));
+  cotton=mix(cotton,mix(navy,cream,cuffline*0.95)*(0.31+0.61*l),cuff);
+  float braid=1.0-smoothstep(0.00055,0.00155+fwidth(collar),abs(collar-0.042));
+  float seam=1.0-smoothstep(0.00058,0.0019+fwidth(len),abs(len-0.023));
+  vec3 bullion=mix(vec3(0.44,0.219,0.052),vec3(0.89,0.562,0.227),0.5+0.33*sin(st.x*762.0+st.y*1338.0));
+  cotton=mix(cotton,bullion,clamp(braid*bib+seam*cuff,0.0,1.0)*0.78);
+  diffuseColor.rgb=cotton*(1.0+grain*0.026);
+
+  
+    vec3 face=normalize(cross(dFdx(VERTEX),dFdy(VERTEX)));
+    face*=sign(dot(face,NORMAL));
+    vec3 nor=normalize(mix(NORMAL,face,0.097));
+  vec3 keyDirection=normalize(mat3(VIEW_MATRIX)*vec3(-3.36,2.31,-5.2));
+  float illumination=smoothstep(-0.21,0.98,dot(nor,keyDirection));
+  float up=dot(nor,VIEW_MATRIX[1].xyz)*0.5+0.5;
+  vec3 direct=diffuseColor.rgb*vec3(1.62,1.05,0.67)*illumination*(1.0-evening*0.83);
+  vec3 diffuseSky=mix(vec3(0.372,0.339,0.457),vec3(0.642,0.65,0.746),up);
+  diffuseSky*=mix(vec3(1.0),vec3(0.353,0.507,0.835),evening);
+  vec3 totalDiffuse=direct+diffuseColor.rgb*diffuseSky;
+  float white=pow(max(0.0,dot(nor,normalize(VIEW+keyDirection))),27.0);
+  vec3 totalSpecular=white*vec3(0.16,0.122,0.084);
+  vec3 outgoingLight=totalDiffuse+totalSpecular;
+  
+  {
+    vec3 S=normalize(mat3(VIEW_MATRIX)*vec3(-0.452,0.336,-0.842));
+    vec3 V=normalize(VIEW);
+    float grazing=pow(1.0-clamp(abs(dot(nor,V)),0.0,1.0),2.407);
+    float backlight=smoothstep(-0.1,0.817,-dot(V,S));
+    float fresnel=smoothstep(-0.491,0.373,dot(nor,S));
+    vec3 silk=mix(vec3(1.0,0.572,0.231),vec3(0.335,0.572,1.0),evening);
+    outgoingLight+=silk*grazing*(0.026+0.058*weather.z+fresnel*(0.087+0.527*backlight));
+  }
+float edging=pow(1.0-clamp(abs(dot(nor,VIEW)),0.0,1.0),3.0);
+    outgoingLight+=vec3(0.31,0.174,0.084)*edging*(0.23+illumination)*(1.0-evening);
+    float shoulder=smoothstep(0.098,0.16,abs(weave.x))*smoothstep(1.176,1.3,weave.y);
+    vec3 soft=diffuseColor.rgb*vec3(0.537,0.733,0.76)*(0.61+0.39*smoothstep(0.041,0.72,illumination));
+    outgoingLight=mix(outgoingLight,soft,0.42+0.167*shoulder-0.27*evening);
+    float cottonShade=smoothstep(0.018,0.084,abs(weave.x))*smoothstep(1.072,1.13,weave.y);
+    outgoingLight*=1.0-0.071*cottonShade*(1.0-illumination);
+    outgoingLight+=vec3(0.029,0.018,0.012)*meeting*shoulder;
+  ALBEDO=max(outgoingLight,vec3(0.0));
+}

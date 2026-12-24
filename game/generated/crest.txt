@@ -1,0 +1,132 @@
+shader_type spatial;
+render_mode unshaded, cull_disabled, fog_disabled;
+uniform float clock;
+uniform float dusk;
+uniform float response;
+uniform float veil;
+uniform float caress;
+uniform sampler2D inlay : source_color, filter_linear_mipmap_anisotropic, repeat_disable;
+uniform sampler2D carved : filter_linear_mipmap_anisotropic, repeat_disable;
+uniform sampler2D scutes : filter_linear_mipmap_anisotropic, repeat_enable;
+varying vec3 crestPoint;
+varying vec3 crestNormal;
+varying vec3 underglaze;
+
+float antiWave(float ph){return sin(ph)*(1.0-smoothstep(1.29,3.31,fwidth(ph)));}
+void vertex(){
+    crestPoint=VERTEX;
+    crestNormal=NORMAL;
+    underglaze=CUSTOM0.rgb;
+}
+void fragment(){
+    if(veil>0.0 && fract(52.982*fract(dot(FRAGCOORD.xy,vec2(0.06711,0.00583))))<veil)discard;
+    vec4 ebb=vec4(clock,dusk,response,caress);
+    vec3 contact=vec3(0.038,-0.178,1.101);
+    vec4 diffuseColor=texture(inlay,UV);
+    vec3 vColor=COLOR.rgb;
+    
+  vec3 dye=diffuseColor.rgb;
+  float ao=vColor.r;
+  float value=dot(dye,vec3(0.235,0.604,0.161));
+  vec3 P=crestPoint;
+  float pale=smoothstep(-0.20,0.12,(dye.r-dye.g)/max(0.04,dye.r+dye.g));
+  float horn=smoothstep(0.755,1.197,P.y)*smoothstep(0.206,0.409,abs(P.x));
+  float mane=max(pale,horn);
+  float snout=smoothstep(0.533,0.976,P.z)*(1.0-smoothstep(0.226,0.366,abs(P.x)));
+  vec3 plane=pow(abs(crestNormal),vec3(5.0));
+  plane/=max(dot(plane,vec3(1.0)),0.001);
+  vec3 stp=P*vec3(3.86,4.57,4.19);
+  vec3 scute=texture(scutes,stp.xy).rgb*plane.z+
+    texture(scutes,stp.xz).rgb*plane.y+texture(scutes,stp.zy).rgb*plane.x;
+  float skin=1.0-mane;
+
+  // Reuse the sculpt's original pigment boundaries. Porcelain ridges above
+  // translucent jade and a darker, finely pebbled nose.
+  float high=smoothstep(0.005,0.269,value);
+  vec3 lapis=mix(vec3(0.026,0.088,0.146),vec3(0.395,0.745,0.779),high);
+  float blue=smoothstep(-0.3,0.34,P.y+0.094*sin(11.0*P.z+2.4*P.x));
+  lapis=mix(lapis,vec3(0.733,0.919,0.893),0.51*blue*sqrt(high));
+  float nostril=smoothstep(0.88,1.049,P.z)*(1.0-smoothstep(-0.208,-0.087,P.y));
+  lapis*=mix(vec3(1.0),vec3(0.591,0.704,0.804),nostril);
+  float lacquer=pow(scute.b,8.0)*scute.g;
+  float canal=1.0-scute.g;
+  lapis*=0.79+0.237*scute.g+0.229*(scute.b-0.46);
+  lapis+=vec3(0.145,0.132,0.054)*lacquer;
+  float clear=smoothstep(0.26,0.94,ao);
+  lapis*=0.47+0.66*clear;
+
+  float grain=135.0*(P.y+0.073*sin(5.9*P.z+3.1*P.y)-0.35*abs(P.x));
+  grain+=2.6*sin(23.0*P.x+14.0*P.z);
+  float hairline=antiWave(grain)+0.46*antiWave(grain*2.34);
+  vec3 alabaster=mix(vec3(0.064,0.105,0.153),vec3(0.814,0.89,0.959),smoothstep(0.005,0.608,value));
+  alabaster*=0.90+0.10*hairline+0.14*clear;
+  alabaster+=vec3(0.26,0.127,0.029)*smoothstep(0.603,0.816,value);
+  float line=1.0-smoothstep(0.836,1.0,abs(antiWave(76.0*P.y+24.0*P.z+3.0*sin(22.0*P.x))));
+  float enamel=smoothstep(0.87,1.74,P.y);
+  vec3 ivory=mix(vec3(0.354,0.146,0.046),vec3(1.0,0.689,0.296),0.22+0.74*enamel);
+  ivory*=0.78+0.276*line+0.115*scute.r;
+  ivory+=vec3(0.074,0.039,0.006)*antiWave(171.0*(abs(P.x)-0.22*P.y));
+  vec3 pigment=mix(lapis,mix(alabaster,ivory,horn),mane);
+  diffuseColor.rgb=pigment*mix(0.12,1.0,ao*ao);
+
+    vec3 nor=normalize(NORMAL);
+    if(dot(VIEW,nor)<0.0)nor=-nor;
+    vec3 emboss=texture(carved,UV).xyz*2.0-1.0;
+    vec3 dp1=dFdx(VERTEX),dp2=dFdy(VERTEX);
+    vec2 uv1=dFdx(UV),uv2=dFdy(UV);
+    vec3 tangent=cross(dp2,nor)*uv1.x+cross(nor,dp1)*uv2.x;
+    vec3 binormal=cross(dp2,nor)*uv1.y+cross(nor,dp1)*uv2.y;
+    float factor=inversesqrt(max(0.0000000000001,max(dot(tangent,tangent),dot(binormal,binormal))));
+    nor=normalize(nor+factor*(emboss.x*tangent+emboss.y*binormal)*1.02);
+    vec3 dx=dp1,dy=dp2;
+    vec3 sx=cross(dy,nor),sy=cross(nor,dx);
+    float det=dot(dx,sx);
+    float down=texture(scutes,stp.xy*4.5+stp.z).b;
+    float profile=(scute.r*0.00351+down*0.00028)*skin+0.00065*mane*hairline-0.00083*horn*line;
+    nor=normalize(max(abs(det),0.00000000001)*nor-sign(det)*(dFdx(profile)*sx+dFdy(profile)*sy));
+    vec3 N=normalize(mat3(INV_VIEW_MATRIX)*nor);
+    vec3 V=normalize(mat3(INV_VIEW_MATRIX)*VIEW);
+    float incidence=max(0.0,dot(N,normalize(vec3(-0.43,0.421,-0.843))));
+    vec3 sunset=mix(vec3(1.37,0.806,0.412),vec3(0.11,0.22,0.493),dusk);
+    vec3 totalDiffuse=diffuseColor.rgb*(0.27*vec3(0.74,0.829,0.95)+incidence*sunset);
+    vec3 totalSpecular=mix(vec3(0.094,0.123,0.147),vec3(0.051,0.1,0.173),dusk)*max(0.12,incidence);
+    vec3 outgoingLight=vec3(0.0);
+    vec3 reflected=reflect(-V,N);
+  vec3 sun=normalize(vec3(-0.43,0.421,-0.843));
+  float horizon=pow(1.0-abs(reflected.y),5.0);
+  float rim=pow(clamp(1.0-abs(dot(N,V)),0.0,1.0),2.57);
+  float under=smoothstep(-0.67,0.57,N.y);
+  vec3 ambient=mix(vec3(0.202,0.271,0.426),vec3(0.55,0.682,0.83),under);
+  float skylight=pow(max(0.0,dot(reflected,normalize(vec3(0.82,0.83,0.39)))),5.0);
+  float gilded=pow(max(0.0,dot(reflected,normalize(vec3(-0.63,0.58,0.482)))),12.0);
+  float solar=pow(max(0.0,dot(reflected,sun)),39.0);
+  float relief=0.49+0.51*ao;
+  vec3 shadow=mix(vec3(0.75,0.861,1.0),vec3(0.244,0.366,0.664),ebb.y);
+  vec3 cyan=mix(vec3(0.11,0.356,0.38),vec3(0.123,0.591,0.754),ebb.y);
+  vec3 dawn=mix(vec3(1.0,0.561,0.221),vec3(0.717,0.425,0.23),ebb.y);
+  vec3 shine=vec3(0.077,0.164,0.256)*skylight+dawn*(0.149*gilded+0.52*solar)+vec3(0.083,0.045,0.042)*horizon;
+  float polish=mix(0.74,0.43,mane)+0.74*horn+0.32*nostril;
+
+  // Sharp glints in the scale field, a broad sheen on the combed mane,
+  // and reflected light lifting the silhouette against a dark street.
+  outgoingLight=0.65*totalDiffuse+0.862*totalSpecular;
+  outgoingLight+=ambient*shadow*diffuseColor.rgb*0.726;
+  outgoingLight+=shine*polish*relief*(0.41+0.71*scute.g);
+  outgoingLight+=mix(cyan,dawn,smoothstep(-0.31,0.72,dot(N,sun)))*rim*relief*(0.588+0.35*ebb.z);
+  outgoingLight+=dawn*horn*(0.064+0.13*enamel+0.054*ebb.z)*ao;
+  float breath=0.5+0.5*sin(8.0*P.z+2.74*P.y-ebb.x*1.76);
+  float veins=(canal*0.13+lacquer*0.25)*skin*ao;
+  outgoingLight+=cyan*(0.15+0.97*ebb.z)*breath*veins;
+  float distanceToHand=length(P-contact);
+  float ripple=0.5+0.5*cos(distanceToHand*92.0-ebb.x*3.15);
+  float aura=exp(-distanceToHand*33.0)+pow(ripple,6.0)*exp(-distanceToHand*7.0)*(canal+0.07);
+  outgoingLight+=vec3(1.0,0.483,0.123)*(0.93+0.28*sin(ebb.x*2.3))*aura*ebb.w;
+
+    vec3 cool=mix(vec3(0.951,0.973,1.02),vec3(0.208,0.367,0.69),dusk);
+    float dist=length(VERTEX);
+    vec3 handLight=vec3(1.0,0.614,0.267)*caress*exp(-18.0*distanceToHand);
+    vec3 c=mix(outgoingLight,underglaze*cool,0.1+0.31*smoothstep(3.3,18.0,dist));
+    c+=0.064*handLight;
+    vec3 vapour=vec3(0.344,0.294,0.365)*mix(vec3(1.0),vec3(0.13,0.2,0.4),dusk);
+    ALBEDO=mix(max(vec3(0.002),c),vapour,1.0-exp(-0.0041*dist));
+}

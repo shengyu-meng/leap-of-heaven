@@ -1,0 +1,15 @@
+outgoingLight=mix(outgoingLight,outgoingLight*vec3(.54,.89,.96)+vec3(.002,.008,.012),.71);
+// The short fringe curls into the temples. Carry the long highlight
+// through UV islands in bind space; the silk pass still supplies the rim.
+float curtain=smoothstep(.041,.093,-weave.z)*smoothstep(1.417,1.534,weave.y);
+float drop=1.618-weave.y;
+float parting=weave.x-.017;
+float drift=abs(parting)-.32*drop-1.61*drop*drop-.066*weave.z;
+float shadeBand=cos(134.*drift)+.37*sin(268.*drift+.63);
+float filament=(cos(2306.*drift)+.46*cos(4421.*drift+.72))*(1.-smoothstep(.00043,.00167,fwidth(drift)));
+float ribbon=drop-.57*parting*parting+.006*shadeBand;
+float feather=exp(-pow(abs(ribbon-.044)*56.,2.))*(.86+.143*filament);
+vec3 duskInk=mix(vec3(.032,.029,.054),vec3(.013,.019,.047),evening);
+vec3 tintInk=mix(vec3(.05,.027,.018),vec3(.011,.044,.087),evening);
+vec3 lock=duskInk*(.854+.119*shadeBand+.095*filament)+tintInk*feather*(.57+.39*warm);
+outgoingLight=mix(outgoingLight,lock+fres*outline*.45,curtain*.63);

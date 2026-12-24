@@ -1,0 +1,41 @@
+// The surface remembers the shower after the last drops have passed.
+// Flow runs along the wall, whereas beads flatten into short capillary
+// rings on the upper side of a tile. Both domains are in world metres.
+uniform vec2 runoff;
+vec3 silverRain(vec3 c,vec3 p,vec3 n,vec3 v,float range,float k){
+    if(runoff.y<.002||range>73.||n.y<-.16||k>37.5||k==4.||k==5.||k==12.||k==13.||k==19.)return c;
+    float near=1.-smoothstep(23.,73.,range);
+    float upward=smoothstep(.18,.8,n.y);
+    float side=mix(.22,.8,max(0.,-n.x));
+    float film=runoff.y*near*mix(side,1.,upward);
+    vec2 stone=mix(vec2(p.x+.846*p.z,-p.y),p.xz,upward);
+    float grain=noiseAt(vec3(stone*.73,11.1));
+    float pooling=film*(.38+.62*smoothstep(.22,.72,grain));
+    float rim=pow(1.-clamp(dot(v,n),0.,1.),2.);
+    float sparkle=0.;
+    if(upward>.19){
+        vec2 uv=mat2(vec2(.84,.54),vec2(-.54,.84))*p.xz*2.93;
+        vec2 tile=floor(uv);
+        float seed=cellHash(tile+47.3);
+        vec2 centre=.274+.45*vec2(cellHash(tile-.36),cellHash(tile+.51));
+        float wave=fract((2.66+.68*seed)*t+seed*8.);
+        vec2 delta=fract(uv)-centre;
+        float d=length(delta);
+        float width=min(.2,.035+.5*length(fwidth(p.xz)));
+        float cap=(1.-smoothstep(.0,width,abs(d-wave*.35)))*(1.-wave);
+        // Only the facet facing the open sky catches the reflection.
+        float sparkleArc=smoothstep(-.2,.88,dot(delta,vec2(.84,.54))/(d+.001));
+        sparkle=cap*step(seed,runoff.x*.56)*(.21+.63*sparkleArc)*(.2+.8*upward);
+    }else if(range<44.){
+        float path=stone.x*8.41+.22*sin(p.y*6.67+3.5*grain);
+        float delay=cellHash(vec2(floor(path),.97));
+        float y=fract(stone.y*.78-t*(.82+delay*.6)+delay*5.49);
+        float line=1.-smoothstep(.0,.125+.162*grain,abs(fract(path)-.5));
+        float stripe=(1.-smoothstep(.0,.33,y))*line;
+        sparkle=stripe*step(delay,.39*runoff.y)*(.39+.97*rim);
+    }
+    vec3 cool=mix(vec3(.71,.87,.95),vec3(.19,.46,.71),night);
+    c*=1.-pooling*(.165+.14*grain);
+    c+=cool*pooling*(.064+.284*rim)*(.44+upward);
+    return c+cool*sparkle*.63*near;
+}

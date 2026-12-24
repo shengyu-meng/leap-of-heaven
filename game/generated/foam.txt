@@ -1,0 +1,30 @@
+shader_type spatial;
+render_mode unshaded, cull_disabled, fog_disabled, depth_draw_never;
+uniform float clock;
+uniform float night;
+varying float strength;
+void vertex(){
+  
+        float duration=0.53+INSTANCE_CUSTOM.z*0.796;
+        float u=fract(INSTANCE_CUSTOM.x+clock/duration);
+        float t=duration*u;
+        float z=INSTANCE_CUSTOM.y*2.0-1.0;
+        float pulse=sin(11.968*(clock-t)+z);
+        vec3 p=vec3(-8.748,2.916+z,1.448*z);
+        p+=vec3(-1.16-2.37*INSTANCE_CUSTOM.z+1.09*pulse,-0.59+1.52*pulse,2.68*z)*t;
+        p.y-=4.905*t*t;
+        vec4 v=MODELVIEW_MATRIX*vec4(p,1.0);
+        float plume=step(0.79,INSTANCE_CUSTOM.y);
+        float d=max(1.0,-v.z);
+        float size=mix(0.068+0.139*INSTANCE_CUSTOM.x,0.875+t,plume);
+        v.xy+=VERTEX.xy*clamp(size,1.24*d/1080.0,44.0*d/1080.0)*1.12;
+        strength=mix(0.83,0.059,plume)*(0.65-0.31*pulse)*smoothstep(0.0,0.127,u)
+          *(1.0-smoothstep(0.39,1.0,u))*(1.0-smoothstep(57.0,116.0,d));
+        
+  POSITION=PROJECTION_MATRIX*v;
+}
+void fragment(){
+  vec2 q=UV*2.0-1.0;
+  ALPHA=strength*max(0.0,1.0-dot(q,q));
+  ALBEDO=mix(vec3(1.619,1.964,2.21),vec3(0.23,0.807,1.12),night);
+}

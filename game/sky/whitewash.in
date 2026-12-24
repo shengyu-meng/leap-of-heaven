@@ -1,0 +1,16 @@
+  vec3 n=normalize(normal_w);
+  vec3 powder=vec3(0.);
+  float pitting=0.;
+  bool room=layer_id==8||layer_id==9;
+  if((room||layer_id==0||layer_id==14||layer_id==15||layer_id==16||layer_id==17||layer_id==19)&&r<56.){
+    float face=smoothstep(.48,.88,abs(n.y));
+    vec2 wall=mix(vec2(site.x+.814*site.z,site.y),site.xz,face);
+    vec4 grit=texture(plaster,wall*(room?2.482:.819));
+    float wear=smoothstep(.018,.254,1.-dot(normal_w,normal_w));
+    float nearWall=1.-smoothstep(21.,56.,r);
+    vec2 slope=(grit.ba-.5)*nearWall;
+    vec3 bump=vec3(slope.x,slope.y*(1.-face),mix(.814*slope.x,slope.y,face));
+    n=normalize(n+(bump-dot(bump,n)*n)*(room?.049:.132));
+    pitting=smoothstep(.58,.74,grit.g+.12*grit.r)*nearWall;
+    powder=vec3(.125,.094,.063)*wear*nearWall*smoothstep(.233,.681,grit.r);
+  }

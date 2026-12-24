@@ -1,0 +1,46 @@
+shader_type spatial;
+render_mode unshaded, cull_disabled, fog_disabled;
+uniform sampler2D pigment : source_color, filter_linear_mipmap_anisotropic, repeat_disable;
+uniform float cutout;
+uniform vec3 baseTone;
+uniform float evening;
+uniform float turning;
+uniform float meeting;
+// @arm_frames
+uniform vec4 draft;
+uniform vec4 weather;
+uniform mat4 nape;
+varying vec3 weave;
+varying vec3 hairDir;
+void vertex(){
+  vec3 transformed=VERTEX,pattern=CUSTOM1.xyz;
+  weave=pattern;
+  // @deform
+  VERTEX=transformed;
+  vec3 outward=vec3(pattern.x+.007,0.,pattern.z+.011);
+  float crown=1.51-pattern.y;
+  vec3 fiberDir=outward*clamp(-crown*8.7,0.,1.)-vec3(0.,.012+length(outward)*smoothstep(-.13,-.012,crown),0.);
+  // @comb
+  hairDir=normalize(mat3(MODELVIEW_MATRIX)*fiberDir);
+}
+void fragment(){
+  vec4 texel=texture(pigment,UV);
+  if(texel.a<cutout)discard;
+  vec4 diffuseColor=texel*vec4(baseTone,1.);
+  vec3 albedo=diffuseColor.rgb;
+  float l=dot(albedo,vec3(.23,.63,.14));
+  // @pattern
+  vec3 normal=normalize(NORMAL);
+  vec3 keyDirection=normalize(mat3(VIEW_MATRIX)*vec3(-3.36,2.31,-5.2));
+  float illumination=smoothstep(-.21,.98,dot(normal,keyDirection));
+  float up=dot(normal,VIEW_MATRIX[1].xyz)*.5+.5;
+  vec3 direct=diffuseColor.rgb*vec3(1.62,1.05,.67)*illumination*(1.-evening*.83);
+  vec3 diffuseSky=mix(vec3(.372,.339,.457),vec3(.642,.65,.746),up);
+  diffuseSky*=mix(vec3(1.),vec3(.353,.507,.835),evening);
+  vec3 totalDiffuse=direct+diffuseColor.rgb*diffuseSky;
+  float white=pow(max(0.,dot(normal,normalize(VIEW+keyDirection))),27.);
+  vec3 totalSpecular=white*vec3(.16,.122,.084);
+  vec3 outgoingLight=totalDiffuse+totalSpecular;
+  // @finish
+  ALBEDO=max(outgoingLight,vec3(0.));
+}

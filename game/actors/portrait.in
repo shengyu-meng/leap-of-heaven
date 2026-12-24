@@ -1,0 +1,31 @@
+// Soft fringe and jaw, sunlight through the cheek. The actual lip mesh
+// carries the line. Keep the small nose mark off the silhouette.
+float key=dot(normal,keyDirection);
+float tilt=clamp(.5+.5*dot(normal,VIEW_MATRIX[1].xyz),0.,1.);
+float sideView=clamp(abs(dot(normal,VIEW)),.0,1.);
+// The bridge has a few tightly folded triangles. Shade it as one
+// plane like a painted profile and use the mesh to describe its outline.
+float bridge=front*(1.-smoothstep(.86,3.54,length(nose*vec2(1.06,.793))));
+key=mix(key,.071-.039*clamp(weave.x*91.,-1.,1.),bridge);
+tilt=mix(tilt,.508+.072*clamp(nose.y,-1.,1.),bridge);
+float base=clamp(.32+.46*tilt+.157*key,.0,1.);
+vec3 skin=mix(vec3(.652,.342,.306),vec3(.965,.634,.514),base);
+float fringe=smoothstep(1.487,1.537,weave.y+xy.x*.18);
+float rim=(1.-smoothstep(.075,.23,sideView))*(1.-bridge);
+float jaw=1.-smoothstep(.05,.39,tilt);
+float sun=smoothstep(-.18,.61,key);
+float cheekLight=front*blush*(.459+.131*meeting);
+skin*=mix(vec3(.817,.814,.876),vec3(1.05,.987,.926),sun);
+skin=mix(skin,vec3(.41,.195,.211),.37*fringe+.29*jaw);
+skin=mix(skin,vec3(.959,.318,.222),cheekLight+.149*front*tip+.14*lid*front);
+float widthAA=max(.00034,min(.002,fwidth(weave.y)*.48));
+float mark=abs(weave.x-.0016+.26*(weave.y-1.441));
+float ink=1.-smoothstep(.00025,.00077+widthAA,mark);
+ink*=smoothstep(1.436,1.44,weave.y)*(1.-smoothstep(1.44,1.445,weave.y));
+skin=mix(skin,vec3(.418,.153,.116),.417*ink*front);
+float lipTint=exp(-pow(abs(weave.y-1.414)*233.,2.))*(1.-smoothstep(.006,.021,xy.x));
+skin=mix(skin,vec3(.755,.208,.18),front*lipTint*.52);
+float lower=exp(-pow(abs(weave.y-1.411)*715.,2.))*(1.-smoothstep(.001,.009,xy.x));
+skin+=vec3(.094,.055,.029)*lower*front;
+skin+=front*vec3(.067,.035,.017)*meeting*(.38+blush+.29*sun);
+outgoingLight=mix(skin,vec3(.376,.159,.135),rim*.238)*mix(vec3(1.),vec3(.497,.542,.733),evening);

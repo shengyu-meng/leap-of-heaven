@@ -1,0 +1,145 @@
+// Metres, in world space, so the water stain stays level if the island
+// model is tilted. A noise domain stretched up the cliff erodes fissures.
+if(k>36.5){
+    float above=surface.y-soundings;
+    float litSlope=clamp(.43+.66*n.y,0.,1.);
+    if(k>38.5){
+        float patina=dist<88.?noiseAt(surface*2.69):.5;
+        float herb=noiseAt(surface*vec3(1.876,.851,1.531));
+        if(k>44.5){
+            pigment*=.64+.43*herb;
+            spec=.024;
+        }else if(k>43.5){
+            float midrib=exp(-59.*abs(st.x-.5));
+            float vein=pow(.5+.5*cos(51.*st.y-21.*abs(st.x-.5)),12.);
+            pigment*=vec3(.79,.91,.86)*(.65+.26*herb+.26*st.y+.26*midrib+.091*vein);
+            spec=.063+.088*patina;
+            shine=47.;
+        }else if(k>42.5){
+            float fold=.26+.82*smoothstep(.05,.744,st.y);
+            float veins=cos(27.36*st.x+st.y*3.6);
+            pigment*=fold*(.94+.062*veins);
+            spec=.055;
+        }else if(k<39.5){
+            // Scattered flowering bracts. Only the broad inflorescence
+            // masses break up at the rim. Individual petals stay solid.
+            float dotting=dist<120.?noiseAt(surface*13.):.5;
+            float patch=.48*patina+.31*dotting+.34*herb;
+            float rim=1.-abs(dot(n,eye));
+            if(patch<(.288+.289*rim)*(1.-smoothstep(57.,148.,dist)))discard;
+            pigment*=.46+1.1*smoothstep(.28,.78,patch);
+            spec=.031;
+        }else if(k<40.5){
+            pigment*=.84+.32*herb+.25*st.y;
+            spec=.046;
+            if(dist<21.){
+                float width=max(.008,fwidth(st.x));
+                float fine=(1.-smoothstep(.104,.33,width))*(1.-smoothstep(11.,21.,dist));
+                float x=abs(st.x-.5);
+                float rib=1.-smoothstep(.006,.015+width,x);
+                float web=pow(.5+.5*cos(44.*st.y-15.*x+1.76*herb),10.);
+                float rim=smoothstep(.351,.51,x);
+                pigment*=1.+fine*(.267*rib+.145*web+.104*rim-.095);
+                pigment+=vec3(.049,.049,.013)*fine*(rib+.41*rim);
+                spec+=fine*(.04+.074*patina);
+                shine=48.;
+            }
+        }else if(k<41.5){
+            float grain=noiseAt(surface*vec3(16.41,3.23,15.62));
+            float groove=smoothstep(.18,.63,.36*grain+.49*herb+.3*patina);
+            pigment*=.34+.96*groove;
+            if(dist<27.){
+                float cut=noiseAt(surface*vec3(58.,4.89,63.)+2.*grain);
+                float roll=1.-smoothstep(13.,27.,dist);
+                pigment*=1.+roll*.69*(cut-.5);
+                pigment=mix(pigment,vec3(.078,.109,.041),roll*.73*smoothstep(.33,.73,herb+.4*cut-.28*grain));
+            }
+            spec=.025;
+        }else{
+            float fluff=dist<42.?noiseAt(surface*17.46):.5;
+            pigment*=.32+.98*smoothstep(.29,.74,.44*patina+.36*herb+.33*fluff);
+            spec=.015;
+        }
+    }else if(dist<252.){
+        vec3 calcite=surface*vec3(.336,.077,.341);
+        float broadJoints=noiseAt(calcite);
+        float fissure=noiseAt(calcite*3.3+broadJoints*.39);
+        float speckle=noiseAt(surface*.927+fissure);
+        float highFreq=1.-smoothstep(.02,.71,length(fwidth(surface)));
+        float grit=mix(.5,noiseAt(surface*4.7),highFreq);
+        float pocket=clamp(.79*broadJoints+.53*fissure+.24*grit-.21,0.,1.);
+        if(k<37.5){
+            float ledge=noiseAt(surface*vec3(.089,.874,.117)+broadJoints*.64);
+            float wet=1.-smoothstep(.297,.597,pocket);
+            float chalk=smoothstep(.422,.816,pocket+.167*ledge);
+            float shade=.39+.73*chalk+.32*speckle+.22*grit;
+            float grove=noiseAt(surface*.211+vec3(.6*fissure,0.,0.));
+            float fern=smoothstep(.677,.91,.466*speckle+.488*grove+.212*grit+
+                                  .71*(litSlope-.47)+.38*smoothstep(3.,41.,above));
+            vec3 moss=mix(vec3(.006,.058,.029),vec3(.24,.398,.06),smoothstep(.36,.9,pocket));
+            // Screen-space height gradient over the actual surface.
+            // The wet crease stays smooth while the moss catches raking light.
+            if(dist<53.){
+                vec3 dpdx=dFdx(surface),dpdy=dFdy(surface);
+                vec3 sx=cross(dpdy,n),sy=cross(n,dpdx);
+                float volume=dot(dpdx,sx);
+                float relief=.074*fissure+.039*grit+.049*fern+.051*ledge;
+                vec3 slope=dFdx(relief)*sx+dFdy(relief)*sy;
+                n=normalize(n-sign(volume)*slope/max(.000001,abs(volume))*(1.-smoothstep(29.,53.,dist)));
+                refl=reflect(-eye,n);
+            }
+            pigment=mix(pigment*shade,moss*(.61+.81*ledge),fern*.89);
+            pigment*=mix(vec3(1.),vec3(.154,.269,.237),wet);
+            float cracks=abs(.66*fissure+.27*broadJoints+.07*grit-.46);
+            float darkJoint=1.-smoothstep(.005,.064,cracks);
+            pigment*=(.46+.76*smoothstep(.31,.67,ledge))*(1.-.59*darkJoint);
+            pigment*=.48+.97*smoothstep(.22,.76,grit);
+            pigment*=.48+.62*smoothstep(.16,.85,grove);
+            // A pale notch just above the dark high-tide mark.
+            float salt=above-.66*broadJoints-.42*speckle;
+            pigment=mix(pigment,vec3(.236,.259,.182),.42*exp(-abs(salt-1.64)*2.72));
+            pigment*=.36+.64*smoothstep(.16,1.32,salt);
+            spec=.03+.17*wet+.09*weather;
+            shine=24.;
+        }else{
+            float leaves=noiseAt(surface*2.38+fissure*.158);
+            float sunspot=smoothstep(.39,.724,.68*leaves+.59*grit+.28*fissure-.21);
+            // Break the edge of a crown into sprays of leaves, anchored on
+            // the rock, without making tiny distant trees flicker.
+            float rim=1.-abs(dot(n,eye));
+            if(leaves+.23*grit < (.154+.36*rim)*(1.-smoothstep(54.,135.,dist)))discard;
+            pigment*=.128+1.155*sunspot+.26*litSlope;
+            pigment+=vec3(.213,.263,.032)*sunspot*max(0.,n.y);
+            spec=.014;
+        }
+    }else{
+        pigment*=k<37.5?vec3(.25,.53,.41):vec3(.76,1.,.96);
+        spec=.018;
+    }
+    if((k<37.5||(k>41.5&&k<42.5))&&dist<82.){
+        // A continuous, triplanar 3 m survey of lichen and weathered
+        // stone. Work in world space so a joint can run across two rocks
+        // even when the underlying meshes have very different scales.
+        vec3 weight=pow(abs(n),vec3(4.));
+        weight/=max(.001,dot(weight,vec3(1.)));
+        vec3 q=surface*(k<37.5?.344:.93);
+        q+=.031*vec3(sin(.51*surface.y),cos(surface.z*1.19),sin(.88*surface.x));
+        vec4 a=texture(lichen,q.zy)*weight.x+texture(lichen,q.xz)*weight.y+texture(lichen,q.xy)*weight.z;
+        vec4 nx=texture(stone_normal,q.zy)*2.-1.;
+        vec4 ny=texture(stone_normal,q.xz)*2.-1.;
+        vec4 nz=texture(stone_normal,q.xy)*2.-1.;
+        float limestone=nx.a*weight.x+ny.a*weight.y+nz.a*weight.z;
+        vec3 slope=vec3(0.,nx.y,nx.x)*weight.x+vec3(ny.x,0.,ny.y)*weight.y+vec3(nz.x,nz.y,0.)*weight.z;
+        float resolve=1.-smoothstep(35.,82.,dist);
+        n=normalize(n+(slope-dot(n,slope)*n)*.92*resolve);
+        refl=reflect(-eye,n);
+        float pocket=.32+.91*a.a;
+        float chips=clamp(pocket*(.47+1.02*dot(a.rgb,vec3(.51,.84,.29))+.19*limestone),.18,1.96);
+        vec3 chalk=a.rgb*a.rgb*vec3(.92,.918,1.1)*(.357+.63*a.a);
+        float lime=clamp((a.g-a.b)*4.1,0.,1.);
+        vec3 colour=mix(chalk,vec3(.41,.71,.13)*dot(chalk,vec3(.37,.78,.18)),lime);
+        if(k<37.5)pigment=mix(pigment,pigment*(.39+.48*chips)*.671+.491*colour,resolve);
+        pigment*=mix(1.,chips*chips*.718,resolve);
+        spec+=.071*resolve*max(0.,limestone);
+    }
+}

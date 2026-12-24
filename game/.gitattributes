@@ -1,0 +1,8 @@
+*.ogg binary
+*.bytes binary
+*.gz binary
+*.import linguist-generated=true
+*.uid linguist-generated=true
+# Keep the baked shaders byte-identical to the game assets.
+generated/*.txt -text linguist-generated=true whitespace=-blank-at-eol
+afternoon/materials/*.gdshader -text whitespace=-blank-at-eol

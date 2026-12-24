@@ -1,0 +1,120 @@
+// Local metres for grain (including on moving trams), world elevation
+// for the tidal stain. A footprint in metres filters damaged paint before
+// its flakes become smaller than a pixel. No grain in screen space.
+uniform sampler2D patina_map : filter_linear_mipmap, repeat_enable;
+vec3 finishLight(float k,vec3 p,vec3 eye,vec2 uv,float dist,inout vec3 n,
+        inout vec3 pigment,inout float spec,inout float shine,inout vec3 emission){
+    bool metal=k==2.||k==3.||k==18.||k==24.;
+    bool pane=k==8.||k==15.||k==25.;
+    bool wood=k==10.||k==16.;
+    bool masonry=k<1.5||k==7.||k==31.;
+    bool roof=k==17.;
+    if(!(metal||wood||masonry||pane||roof||k==9.)||dist>102.)return vec3(0.);
+    float reach=1.-smoothstep(31.,102.,dist);
+    float flatness=smoothstep(.58,.91,abs(n.y));
+    vec2 board=mix(vec2(p.x+.803*p.z,p.y),p.xz,flatness);
+    float footprint=max(length(dFdx(board)),length(dFdy(board)));
+    float detail=reach*(1.-smoothstep(.014,.062,footprint));
+    // One scale breaks up an entire storey, the other catches the grain
+    // of a single rail. The second channel carries long gravity streaks.
+    vec4 age=texture(patina_map,board*vec2(.156,.093)+.13*k);
+    vec4 tooth=texture(patina_map,board*vec2(.845,.648));
+    float wear=age.r*.57+.22*tooth.r+.21*age.g;
+    float rain=runoff.y*reach;
+    float upper=max(0.,n.y);
+    float tide=coast>.5&&coast<3.5 ? 1.-smoothstep(.21,2.81,surface.y-soundings+.67*age.r) : 0.;
+    float streak=smoothstep(.38,.79,age.g+.23*tooth.g-.08);
+    float deposit=smoothstep(.533,.728,wear+.096*streak+.13*tide+.07*rain);
+    float wet=clamp(tide*.79+rain*(.21+.71*upper+.33*streak),0.,1.);
+    float shineWet=wet*(1.-.58*deposit);
+    float rough=.62;
+    float cover=0.;
+    vec3 tint=vec3(1.);
+    float bump=.05;
+    if(masonry){
+        float salt=smoothstep(.59,.81,age.r+.18*age.g);
+        float damp=deposit*(.44+.42*streak+.14*tooth.g);
+        float pits=smoothstep(.68,.78,tooth.r+.11*wear);
+        pigment*=1.+reach*(.39*(age.r-.5)-.26*damp+.094*salt-.12*streak);
+        pigment*=1.+detail*(.37*(tooth.r-.5)-.22*pits);
+        vec3 undercoat=mix(vec3(.153,.079,.055),vec3(.048,.097,.057),smoothstep(.32,.62,wear));
+        if(coast>.5&&coast<1.5)undercoat=mix(undercoat,vec3(.53,.47,.357),salt*.67);
+        pigment=mix(pigment,undercoat,.38*reach*damp*(.67+.33*pits));
+        bump=.172;
+        cover=.19*shineWet;
+    }else if(pane){
+        // The chamber material already carries the opaque jambs and slats.
+        float clear=k==15.?smoothstep(.084,.57,spec):k==25.?smoothstep(.29,.62,spec):.78;
+        float sill=1.-smoothstep(.0,.128,fract(uv.y));
+        float film=clamp(.43*deposit+.19*sill+.21*streak,0.,1.);
+        rough=.114+.41*film;
+        bump=.008+.013*film;
+        tint=mix(vec3(.71,.94,1.08),vec3(.88,.933,1.),night);
+        cover=clear*(1.-.39*film);
+        pigment*=1.-.08*reach*streak;
+        spec*=1.-.38*cover;
+    }else if(metal){
+        float copper=float(k==3.||k==24.);
+        float skyPort=float(coast>.5&&coast<1.5);
+        float polish=smoothstep(.36,.87,.35*upper+.65*(1.-wear));
+        float crust=smoothstep(.603,.765,wear+.162*age.g+.081*skyPort+.13*tide);
+        float chip=smoothstep(.61,.74,tooth.r+.183*streak);
+        vec3 oxide=mix(vec3(.233,.079,.032),vec3(.025,.156,.142),copper);
+        if(coast>3.5)oxide=mix(oxide,vec3(.036,.102,.163),.48);
+        pigment*=1.+reach*(.276*(age.r-.5)-.149*streak)+detail*(.22*(tooth.r-.5));
+        pigment=mix(pigment,oxide,reach*crust*(.29+.58*chip));
+        pigment+=reach*skyPort*(.021+.047*chip)*crust;
+        tint=mix(vec3(.81,.924,.992),vec3(1.22,.887,.495),copper);
+        cover=(.41+.361*copper+.166*polish)*(1.-.819*crust);
+        rough=clamp(.426-.2*polish+.31*crust+.065*age.g-.09*copper,.1,.78);
+        bump=.044+.076*crust;
+        spec*=1.-.54*crust;
+        shine*=.69+.73*polish;
+    }else{
+        // Thin burnished high spots break up the lacquer. Roof tile
+        // lips stay dry longer than the channels between the ridges.
+        float grain=wood?tooth.g:tooth.r;
+        float rubbed=smoothstep(.23,.69,.63*upper+.53*grain-.27*age.r);
+        pigment*=1.+reach*(.28*(age.r-.5)-.137*deposit)+detail*(grain-.5)*.44;
+        float nick=smoothstep(.753,.833,tooth.r+.17*age.g)*detail;
+        if(wood)pigment=mix(pigment,vec3(.36,.167,.065),nick*.46);
+        rough=.55-.24*rubbed-.19*shineWet;
+        cover=.14+.19*rubbed+.27*shineWet;
+        if(coast>2.5&&coast<3.5){
+            cover+=.125;
+            tint=vec3(.81,.926,1.21);
+        }
+        bump=roof?.091:.047;
+    }
+    // Across a rounded edge the interpolated normals are shorter than
+    // one. Use this curvature to reveal primer, high wood and worn brass,
+    // with gaps where rainwater has blackened the joint.
+    float rolled=smoothstep(.019,.146,1.-dot(normalW,normalW))*reach;
+    float scuff=rolled*smoothstep(.28,.641,.61*tooth.r+.39*age.r)*(1.-.72*streak);
+    if(!pane){
+        vec3 exposed=wood?vec3(.412,.229,.118):metal?tint*vec3(.32,.241,.143):vec3(.391,.337,.263);
+        pigment=mix(pigment,exposed,scuff*(masonry?.39:.246));
+        rough=max(.127,rough-scuff*.188);
+        spec+=scuff*(metal?.148:.072);
+        cover+=scuff*.091;
+        bump+=rolled*.084;
+    }
+    pigment*=1.-.19*wet;
+    vec2 slope=(tooth.ba-.5)*detail+(age.ba-.5)*reach*.38;
+    vec3 offset=vec3(slope.x,slope.y*(1.-flatness),mix(.81*slope.x,slope.y,flatness));
+    n=normalize(n+bump*(offset-n*dot(offset,n)));
+    if(cover<.006||probe_strength==0.)return vec3(0.);
+    vec3 ray=reflect(-eye,n);
+    float grazing=pow(1.-clamp(abs(dot(n,eye)),0.,1.),5.);
+    float weight=probe_strength*reach*cover*(pane?.206+.694*grazing:.264+.392*grazing);
+    float blur=clamp(rough*6.1+.76*(1.-detail),.45,5.);
+    float leg=smoothstep(4.,13.,along);
+    vec3 light;
+    if(leg<.999)light=incident(ray,2.*coast,blur);
+    if(leg>.001){
+        vec3 farLight=incident(ray,2.*coast+1.,blur);
+        light=leg>=.999?farLight:mix(light,farLight,leg);
+    }
+    if(pane)emission*=1.-.79*weight;
+    return weight*tint*light;
+}

@@ -1,0 +1,58 @@
+shader_type spatial;
+render_mode unshaded, cull_disabled, fog_disabled;
+uniform float clock;
+uniform float dusk;
+uniform float response;
+uniform float veil;
+uniform float caress;
+uniform sampler2D inlay : source_color, filter_linear_mipmap_anisotropic, repeat_disable;
+uniform sampler2D carved : filter_linear_mipmap_anisotropic, repeat_disable;
+uniform sampler2D scutes : filter_linear_mipmap_anisotropic, repeat_enable;
+varying vec3 crestPoint;
+varying vec3 crestNormal;
+varying vec3 underglaze;
+
+float antiWave(float ph){return sin(ph)*(1.-smoothstep(1.29,3.31,fwidth(ph)));}
+void vertex(){
+    crestPoint=VERTEX;
+    crestNormal=NORMAL;
+    underglaze=CUSTOM0.rgb;
+}
+void fragment(){
+    if(veil>0. && fract(52.982*fract(dot(FRAGCOORD.xy,vec2(.06711,.00583))))<veil)discard;
+    vec4 ebb=vec4(clock,dusk,response,caress);
+    vec3 contact=vec3(.038,-.178,1.101);
+    vec4 diffuseColor=texture(inlay,UV);
+    vec3 vColor=COLOR.rgb;
+    // @inlay
+    vec3 nor=normalize(NORMAL);
+    if(dot(VIEW,nor)<0.)nor=-nor;
+    vec3 emboss=texture(carved,UV).xyz*2.-1.;
+    vec3 dp1=dFdx(VERTEX),dp2=dFdy(VERTEX);
+    vec2 uv1=dFdx(UV),uv2=dFdy(UV);
+    vec3 tangent=cross(dp2,nor)*uv1.x+cross(nor,dp1)*uv2.x;
+    vec3 binormal=cross(dp2,nor)*uv1.y+cross(nor,dp1)*uv2.y;
+    float factor=inversesqrt(max(.0000000000001,max(dot(tangent,tangent),dot(binormal,binormal))));
+    nor=normalize(nor+factor*(emboss.x*tangent+emboss.y*binormal)*1.02);
+    vec3 dx=dp1,dy=dp2;
+    vec3 sx=cross(dy,nor),sy=cross(nor,dx);
+    float det=dot(dx,sx);
+    float down=texture(scutes,stp.xy*4.5+stp.z).b;
+    float profile=(scute.r*.00351+down*.00028)*skin+.00065*mane*hairline-.00083*horn*line;
+    nor=normalize(max(abs(det),.00000000001)*nor-sign(det)*(dFdx(profile)*sx+dFdy(profile)*sy));
+    vec3 N=normalize(mat3(INV_VIEW_MATRIX)*nor);
+    vec3 V=normalize(mat3(INV_VIEW_MATRIX)*VIEW);
+    float incidence=max(0.,dot(N,normalize(vec3(-.43,.421,-.843))));
+    vec3 sunset=mix(vec3(1.37,.806,.412),vec3(.11,.22,.493),dusk);
+    vec3 totalDiffuse=diffuseColor.rgb*(.27*vec3(.74,.829,.95)+incidence*sunset);
+    vec3 totalSpecular=mix(vec3(.094,.123,.147),vec3(.051,.1,.173),dusk)*max(.12,incidence);
+    vec3 outgoingLight=vec3(0.);
+    // @sheen
+    vec3 cool=mix(vec3(.951,.973,1.02),vec3(.208,.367,.69),dusk);
+    float dist=length(VERTEX);
+    vec3 handLight=vec3(1.,.614,.267)*caress*exp(-18.*distanceToHand);
+    vec3 c=mix(outgoingLight,underglaze*cool,.1+.31*smoothstep(3.3,18.,dist));
+    c+=.064*handLight;
+    vec3 vapour=vec3(.344,.294,.365)*mix(vec3(1.),vec3(.13,.2,.4),dusk);
+    ALBEDO=mix(max(vec3(.002),c),vapour,1.-exp(-.0041*dist));
+}

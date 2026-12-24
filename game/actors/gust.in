@@ -1,0 +1,20 @@
+  // Bind-space masks keep the crown attached. Two delayed responses
+  // travel down the locks, with finer ripples only near their ends.
+  float tail=clamp((1.455-pattern.y)/.625,0.,1.);
+  float span=smoothstep(.018,.089,pattern.z+max(0.,abs(pattern.x)-.094)*.82);
+  float bend=span*smoothstep(.0,.72,tail);
+  float w=weather.y, lift=weather.z;
+  float phase=pattern.x*13.+pattern.z*8.;
+  float arc=weather.x*2.67-tail*4.15+.39*sin(weather.x*1.47-tail);
+  float ripple=sin(arc*2.34+phase*1.67)+.46*sin(arc*3.66-phase*2.3);
+  vec2 gust=mix(draft.xy,draft.zw,tail);
+  float wave=sin(arc+.59*phase);
+  vec3 pivot=(nape*vec4(0.,0.,.106,1.)).xyz;
+  vec3 trail=pivot+vec3(pattern.x*(1.+.25*tail*w),pattern.y-1.417,pattern.z-.112);
+  float side=.045*wave+.023*sin(arc*.68+phase)+.017*tail*ripple;
+  trail.x+=tail*(gust.x+w*(side-.038)+.018*wave);
+  trail.y+=tail*tail*(.023+.076*lift+gust.y+w*(.035*cos(arc+phase)+.012*ripple));
+  trail.z+=tail*(.036+.074*w+.112*lift+.023*cos(phase*2.)*lift+.028*wave+.012*ripple*w);
+  trail.z-=.082*lift*tail*tail*tail;
+  transformed=mix(transformed,trail,bend*(.84+.15*lift));
+  transformed.x+=turning*span*tail*.28;

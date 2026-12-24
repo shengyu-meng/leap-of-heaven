@@ -1,0 +1,178 @@
+shader_type spatial;
+render_mode unshaded, cull_disabled, fog_disabled;
+
+uniform float coast;
+uniform vec3 origin;
+uniform vec3 solar;
+uniform float t;
+
+uniform sampler2D cityMap : filter_linear_mipmap, repeat_enable;
+uniform sampler3D baseField : filter_linear, repeat_enable;
+uniform float dusk;
+float homeOffset(){return 720.0*smoothstep(155.0,568.0,-origin.z);}
+float hash(vec2 p) {
+    return fract(52.982 * fract(dot(p,vec2(0.06711056,0.00583715))));
+}
+float noiseAt(vec3 q){return texture(baseField,q/64.0).r;}
+vec3 nightSky(vec3 d,float az,float el){
+    // Pin stars to the sky sphere. A second, sparser band picks out the
+    // brighter stars. Screen-space noise here would swim when the lens moves.
+    vec2 sky=vec2(az,el)*38.0;
+    vec3 starLight=vec3(0.0);
+    for(int i=0;i<2;i++){
+      vec2 cell=floor(sky);
+      float seed=hash(cell+17.44);
+      vec2 star=fract(sky)-0.17-0.66*vec2(hash(cell),hash(cell+3.7));
+      float falloff=dot(star,star);
+      float blink=0.74+0.25*sin(seed*914.0+t*(1.14+seed));
+      float rad=i==0?930.0:340.0;
+      vec3 tone=mix(vec3(0.56,0.75,1.21),vec3(1.34,0.94,0.68),hash(cell-4.22));
+      starLight+=tone*blink*smoothstep(0.82,0.998,seed)*(exp(-rad*falloff)+0.116*exp(-rad*0.132*falloff));
+      sky=sky*0.443+18.16;
+    }
+    if(coast>2.5)return starLight;
+    vec3 moonDir=normalize(vec3(-0.127,0.086,-1.0));
+    float r=length(d-moonDir);
+    float moon=1.0-smoothstep(0.021,0.0225,r);
+    float stone=noiseAt(d*331.0)+0.64*noiseAt(d*726.0);
+    float albedo=0.64+0.48*smoothstep(0.21,0.94,stone);
+    vec3 halo=vec3(0.324,0.491,0.768)*(0.48*exp(-r*19.0)+0.24*exp(-r*59.0));
+    return halo+starLight*smoothstep(0.028,0.17,el)+moon*vec3(1.614,1.43,1.11)*albedo;
+  }
+  // Colours here are linear. The horizon and the air above distant surfaces
+// use the same scattering function, including in the reflection camera.
+uniform float along;
+uniform float weather;
+uniform sampler2D galactic_arc : filter_linear_mipmap, repeat_enable;
+vec3 starRiver(vec3 ray){
+    vec3 pole=normalize(vec3(.489,.864,.083));
+    vec3 east=normalize(cross(vec3(0.,0.,-1.),pole));
+    vec3 zero=cross(pole,east);
+    // Estimate the footprint from direction rather than longitude: the
+    // derivative of longitude is discontinuous behind the observatory.
+    float px=max(length(dFdx(ray)),length(dFdy(ray)));
+    float latitude=asin(clamp(dot(ray,pole),-1.,1.));
+    if(abs(latitude)>=.587)return vec3(0.);
+    float longitude=atan(dot(ray,east),dot(ray,zero));
+    vec2 coord=.5+vec2(longitude,latitude*5.3333333)*.159154943;
+    vec3 veil=textureLod(galactic_arc,coord,log2(max(1.,px*1303.797))-.19).rgb;
+    return 2.*veil*veil;
+}
+vec3 bay(vec3 ray){
+    float h=smoothstep(-.025,.56,ray.y);
+    if(coast>2.5&&coast<3.5){
+        vec3 horizon=mix(vec3(.144,.154,.352),vec3(.133,.235,.336),smoothstep(-.6,.65,ray.x));
+        vec3 moonlit=mix(horizon,vec3(.014,.033,.117),smoothstep(-.12,.34,ray.y));
+        return moonlit+vec3(.069,.088,.119)*pow(max(0.,dot(ray,normalize(vec3(.517,.09,-1.)))),17.);
+    }
+    float light=pow(max(0.,dot(ray,normalize(vec3(-.223,.127,-1.)))),9.);
+    float glow=pow(light,12.);
+    if(coast>3.5){
+        vec3 blue=mix(vec3(.025,.016,.078),vec3(.003,.013,.052),h)+vec3(.043,.071,.148)*light;
+        return mix(blue,mix(vec3(.988,.49,.24),vec3(.078,.397,.6),h)+vec3(1.24,.704,.263)*glow,1.-dusk);
+    }
+    vec3 sky=mix(vec3(.62,.796,.783),vec3(.044,.35,.568),h);
+    sky+=vec3(1.24,.704,.263)*glow+vec3(.286,.115,.044)*light;
+    if(coast>1.5){
+        float clear=1.-smoothstep(.15,.86,weather);
+        vec3 storm=mix(vec3(.236,.426,.486),vec3(.031,.129,.2),h);
+        sky=mix(storm,sky,.648*clear);
+        sky+=vec3(.18,.096,.035)*smoothstep(32.,49.,along)*clear*(1.-h);
+        sky+=vec3(.468,.348,.183)*clear*light;
+    }
+    sky*=mix(vec3(1.),vec3(.145,.255,.53),dusk);
+    if(coast>1.5 && coast<2.5){
+        sky=mix(sky,mix(vec3(.233,.237,.418),vec3(.047,.081,.193),h),smoothstep(64.,85.,along));
+    }
+    return sky;
+}
+vec3 outward(vec3 ray){
+    vec3 sky=bay(ray);
+    float az=atan(ray.x,-ray.z);
+    float el=asin(clamp(ray.y,-1.,1.));
+    vec3 coord=ray*vec3(9.,28.,9.)+vec3(.017*t,.009*t,-.012*t);
+    float patches=noiseAt(coord)+.52*noiseAt(coord*2.7)+.21*noiseAt(coord*7.12);
+    float veil=smoothstep(.78,1.27,patches)*smoothstep(.03,.32,ray.y);
+    if(coast<2.5){
+        vec3 vapor=mix(vec3(.48,.583,.627),vec3(1.26,.947,.684),smoothstep(.75,1.34,patches));
+        sky=mix(sky,vapor*mix(vec3(1.),vec3(.142,.308,.504),dusk),veil*.63);
+        if(coast>1.5){
+            float clearing=smoothstep(69.,86.,along);
+            float r=length(ray-normalize(vec3(-.071,.104,-1.)));
+            sky+=vec3(1.39,1.16,.94)*clearing*(1.-smoothstep(.053,.057,r)+.231*exp(-8.*r));
+        }
+    }else{
+        float constellation=smoothstep(-.131,.22,el);
+        vec3 river=starRiver(ray);
+        if(coast>3.5){
+            sky+=river*vec3(1.12,1.39,1.58)*dusk;
+            // The near side of the observatory looks down into the same sky.
+            constellation=1.;
+        }else{
+            vec3 moonDir=normalize(vec3(-.016,.104,-1.));
+            float r=length(ray-moonDir);
+
+            float lunar=1.-smoothstep(.074,.075,r);
+            float halo=.14*exp(-4.61*r)+.43*exp(-14.*r);
+            sky+=vec3(.368,.598,.89)*halo;
+            if(lunar>0.){
+                float detail=noiseAt(ray*159.)+.47*noiseAt(ray*448.)+.23*noiseAt(ray*927.);
+                sky+=lunar*vec3(1.36,1.194,.881)*(.619+.38*detail);
+            }
+            float astrolabe=smoothstep(63.,87.4,along);
+            sky+=vec3(.72,.81,1.09)*river*astrolabe;
+            constellation+=astrolabe;
+            sky*=1.-.39*veil;
+        }
+        vec3 pin=nightSky(ray,az,abs(el)+.18);
+        // The old moon is omitted here. The mirror has its own lower, larger moon.
+        sky+=pin*constellation*(.417+min(1.26,river.b*2.05))*dusk;
+    }
+    return sky;
+}
+
+  vec3 farSky(vec3 d){
+    if(coast>.5)return bay(d);
+    float az=atan(d.x,-d.z);
+    float el=asin(clamp(d.y,-1.0,1.0));
+
+    float high=smoothstep(-164.0,-31.0,origin.y);
+    float horizon=exp(-abs(el-.02)*5.4);
+    float west=pow(max(0.,dot(solar,d)),6.);
+    vec3 zenith=vec3(.19,.39,.60);
+    vec3 farSide=mix(zenith,vec3(.96,.63,.57),horizon);
+    vec3 sky=farSide+vec3(.31,.19,.085)*west*horizon;
+    vec2 below=(origin.xz+d.xz*((-680.0-origin.y)/min(-0.0001,d.y)));
+    below.y+=homeOffset();
+    vec2 mapUV=below/2030.0+vec2(0.427,0.76);
+    vec3 street=texture(cityMap,mapUV).rgb;
+    float glints=pow(max(0.0,max(street.r,street.g)-0.33),2.0);
+    street+=glints*(0.4+0.47*sin(t+hash(floor(mapUV*490.0))*6.0));
+    float farHaze=1.0-smoothstep(0.025,0.58,-d.y);
+    vec3 veil=mix(vec3(0.235,0.25,0.36),vec3(0.59,0.46,0.53),farHaze);
+    vec3 ground=mix(street*vec3(0.88,1.0,1.07),veil,0.23+0.48*farHaze);
+    float angle=(1.0-high)*0.14+max(0.0,high-0.25)*0.24;
+    float deposit=noiseAt(vec3(below*0.001,0.0));
+    float cover=smoothstep(0.11,0.46,-d.y-angle+0.16*(deposit-0.5));
+    cover=mix(smoothstep(0.01,0.19,-d.y),cover,high);
+    vec3 color=mix(sky,ground,cover);
+    // A layer of cloud seen from below becomes the ceiling of the lower city.
+    float underside=(1.0-smoothstep(-56.0,-32.0,origin.y))*smoothstep(0.016,0.25,d.y);
+    vec3 roof=mix(vec3(0.56,0.47,0.56),vec3(0.19,0.215,0.375),smoothstep(0.0,0.65,d.y));
+    color=mix(color,roof+0.119*farSide,underside);
+    float sunset=pow(max(0.0,dot(solar,d)),10.0);
+    color=mix(color,color*vec3(0.21,0.32,0.6)+vec3(0.032,0.048,0.092),dusk*(1.0-cover));
+    color=pow(max(color,vec3(0.0)),vec3(2.2));
+    color+=vec3(1.5,0.69,0.25)*pow(max(0.0,dot(solar,d)),1650.0)*(1.0-dusk);
+    color+=vec3(0.14,0.058,0.026)*sunset*(1.0-dusk);
+    if(dusk>0.54&&el>-0.09)color+=nightSky(d,az,el)*high*smoothstep(0.54,0.93,dusk);
+    return color;
+  }
+void vertex(){
+    POSITION=vec4(VERTEX.xy,0.000001,1.0);
+}
+void fragment(){
+    vec4 view=INV_PROJECTION_MATRIX*vec4(SCREEN_UV*2.0-1.0, 0.000001, 1.0);
+    vec3 ray=normalize((INV_VIEW_MATRIX*vec4(view.xyz,0.0)).xyz);
+    ALBEDO=coast>.5?outward(ray):farSky(ray);
+}

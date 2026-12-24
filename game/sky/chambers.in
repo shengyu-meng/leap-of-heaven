@@ -1,0 +1,97 @@
+#version 450
+// Sunlit cloud decks and the six moving parts of the guide use the
+// same camera and resolved terrain depths. No history or velocity buffer.
+// Each invocation integrates a narrow pencil of rays. Resolve silhouettes
+// separately per display pixel, before MSAA resolve and final FXAA.
+layout(local_size_x=8,local_size_y=8,local_size_z=1) in;
+layout(set=0,binding=0,std430) readonly buffer CameraAndWeather {
+    mat4 eye_to_world;
+    vec4 lens; // near, far, horizontal and vertical half-angle tangents
+    vec4 climate; // time, sunset, depth budget, clipping plane
+    vec4 west; // sunlight and tidal coverage
+    vec4 mode; // tide height, starlight, visibility, shedding
+    vec4 stream;
+    vec4 joints[6];
+    mat4 cranium;
+    vec4 finger;
+    vec4 contact;
+    vec4 traveller;
+    vec4 motion;
+    mat4 to_box[6];
+    vec4 opacity[6];
+};
+layout(set=0,binding=1) uniform sampler2D depth_map;
+layout(set=0,binding=2) uniform sampler3D baseField;
+layout(set=0,binding=3) uniform sampler3D eddies;
+layout(set=0,binding=4) uniform sampler3D form;
+layout(set=0,binding=5,rgba16f) uniform restrict writeonly image2D decks;
+layout(set=0,binding=6,rgba16f) uniform restrict writeonly image2D dragon;
+layout(set=0,binding=7,r16f) uniform restrict writeonly image2D ranges;
+const vec4 zero=vec4(0.);
+vec3 origin;
+float t,dusk,fogScale,water_plane,soundings,flood;
+vec3 solar;
+vec3 fingertip;
+float shed,starlight;
+vec2 greeting,voyage,draft;
+vec3 rider;
+vec4 air;
+mat4 local_from_world;
+// @integrals
+void main(){
+    ivec2 at=ivec2(gl_GlobalInvocationID.xy);
+    ivec2 size=imageSize(decks);
+    if(any(greaterThanEqual(at,size)))return;
+    vec2 uv=(vec2(at)+.5)/vec2(size);
+    ivec2 screen=textureSize(depth_map,0);
+    vec2 pixel=uv*vec2(screen);
+    float raw=texelFetch(depth_map,ivec2(pixel),0).r;
+    float z=(lens.x*lens.y)/(lens.x+raw*(lens.y-lens.x));
+    vec3 view=vec3((uv*2.-1.)*lens.zw*vec2(1.,-1.),-1.);
+    vec3 ray=mat3(eye_to_world)*view;
+    float span=length(ray);
+    ray/=span;
+    float distance_to_surface=z*span;
+    origin=eye_to_world[3].xyz;
+    t=climate.x;
+    dusk=climate.y;
+    fogScale=climate.z;
+    water_plane=climate.w;
+    solar=west.xyz;
+    flood=west.w;
+    soundings=mode.x;
+    vec4 cloud=zero;
+    // Zero steps still write fresh depth and clear both radiance maps.
+    if(fogScale>0. && z>3.5 && coverageAt(ray,distance_to_surface)<1.)
+        cloud=fogAt(ray,distance_to_surface,pixel);
+    imageStore(decks,at,cloud);
+    imageStore(ranges,at,vec4(z));
+    vec4 light=zero;
+    if(mode.z>0.){
+        starlight=mode.y;
+        shed=mode.w;
+        fingertip=finger.xyz;
+        greeting=contact.xy;
+        rider=traveller.xyz;
+        voyage=motion.xy;
+        draft=motion.zw;
+        // Only the first volume contains the five joints and the head.
+        // Specialise the simpler wake loop at compile time. Keep the
+        // original sample locations and front-to-back compositing order.
+        air=opacity[0];
+        if(air.z>=.0001){
+            local_from_world=to_box[0];
+            vec4 head=scatter(origin,ray,distance_to_surface,pixel,float(screen.y),true);
+            light=mix(light,vec4(head.rgb,1.),head.a);
+        }
+        shed=0.;
+        for(int part=1;part<6;part++){
+            air=opacity[part];
+            if(air.z<.0001)continue;
+            local_from_world=to_box[part];
+            vec4 value=scatter(origin,ray,distance_to_surface,pixel,float(screen.y),false);
+            light=mix(light,vec4(value.rgb,1.),value.a);
+        }
+    }
+    imageStore(dragon,at,light);
+}

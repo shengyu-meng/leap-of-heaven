@@ -1,0 +1,120 @@
+shader_type spatial;
+render_mode unshaded, cull_disabled, fog_disabled;
+uniform sampler2D rail : filter_nearest,repeat_disable;
+uniform float clock;
+uniform float response;
+uniform float dusk;
+uniform float veil;
+varying vec3 surface;
+varying vec3 normalW;
+varying vec3 sideW;
+varying vec3 atlas;
+varying vec2 vane;
+vec4 track(float key,int row){
+        int base=int(floor(key));
+        return mix(texelFetch(rail,ivec2(base,row),0),texelFetch(rail,ivec2(min(168,base+1),row),0),fract(key));
+      }
+      void vertex(){
+        float j=VERTEX.x,u=VERTEX.y,w=VERTEX.z;
+        vec4 node=track(j,0);
+        vec3 x=track(j,1).xyz,y=track(j,2).xyz;
+        float a=u*6.2831853;
+        vec3 n=normalize(sin(a)*x+cos(a)*y);
+        vec3 radial=n;
+        float radius=node.w;
+        vane=UV;
+        if(UV.x>=0.0){
+          radial+=w*w*0.41*x*sin(j*0.18-clock*2.3);
+          vec3 side=cos(a)*x-sin(a)*y;
+          n=normalize(side+UV.y*0.65*cross(n,side)+n*0.36);
+        }
+        vec3 v=node.xyz+radial*radius*(1.0+w);
+        surface=v;normalW=n;sideW=cos(a)*x-sin(a)*y;
+        atlas=vec3(u,j,w);
+        VERTEX=v;
+      }
+void fragment(){
+        if(veil>0.0 && fract(52.982*fract(dot(FRAGCOORD.xy,vec2(0.06711,0.00583))))<veil)discard;
+        float j=atlas.y,v=atlas.x;
+        float blade=step(0.0,vane.x);
+        float raised=1.0-step(-1.51,vane.x);
+        vec3 n=normalize(normalW),a=normalize(sideW);
+        vec3 axis=normalize(cross(n,a)+0.0001);
+        float latitude=cos(v*6.2831853);
+        float belly=smoothstep(0.578,0.636,-latitude);
+        vec2 tile=vec2(v*36.0,j*(2.29+j*0.00397));
+        float aa=clamp(0.41*fwidth(tile.y)+0.23*fwidth(tile.x),0.005,0.23);
+        float coverage=1.0-smoothstep(0.065,0.229,aa);
+        float row=floor(tile.y);
+        float d0=fract(tile.x+0.5*mod(row-1.0,2.0))-0.5;
+        row-=1.0-step(0.365-1.46*d0*d0,fract(tile.y));
+        float across=tile.x+0.5*mod(row,2.0);
+        float dx=fract(across)-0.5,dy=tile.y-row;
+        float top=1.365-1.46*dx*dx;
+        float bottom=0.365-1.46*pow(0.5-abs(dx),2.0);
+        float f=clamp((dy-bottom)/(top-bottom),0.0,1.0);
+        // The raised rim belongs to the preceding row at an overlap.
+        if(raised>0.5){
+          dx=vane.y;
+          f=clamp(-2.0-vane.x,0.0,1.0);
+          row=floor(tile.y-0.097-f*(1.268-1.46*dx*dx)+0.5);
+          across=tile.x+0.5*mod(row,2.0);
+        }
+        float seed=fract(sin(mod(floor(across),36.0)*51.63+row*33.23)*2346.18);
+        float crease=smoothstep(0.0,0.29+aa,f);
+        float glint=(1.0-smoothstep(0.012,0.062+aa,abs(1.0-f-0.034)))*(0.52+0.48*coverage);
+        float fluting=sin(13.0*atan(dx,dy+0.14)+0.76*sin(f*5.0));
+        vec3 panel=normalize(n+(0.84*dx+0.23*dx*glint)*a+(0.23-0.47*f-0.24*glint)*axis);
+        float bands=fract(j*1.848-0.631*latitude);
+        float joint=1.0-smoothstep(0.0,0.149,bands);
+        vec3 ventral=normalize(n+axis*(0.133-0.24*bands+0.226*joint));
+        n=normalize(mix(mix(panel,ventral,belly),n,blade));
+        vec3 eye=normalize(CAMERA_POSITION_WORLD-surface);
+        float fresnel=pow(clamp(1.0-abs(dot(n,eye)),0.0,1.0),2.3);
+
+        // A cool spine, pearly flanks and broken amber ribbons. The larger
+        // waves continue through adjacent scales, with fine radial striations.
+        float wave=sin(j*0.194+v*31.416)+0.51*sin(0.477*j-43.982*v);
+        float band=latitude+0.096*wave;
+        float flank=1.0-smoothstep(-0.63,0.96,band);
+        float gilt=exp(-173.0*(band-0.14)*(band-0.14))*smoothstep(0.26,0.79,seed);
+        vec3 deep=vec3(0.031,0.154,0.225),porcelain=vec3(0.414,0.759,0.783);
+        vec3 pearl=mix(deep,porcelain,0.134+0.703*flank+0.149*seed);
+        pearl=mix(pearl,vec3(0.51,0.755,0.816),0.39*smoothstep(0.74,1.441,wave));
+        pearl=mix(pearl,vec3(0.873,0.527,0.158),gilt);
+        pearl*=0.84+0.258*seed;
+        pearl*=(0.537+0.461*crease+0.115*f+0.054*fluting*coverage)*(1.0-0.193*pow(2.0*abs(dx),4.0));
+        pearl+=glint*mix(vec3(0.08,0.202,0.251),vec3(0.43,0.225,0.104),seed);
+        vec3 warm=vec3(0.804,0.722,0.573)*(0.77+0.19*bands-0.356*joint);
+        warm+=smoothstep(0.965,1.0,bands)*vec3(0.229,0.117,0.061);
+        pearl=mix(pearl,warm,belly);
+        pearl+=exp(-1370.0*(latitude+0.611)*(latitude+0.611))*vec3(0.34,0.168,0.038);
+        vec3 fin=mix(deep,vec3(0.576,0.861,0.921),smoothstep(0.0,0.568,vane.x));
+        fin=mix(fin,vec3(0.955,0.654,0.327),smoothstep(0.51,0.945,vane.x));
+        fin*=0.86+0.15*cos(vane.y*8.1+0.74*sin(vane.x*4.0));
+        pearl=mix(pearl,fin,blade);
+
+        vec3 sun=normalize(vec3(-0.47,0.42,-0.93));
+        float diff=smoothstep(-0.178,0.934,dot(sun,n));
+        vec3 bounce=reflect(-eye,n);
+        float spec=pow(max(0.0,dot(bounce,sun)),44.0);
+        float wake=pow(0.5+0.5*sin(j*0.456-clock*3.0),12.0);
+        vec3 tint=vec3(1.0,0.565,0.281);
+        vec3 shimmer=pearl*(vec3(0.346,0.446,0.623)*(0.794+0.357*n.y)+diff*tint*1.516);
+        float iridescence=pow(max(0.0,dot(bounce,normalize(vec3(0.136,0.95,0.24)))),6.0);
+        shimmer+=tint*(spec*0.771+0.041*glint+fresnel*0.145);
+        shimmer+=vec3(0.102,0.243,0.291)*iridescence;
+        shimmer+=vec3(0.053,0.167,0.268)*fresnel;
+        shimmer*=mix(vec3(1.0),vec3(0.237,0.394,0.631),dusk);
+        shimmer+=tint*response*wake*(0.051+0.57*blade+0.52*glint);
+        shimmer+=vec3(0.089,0.529,0.566)*dusk*(0.3+wake)*(0.23*blade+0.35*glint)*(0.55+0.45*response);
+        shimmer*=mix(0.34,1.0,smoothstep(0.39,5.6,j));
+        vec3 fog=vec3(0.344,0.294,0.365)*mix(vec3(1.0),vec3(0.13,0.2,0.4),dusk);
+        float mist=1.0-exp(-0.0064*length(surface-CAMERA_POSITION_WORLD));
+        
+        float foamBand=0.5+0.26*sin(surface.x*1.4+surface.y+clock)+0.24*cos(surface.z*1.6-surface.y*0.7-clock*0.64);
+        float cloud=smoothstep(19.0,137.0,j+foamBand*37.0);
+        vec3 cloudPearl=mix(vec3(0.58,0.446,0.441),vec3(0.864,0.713,0.585),foamBand)*mix(vec3(1.0),vec3(0.133,0.22,0.425),dusk);
+        ALBEDO=mix(mix(shimmer,fog,mist),cloudPearl,0.86*cloud);
+        ALPHA=1.0-smoothstep(87.0,168.0,j+foamBand*33.0);
+      }

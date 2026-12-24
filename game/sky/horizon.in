@@ -1,0 +1,91 @@
+// Colours here are linear. The horizon and the air above distant surfaces
+// use the same scattering function, including in the reflection camera.
+uniform float along;
+uniform float weather;
+uniform sampler2D galactic_arc : filter_linear_mipmap, repeat_enable;
+vec3 starRiver(vec3 ray){
+    vec3 pole=normalize(vec3(.489,.864,.083));
+    vec3 east=normalize(cross(vec3(0.,0.,-1.),pole));
+    vec3 zero=cross(pole,east);
+    // Estimate the footprint from direction rather than longitude: the
+    // derivative of longitude is discontinuous behind the observatory.
+    float px=max(length(dFdx(ray)),length(dFdy(ray)));
+    float latitude=asin(clamp(dot(ray,pole),-1.,1.));
+    if(abs(latitude)>=.587)return vec3(0.);
+    float longitude=atan(dot(ray,east),dot(ray,zero));
+    vec2 coord=.5+vec2(longitude,latitude*5.3333333)*.159154943;
+    vec3 veil=textureLod(galactic_arc,coord,log2(max(1.,px*1303.797))-.19).rgb;
+    return 2.*veil*veil;
+}
+vec3 bay(vec3 ray){
+    float h=smoothstep(-.025,.56,ray.y);
+    if(coast>2.5&&coast<3.5){
+        vec3 horizon=mix(vec3(.144,.154,.352),vec3(.133,.235,.336),smoothstep(-.6,.65,ray.x));
+        vec3 moonlit=mix(horizon,vec3(.014,.033,.117),smoothstep(-.12,.34,ray.y));
+        return moonlit+vec3(.069,.088,.119)*pow(max(0.,dot(ray,normalize(vec3(.517,.09,-1.)))),17.);
+    }
+    float light=pow(max(0.,dot(ray,normalize(vec3(-.223,.127,-1.)))),9.);
+    float glow=pow(light,12.);
+    if(coast>3.5){
+        vec3 blue=mix(vec3(.025,.016,.078),vec3(.003,.013,.052),h)+vec3(.043,.071,.148)*light;
+        return mix(blue,mix(vec3(.988,.49,.24),vec3(.078,.397,.6),h)+vec3(1.24,.704,.263)*glow,1.-dusk);
+    }
+    vec3 sky=mix(vec3(.62,.796,.783),vec3(.044,.35,.568),h);
+    sky+=vec3(1.24,.704,.263)*glow+vec3(.286,.115,.044)*light;
+    if(coast>1.5){
+        float clear=1.-smoothstep(.15,.86,weather);
+        vec3 storm=mix(vec3(.236,.426,.486),vec3(.031,.129,.2),h);
+        sky=mix(storm,sky,.648*clear);
+        sky+=vec3(.18,.096,.035)*smoothstep(32.,49.,along)*clear*(1.-h);
+        sky+=vec3(.468,.348,.183)*clear*light;
+    }
+    sky*=mix(vec3(1.),vec3(.145,.255,.53),dusk);
+    if(coast>1.5 && coast<2.5){
+        sky=mix(sky,mix(vec3(.233,.237,.418),vec3(.047,.081,.193),h),smoothstep(64.,85.,along));
+    }
+    return sky;
+}
+vec3 outward(vec3 ray){
+    vec3 sky=bay(ray);
+    float az=atan(ray.x,-ray.z);
+    float el=asin(clamp(ray.y,-1.,1.));
+    vec3 coord=ray*vec3(9.,28.,9.)+vec3(.017*t,.009*t,-.012*t);
+    float patches=noiseAt(coord)+.52*noiseAt(coord*2.7)+.21*noiseAt(coord*7.12);
+    float veil=smoothstep(.78,1.27,patches)*smoothstep(.03,.32,ray.y);
+    if(coast<2.5){
+        vec3 vapor=mix(vec3(.48,.583,.627),vec3(1.26,.947,.684),smoothstep(.75,1.34,patches));
+        sky=mix(sky,vapor*mix(vec3(1.),vec3(.142,.308,.504),dusk),veil*.63);
+        if(coast>1.5){
+            float clearing=smoothstep(69.,86.,along);
+            float r=length(ray-normalize(vec3(-.071,.104,-1.)));
+            sky+=vec3(1.39,1.16,.94)*clearing*(1.-smoothstep(.053,.057,r)+.231*exp(-8.*r));
+        }
+    }else{
+        float constellation=smoothstep(-.131,.22,el);
+        vec3 river=starRiver(ray);
+        if(coast>3.5){
+            sky+=river*vec3(1.12,1.39,1.58)*dusk;
+            // The near side of the observatory looks down into the same sky.
+            constellation=1.;
+        }else{
+            vec3 moonDir=normalize(vec3(-.016,.104,-1.));
+            float r=length(ray-moonDir);
+
+            float lunar=1.-smoothstep(.074,.075,r);
+            float halo=.14*exp(-4.61*r)+.43*exp(-14.*r);
+            sky+=vec3(.368,.598,.89)*halo;
+            if(lunar>0.){
+                float detail=noiseAt(ray*159.)+.47*noiseAt(ray*448.)+.23*noiseAt(ray*927.);
+                sky+=lunar*vec3(1.36,1.194,.881)*(.619+.38*detail);
+            }
+            float astrolabe=smoothstep(63.,87.4,along);
+            sky+=vec3(.72,.81,1.09)*river*astrolabe;
+            constellation+=astrolabe;
+            sky*=1.-.39*veil;
+        }
+        vec3 pin=nightSky(ray,az,abs(el)+.18);
+        // The old moon is omitted here. The mirror has its own lower, larger moon.
+        sky+=pin*constellation*(.417+min(1.26,river.b*2.05))*dusk;
+    }
+    return sky;
+}

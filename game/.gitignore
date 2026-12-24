@@ -1,0 +1,9 @@
+.godot/
+export_credentials.cfg
+*.log
+*.keystore
+*.jks
+*.p12
+*.pem
+*.key
+.env*

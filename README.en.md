@@ -58,6 +58,8 @@ The trailer on the [official site](https://leap.cybergenix.xyz/) runs 2 minutes 
 
 ## Technical notes
 
+**[Open all six chapters in Godot](game/README.md)**　Download and unpack the main branch, import [game/project.godot](game/project.godot) in Godot 4.8, then press F5 to start on the swing. The project includes the scenes, scripts, shaders and runtime assets.
+
 I built the game in Godot. The wind shifts the girl’s arms as she glides and pulls the mist away from the dragon’s back. For the last chapter, I synthesized the cicadas, the traffic and the sound of the saw, trying to remember how much of each sound would reach my bed several floors up.
 
 <details>
@@ -90,7 +92,7 @@ Windows, Linux and Android require Vulkan support.
 
 </details>
 
-This repository contains the game builds, browser editions and press materials. GitHub’s automatic `Source code` archives do not include the full Godot project. I used AI tools for programming, some textures, music production and editing.
+The Godot project is on the main branch. The automatic `Source code` archives on earlier releases predate its addition. I used AI tools for programming, some textures, music production and editing.
 
 ## Playing and sharing
 

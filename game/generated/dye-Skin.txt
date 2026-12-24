@@ -1,0 +1,141 @@
+shader_type spatial;
+render_mode unshaded, cull_disabled, fog_disabled;
+uniform sampler2D pigment : source_color, filter_linear_mipmap_anisotropic, repeat_disable;
+uniform float cutout;
+uniform vec3 baseTone;
+uniform float evening;
+uniform float turning;
+uniform float meeting;
+uniform mat4 left_arm;
+uniform mat4 right_arm;
+uniform vec4 draft;
+uniform vec4 weather;
+uniform mat4 nape;
+varying vec3 weave;
+varying vec3 hairDir;
+void vertex(){
+  vec3 transformed=VERTEX,pattern=CUSTOM1.xyz;
+  weave=pattern;
+  // Rest distances run from cuff to fingertips on both sides. Round the
+// two joins *along* the posed arm, retaining the palm's asymmetric shape.
+float along=abs(pattern.x)-(pattern.x<0.0?0.32736:0.32801);
+if(pattern.y>1.17 && pattern.y<1.41 && (abs(along)<0.089 || abs(along-0.21357)<0.042)){
+    mat4 hinge=pattern.x<0.0?left_arm:right_arm;
+    bool palm=along>0.14;
+    vec3 u=palm?hinge[1].xyz:hinge[0].xyz;
+    vec3 v=palm?hinge[2].xyz:hinge[1].xyz;
+    vec3 joint=hinge[3].xyz;
+    if(palm)joint+=u*0.2143;
+    float x=palm?along-0.21357:along;
+    float bend=clamp(1.0-dot(u,v),0.0,1.34);
+    float half_span=palm?0.031:0.053+0.016*bend;
+    float w=clamp(0.5+0.5*x/half_span,0.0,1.0);
+    vec3 axis=normalize(mix(u,v,w));
+    // Quadratic fillet shares position and direction with both shafts.
+    vec3 arc=joint+half_span*(w*w*v-(1.0-w)*(1.0-w)*u)+axis*(x-clamp(x,-half_span,half_span));
+    vec3 linear=joint+x*mix(u,v,palm?1.0-CUSTOM1.w:CUSTOM1.w);
+    if(palm){
+        float lift=max(weather.z,meeting);
+        transformed+=(arc-linear)*(0.72*lift*(1.0-smoothstep(0.012,0.041,abs(x))));
+    }else{
+        vec3 side=VERTEX-linear;
+        side-=dot(side,axis)*axis;
+        float q=length(side);
+        if(q>0.004){
+            vec3 radial=side/q;
+            float mix_in=(1.0-smoothstep(0.033,0.088,abs(x)))*(0.53+0.47*smoothstep(0.006,0.22,bend));
+            float outer=dot(radial,u-v);
+            // A slight ridge over the outside of the joint, a soft hollow
+            // on the inside. No separate cap or uniform cylindrical band.
+            float r=0.0289+0.0018*smoothstep(-0.004,0.069,x);
+            r+=0.0028*outer*(1.0-smoothstep(0.003,0.029,abs(x)));
+            transformed=mix(transformed,arc+radial*mix(q,r,0.74),mix_in);
+            NORMAL=normalize(mix(NORMAL,radial,0.67*mix_in));
+        }
+    }
+}
+
+  VERTEX=transformed;
+  vec3 outward=vec3(pattern.x+0.007,0.0,pattern.z+0.011);
+  float crown=1.51-pattern.y;
+  vec3 fiberDir=outward*clamp(-crown*8.7,0.0,1.0)-vec3(0.0,0.012+length(outward)*smoothstep(-0.13,-0.012,crown),0.0);
+  
+  hairDir=normalize(mat3(MODELVIEW_MATRIX)*fiberDir);
+}
+void fragment(){
+  vec4 texel=texture(pigment,UV);
+  if(texel.a<cutout)discard;
+  vec4 diffuseColor=texel*vec4(baseTone,1.0);
+  vec3 albedo=diffuseColor.rgb;
+  float l=dot(albedo,vec3(0.23,0.63,0.14));
+  float dark=1.0-smoothstep(0.991,1.043,weave.y);
+    diffuseColor.rgb=mix(albedo,vec3(0.019,0.021,0.042)*(0.39+0.91*l),dark);
+  float arm=abs(weave.x);
+  float knuckles=exp(-pow(abs(arm-0.609)*55.0,2.0));
+  float hinge=exp(-pow(abs(arm-0.323)*21.0,2.0));
+  float rose=knuckles*0.162+0.106*hinge+0.147*smoothstep(0.642,0.684,arm);
+  float nail=0.0;
+  if(arm>0.597){
+    vec3 p=vec3(arm,weave.yz)*1000.0;
+    vec3 locus=p.z<-59.0?vec3(606.0,1280.0,-94.0):
+               p.z<-33.0?vec3(675.0,1293.0,-44.9):
+               p.z<-12.0?vec3(684.0,1293.0,-23.1):
+               p.z<5.0?vec3(676.0,1296.0,-3.7):vec3(667.0,1292.0,13.4);
+    vec2 local=p.xz-locus.xz;
+    if(p.z<-59.0)local=vec2(local.x-local.y,local.x+local.y)*0.705;
+    else if(p.z< -12.0)local.y+=local.x*0.065;
+    float r=length(local/vec2(6.62,4.13));
+    nail=smoothstep(-0.48,1.451,p.y-locus.y)*(1.0-smoothstep(0.697,1.109,r));
+    rose+=nail*0.148;
+  }
+  diffuseColor.rgb=mix(diffuseColor.rgb,vec3(0.991,0.214,0.15),rose*(1.0-dark));
+
+    // Replace the straight-arm occlusion with posed shading.
+    float bend=1.0-smoothstep(0.019,0.073,abs(arm-0.328));
+    diffuseColor.rgb=mix(diffuseColor.rgb,vec3(0.948,0.579,0.436),bend*0.71*(1.0-dark));
+  vec3 nor=normalize(NORMAL);
+  vec3 keyDirection=normalize(mat3(VIEW_MATRIX)*vec3(-3.36,2.31,-5.2));
+  float illumination=smoothstep(-0.21,0.98,dot(nor,keyDirection));
+  float up=dot(nor,VIEW_MATRIX[1].xyz)*0.5+0.5;
+  vec3 direct=diffuseColor.rgb*vec3(1.62,1.05,0.67)*illumination*(1.0-evening*0.83);
+  vec3 diffuseSky=mix(vec3(0.372,0.339,0.457),vec3(0.642,0.65,0.746),up);
+  diffuseSky*=mix(vec3(1.0),vec3(0.353,0.507,0.835),evening);
+  vec3 totalDiffuse=direct+diffuseColor.rgb*diffuseSky;
+  float white=pow(max(0.0,dot(nor,normalize(VIEW+keyDirection))),27.0);
+  vec3 totalSpecular=white*vec3(0.16,0.122,0.084);
+  vec3 outgoingLight=totalDiffuse+totalSpecular;
+  if(dark<0.5){
+  // Preserve cast shadows while wrapping the terminator toward a cooler
+  // bounce from the cloud sea. Compress just the sun-facing highlights.
+  vec3 shine=direct/max(diffuseColor.rgb,vec3(0.025));
+  float key=smoothstep(0.03,1.21,shine.r);
+  vec3 wrap=mix(vec3(0.52,0.514,0.608),vec3(0.99,0.835,0.733),key);
+  wrap=mix(wrap,vec3(0.388,0.421,0.605)+vec3(0.34,0.182,0.083)*key,evening);
+  vec3 painted=diffuseColor.rgb*wrap;
+  painted+=vec3(0.085,0.016,0.007)*sin(3.14*key);
+  outgoingLight=mix(painted,outgoingLight/(1.0+0.48*outgoingLight),0.36);
+  outgoingLight+=0.13*totalSpecular;
+
+  vec3 toEye=normalize(VIEW);
+  vec3 worldUp=vec3(VIEW_MATRIX[1].xyz);
+  float arc=1.0-clamp(abs(dot(nor,toEye)),0.0,1.0);
+  float bounce=0.5+0.5*dot(nor,worldUp);
+  float cut=smoothstep(0.164,0.213,arm)*(1.0-smoothstep(0.223,0.306,arm));
+  vec3 dusk=mix(vec3(1.0,0.458,0.213),vec3(0.458,0.617,1.0),evening);
+  outgoingLight*=mix(vec3(0.784,0.583,0.598),vec3(1.09,1.12,1.14),bounce);
+  outgoingLight*=1.0-0.27*cut-0.236*arc;
+  outgoingLight+=dusk*(0.073*pow(arc,3.0)+0.026*bounce);
+  outgoingLight+=nail*(vec3(0.095,0.064,0.068)+0.312*totalSpecular);
+}else{outgoingLight+=vec3(0.057,0.051,0.094)*pow(1.0-abs(dot(nor,VIEW)),3.0);}
+  {
+    vec3 S=normalize(mat3(VIEW_MATRIX)*vec3(-0.452,0.336,-0.842));
+    vec3 V=normalize(VIEW);
+    float grazing=pow(1.0-clamp(abs(dot(nor,V)),0.0,1.0),2.407);
+    float backlight=smoothstep(-0.1,0.817,-dot(V,S));
+    float fresnel=smoothstep(-0.491,0.373,dot(nor,S));
+    vec3 silk=mix(vec3(1.0,0.572,0.231),vec3(0.335,0.572,1.0),evening);
+    outgoingLight+=silk*grazing*(0.026+0.058*weather.z+fresnel*(0.087+0.527*backlight));
+  }
+
+  ALBEDO=max(outgoingLight,vec3(0.0));
+}

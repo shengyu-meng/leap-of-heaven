@@ -1,0 +1,25 @@
+shader_type spatial;
+render_mode unshaded,cull_disabled,fog_disabled;
+instance uniform vec3 center;
+instance uniform vec3 tangent;
+instance uniform vec3 up;
+instance uniform vec3 front;
+uniform vec2 look;
+uniform float blink;
+uniform float clock;
+uniform float response;
+uniform float dusk;
+uniform float veil;
+varying vec3 local;
+varying vec3 n;
+void vertex(){
+    mat3 orb=mat3(tangent,up,front);
+    local=normalize(inverse(orb)*(VERTEX-center));
+    n=normalize(MODELVIEW_NORMAL_MATRIX*transpose(inverse(orb))*local);
+}
+void fragment(){
+    if(veil>0. && fract(52.982*fract(dot(FRAGCOORD.xy,vec2(.06711,.00583))))<veil)discard;
+    vec4 pulse=vec4(clock,dusk,response,0.);
+    vec3 eye=-VERTEX;
+    // @amber
+}
